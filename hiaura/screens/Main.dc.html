@@ -116,11 +116,19 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
                     <span style="font-size:15px;font-weight:600">Анна</span>
                     <span style="font-size:12px;color:#5F636C">Мастер по наращиванию</span>
                     <span style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#F4F1EB">8 лет опыта</span><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#F4F1EB">Сложные техники</span></span>
-                    <span style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:2px">
-                      <img src="../photos/salon1.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:10px;display:block">
-                      <img src="../photos/nails.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:10px;display:block">
-                    </span>
                   </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.works }}" hint-placeholder-val="{{ false }}">
+                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:10px;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
+                  <span style="display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px"><span style="font-size:13px;font-weight:600">📸 Работы Анны</span><span style="font-size:11px;color:#5F636C">4 из 126</span></span>
+                  <span style="display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:84px 84px;gap:5px">
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work3.jpg);background-size:cover;background-position:center;grid-row:span 2" role="img" aria-label="Работа: Мелирование · 60 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Мелирование · 60 см</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work1.jpg);background-size:cover;background-position:center" role="img" aria-label="Работа: Блонд"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Блонд</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work4.jpg);background-size:cover;background-position:center" role="img" aria-label="Работа: Локоны"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Локоны</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work2.jpg);background-size:cover;background-position:center;grid-column:span 2" role="img" aria-label="Работа: Волна · 70 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Волна · 70 см</span></span>
+                  </span>
+                  <span style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;font-size:12px"><span style="color:#5F636C">⭐ 4.9 · 212 отзывов</span><span style="font-weight:600;color:#1F7A58">Все работы →</span></span>
                 </div>
               </sc-if>
               <sc-if value="{{ m.slots }}" hint-placeholder-val="{{ false }}">
@@ -428,11 +436,13 @@ class Component extends DCLogic {
     const Q1 = 'Здравствуйте! Хочу узнать про наращивание волос — сколько стоит и сколько по времени?';
     const A1 = 'Здравствуйте! Наращивание у нас от 4 500 ₽, занимает 2–3 часа. Работаем с натуральными волосами.';
     const Q2 = 'А кто из мастеров лучше всего это делает?';
-    const A2 = 'Рекомендую Анну — она 8 лет делает наращивание, в том числе сложные техники. Вот её работы:';
+    const A2 = 'Рекомендую Анну — она 8 лет делает наращивание, в том числе сложные техники.';
+    const Q4 = 'А можно посмотреть её работы?';
+    const A4 = 'Конечно! Вот последние работы Анны:';
     const A3 = 'В субботу у Анны свободно 12:00 и 16:30. Записать вас?';
     const Q3 = 'Давайте на 16:30';
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { this.setState({ ph: 'chat', msgs: [{ t: 'u', x: Q1 }, { t: 'a', x: A1 }, { t: 'svc' }, { t: 'u', x: Q2 }, { t: 'a', x: A2 }, { t: 'm' }, { t: 'a', x: A3 }, { t: 's' }] }); return; }
+    if (reduce) { this.setState({ ph: 'chat', msgs: [{ t: 'u', x: Q1 }, { t: 'a', x: A1 }, { t: 'svc' }, { t: 'u', x: Q2 }, { t: 'a', x: A2 }, { t: 'm' }, { t: 'u', x: Q4 }, { t: 'a', x: A4 }, { t: 'w' }, { t: 'a', x: A3 }, { t: 's' }] }); return; }
     const sleep = (ms) => new Promise((r) => { this.t = setTimeout(r, ms); });
     const push = (m) => this.setState({ msgs: (this.state.msgs || []).concat([m]) });
     const say = async (q) => { this.setState({ listen: true, heard: '' }); for (let i = 1; i <= q.length && this.alive; i++) { this.setState({ heard: q.slice(0, i) }); await sleep(34); } await sleep(450); this.setState({ listen: false, heard: '' }); };
@@ -456,7 +466,11 @@ class Component extends DCLogic {
         this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
         await say(Q2); push({ t: 'u', x: Q2 });
         await sleep(400); await reply(A2, 1400); await sleep(300); push({ t: 'm' });
-        await sleep(2200); await reply(A3, 900); await sleep(300); push({ t: 's' });
+        await sleep(2000);
+        this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
+        await say(Q4); push({ t: 'u', x: Q4 });
+        await sleep(400); await reply(A4, 900); await sleep(250); push({ t: 'w' });
+        await sleep(2600); await reply(A3, 900); await sleep(300); push({ t: 's' });
         await sleep(1600); this.setState({ pick: true }); await sleep(600);
         push({ t: 'u', x: Q3 }); await sleep(500);
         this.setState({ typing: true }); await sleep(900); this.setState({ typing: false }); push({ t: 'done' });
@@ -471,7 +485,7 @@ class Component extends DCLogic {
     const S = this.state || {};
     const listen = !!S.listen, ph = S.ph || 'home', typing = !!S.typing;
     const sph = 'background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);';
-    const msgs = (S.msgs || []).slice(-4).map((m) => ({ user: m.t === 'u', aura: m.t === 'a', service: m.t === 'svc', master: m.t === 'm', slots: m.t === 's', done: m.t === 'done', text: m.x || '',
+    const msgs = (S.msgs || []).slice(-4).map((m) => ({ user: m.t === 'u', aura: m.t === 'a', service: m.t === 'svc', master: m.t === 'm', works: m.t === 'w', slots: m.t === 's', done: m.t === 'done', text: m.x || '',
       caret: m.live ? 'display:inline-block;width:2px;height:13px;margin-left:2px;vertical-align:-2px;background:#1F7A58;animation:dot .8s infinite' : 'display:none',
       s1: 'font-size:13px;text-align:center;padding:8px 0;border-radius:10px;' + (S.pick ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024' : 'border:1px solid #C9BCFB') }));
     return { isHome: ph === 'home', isChat: ph === 'chat', msgs,
