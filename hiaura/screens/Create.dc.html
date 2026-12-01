@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Создание AURA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F4}
+a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
+.orb{border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);box-shadow:0 10px 24px rgba(30,32,36,.12),inset 0 -8px 20px rgba(255,255,255,.45)}
+button{font:inherit;cursor:pointer}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){[aria-label="машет рукой"]{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FAF8F4;min-height:900px">
+
+<header style="max-width:1100px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+  <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px"><span class="orb" style="width:28px;height:28px;display:inline-block"></span><span>Hi<span style="margin-left:4px">Aura</span></span><span role="img" aria-label="машет рукой" style="font-size:20px;line-height:1;display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite">👋</span></a>
+  <ol style="list-style:none;margin:0 0 0 auto;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+    <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+      <li style="{{ s.style }}">{{ s.label }}</li>
+    </sc-for>
+  </ol>
+</header>
+
+<main style="max-width:760px;margin:0 auto;padding:32px 24px 64px">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="border:0;background:transparent;color:#5F636C;font-size:14px;padding:10px 0;margin:-16px 0 8px">← Назад</button></sc-if>
+
+<sc-if value="{{ is1 }}" hint-placeholder-val="{{ true }}">
+  <h1 style="margin:0 0 8px;font-size:36px;letter-spacing:-0.02em;font-weight:600">Что создаём? ✨</h1>
+  <p style="margin:0 0 24px;font-size:17px;color:#5F636C">Можно выбрать оба — это одна и та же AURA.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:24px">
+    <sc-for list="{{ formats }}" as="f" hint-placeholder-count="3">
+      <button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">
+        <span aria-hidden="true" style="display:block;font-size:26px;margin-bottom:8px">{{ f.emoji }}</span><span style="display:block;font-size:17px;font-weight:600;margin-bottom:6px">{{ f.title }}</span>
+        <span style="display:block;font-size:14px;line-height:1.45;color:#5F636C">{{ f.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
+    <label for="c-url" style="font-size:14px;font-weight:500">🔗 Ссылка на сайт, Instagram, VK, Telegram или Яндекс Карты</label>
+    <input id="c-url" type="text" value="extendess.ru" style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #ECE8E1;border-radius:10px;background:#FAF8F4;color:#1E2024">
+    <label for="c-mail" style="font-size:14px;font-weight:500">✉️ Почта — пришлём ссылку на вашу AURA</label>
+    <input id="c-mail" type="email" placeholder="you@example.ru" style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #ECE8E1;border-radius:10px;background:#FAF8F4;color:#1E2024">
+    <button type="button" onClick="{{ next }}" style="background:#1E2024;color:#FFFFFF;border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:500;min-height:48px">Изучить мой бизнес</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px">
+    <span class="orb" style="width:64px;height:64px;display:block;flex:none"></span>
+    <div><h1 style="margin:0 0 4px;font-size:32px;letter-spacing:-0.02em;font-weight:600">AURA изучила extendess.ru 🔍</h1><p style="margin:0;font-size:16px;color:#5F636C">Проверьте, что всё верно — это можно поправить позже.</p><p style="margin:10px 0 0;display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:999px;background:#EEF9F4;color:#1F7A58">💇‍♀️ Определили: салоны красоты <button type="button" style="border:0;background:transparent;color:#1F7A58;text-decoration:underline;font-size:14px;padding:10px 4px;margin:-10px 0">изменить</button></p></div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px">
+    <sc-for list="{{ found }}" as="x" hint-placeholder-count="5">
+      <div style="display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #ECE8E1">
+        <span style="width:24px;height:24px;border-radius:50%;background:#EEF9F4;color:#1F7A58;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+        <span style="flex:1;font-size:15px;font-weight:500">{{ x.name }}</span>
+        <span style="font-size:14px;color:#5F636C">{{ x.val }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:16px 0 20px;font-size:14px;color:#5F636C">⚡️ Демо‑AURA уже работает. Интервью сделает её точнее: ~10 минут, голосом или текстом.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <button type="button" onClick="{{ next }}" style="background:#1E2024;color:#FFFFFF;border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:500;min-height:48px">🎙️ Пройти интервью</button>
+    <button type="button" onClick="{{ skip }}" style="background:#FFFFFF;color:#1E2024;border:1px solid #ECE8E1;border-radius:10px;padding:14px 20px;font-size:16px;min-height:48px">Пропустить и получить ссылку</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is3 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h1 style="margin:0;font-size:32px;letter-spacing:-0.02em;font-weight:600">Интервью 🎙️</h1><span style="font-size:14px;color:#5F636C">Вопрос 3 из 8</span></div>
+  <div style="height:6px;background:#ECE8E1;border-radius:999px;margin-bottom:28px"><div style="width:37%;height:6px;background:#7ED8B2;border-radius:999px"></div></div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+    <p style="margin:0;align-self:flex-start;background:#F4F1EB;padding:12px 16px;border-radius:16px 16px 16px 4px;font-size:15px;max-width:80%">Кого из мастеров советовать на окрашивание?</p>
+    <p style="margin:0;align-self:flex-end;background:#1E2024;color:#FFFFFF;padding:12px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%">Анну и Марину, у Анны сложные техники.</p>
+    <p style="margin:0;align-self:flex-start;background:#F4F1EB;padding:12px 16px;border-radius:16px 16px 16px 4px;font-size:15px;max-width:80%">Понял. Какие правила отмены и нужна ли предоплата?</p>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:20px">
+    <span class="orb" style="width:128px;height:128px;display:block"></span>
+    <p style="margin:0;font-size:14px;color:#5F636C">Говорите — AURA слушает</p>
+  </div>
+  <div style="display:flex;gap:8px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:8px">
+    <label for="c-ans" style="position:absolute;left:-9999px">Ваш ответ</label>
+    <input id="c-ans" type="text" placeholder="Или напишите ответ" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;padding:10px 12px;background:transparent;color:#1E2024">
+    <button type="button" onClick="{{ next }}" aria-label="Отправить ответ" style="width:44px;height:44px;border-radius:10px;border:0;background:#1E2024;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is4 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px">
+    <span class="orb" style="width:64px;height:64px;display:block;flex:none"></span>
+    <div><h1 style="margin:0 0 4px;font-size:32px;letter-spacing:-0.02em;font-weight:600">AURA Extendess готова 🎉</h1><p style="margin:0;font-size:16px;color:#5F636C">Выберите, как она выглядит, и поделитесь ссылкой.</p></div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:24px">
+    <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">🎨 Цвет сферы</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ colors }}" as="c" hint-placeholder-count="7">
+          <button type="button" onClick="{{ c.pick }}" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" style="{{ c.btn }}"><span class="orb" style="{{ c.orb }}"></span><span style="font-size:12px;color:#5F636C">{{ c.name }}</span></button>
+        </sc-for>
+      </div>
+      <label for="c-bub" style="font-size:14px;font-weight:600">💬 Текст над сферой</label>
+      <input id="c-bub" type="text" value="{{ bubble }}" onChange="{{ setBubble }}" maxlength="60" style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #ECE8E1;border-radius:10px;background:#FAF8F4;color:#1E2024">
+    </div>
+    <div style="flex:1 1 260px;min-width:0;border-radius:14px;background:linear-gradient(180deg,#F4F1EB,#ECE8E1);min-height:220px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:16px">
+      <span style="position:absolute;top:10px;left:12px;font-size:12px;color:#5F636C">Так это увидят на сайте</span>
+      <p style="margin:0;position:relative;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:12px;padding:8px 12px;font-size:13px;max-width:90%;text-align:center">{{ bubble }}<span aria-hidden="true" style="position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#FFFFFF;border-right:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1;transform:translateX(-50%) rotate(45deg)"></span></p>
+      <span class="orb" style="{{ previewOrb }}"></span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">📱 Ваша страница</h2>
+      <p style="margin:0;font-size:18px;font-weight:500;color:#1F7A58">hiaura.me/extendess</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a href="Extendess.dc.html" style="background:#1E2024;color:#FFFFFF;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:500">Открыть</a>
+        <button type="button" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:10px;padding:12px 16px;font-size:15px;color:#1E2024">Скопировать</button>
+      </div>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center">
+      <div role="img" aria-label="QR-код страницы" style="width:96px;height:96px;flex:none;border-radius:8px;background:repeating-conic-gradient(#1E2024 0 25%,#FFFFFF 0 50%) 0 0/16px 16px;border:6px solid #FFFFFF;outline:1px solid #ECE8E1"></div>
+      <div><h2 style="margin:0 0 6px;font-size:17px;font-weight:600">🔳 QR‑код</h2><p style="margin:0 0 10px;font-size:14px;color:#5F636C">Для ресепшена и зеркал</p><button type="button" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:10px;padding:10px 14px;font-size:14px;color:#1E2024">Скачать PNG</button></div>
+    </div>
+    <div style="grid-column:1 / -1;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">💻 Виджет на сайт</h2>
+      <p style="margin:0;font-size:13px;font-family:ui-monospace,Menlo,monospace;background:#F4F1EB;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:nowrap">&lt;script src="https://hiaura.me/w/extendess.js" async&gt;&lt;/script&gt;</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" style="background:#1E2024;color:#FFFFFF;border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:500">Скопировать код</button>
+        <button type="button" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:10px;padding:12px 16px;font-size:15px;color:#1E2024">Отправить разработчику</button>
+        <button type="button" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:10px;padding:12px 16px;font-size:15px;color:#1E2024">Инструкция для Tilda</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" onClick="{{ restart }}" style="margin-top:20px;background:transparent;border:0;color:#5F636C;font-size:14px;padding:10px 0">Начать заново</button>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step: 1, fmt: 'both', color: 0, bubble: 'Спросите AURA о чём угодно' }; }
+  renderVals() {
+    const step = this.state.step, fmt = this.state.fmt;
+    const names = ['Формат', 'Изучение', 'Интервью', 'Готово'];
+    const steps = names.map((n, i) => ({ label: (i + 1) + '. ' + n, style: 'font-size:13px;padding:6px 12px;border-radius:999px;' + (i + 1 === step ? 'background:#1E2024;color:#FFFFFF' : i + 1 < step ? 'background:#EEF9F4;color:#1F7A58' : 'background:#F4F1EB;color:#5F636C') }));
+    const F = [['page', 'Страница', 'Ссылка для соцсетей, карт и QR‑кода', '📱'], ['widget', 'Виджет', 'Сфера на вашем сайте', '💻'], ['both', 'Оба', 'Страница и виджет — одна AURA', '✨']];
+    const formats = F.map(([id, title, text, emoji]) => ({ title, text, emoji, pick: () => this.setState({ fmt: id }), style: 'text-align:left;padding:18px;border-radius:16px;background:#FFFFFF;color:#1E2024;min-height:44px;border:' + (fmt === id ? '2px solid #1F7A58' : '1px solid #ECE8E1') }));
+    const found = [{ name: 'Услуги и цены', val: '[ЧИСЛО] услуг' }, { name: 'Мастера', val: '[ЧИСЛО] человек' }, { name: 'Адреса и часы работы', val: '[ЧИСЛО] салонов' }, { name: 'Фото работ', val: 'с сайта и соцсетей' }, { name: 'Отзывы', val: 'Яндекс Карты, 2ГИС' }];
+    const P = [['Мята','#63D49F','#AAB3F3','#E4F6EF','#BDE8DB'],['Лаванда','#A98BF0','#F2A9D0','#F3EEFC','#DCD0F6'],['Персик','#FFAE85','#F59AB0','#FFF1E8','#FAD3C2'],['Океан','#4CC0E6','#7E9CF5','#E6F6FB','#BFE3F2'],['Золото','#E7BE5C','#F2A066','#FBF4E2','#F1DCAE'],['Роза','#F084AE','#C49AF2','#FCEAF1','#F2C6D8'],['Графит','#7E889C','#C3C8D4','#F2F3F6','#D4D8E0']];
+    const sph = (p) => 'background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,' + p[2] + ' 0%,transparent 48%),radial-gradient(circle at 25% 55%,' + p[1] + ' 0%,transparent 58%),radial-gradient(circle at 55% 90%,' + p[3] + ' 0%,' + p[4] + ' 70%);';
+    const ci = this.state.color;
+    const colors = P.map((p, i) => ({ name: p[0], on: i === ci ? 'true' : 'false', pick: () => this.setState({ color: i }), orb: 'display:block;width:40px;height:40px;' + sph(p) + (i === ci ? 'outline:2px solid #1E2024;outline-offset:3px;' : ''), btn: 'display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:4px;min-width:56px;min-height:44px' }));
+    const previewOrb = 'display:block;width:64px;height:64px;' + sph(P[ci]);
+    const setBubble = (e) => this.setState({ bubble: e.target.value });
+    const go = (s) => () => this.setState({ step: s });
+    return { steps, formats, found, colors, previewOrb, setBubble, bubble: this.state.bubble, is1: step === 1, is2: step === 2, is3: step === 3, is4: step === 4, next: go(Math.min(4, step + 1)), skip: go(4), restart: go(1), canBack: step > 1 && step < 4, back: go(Math.max(1, step - 1)) };
+  }
+}
+</script>
+</body>
+</html>

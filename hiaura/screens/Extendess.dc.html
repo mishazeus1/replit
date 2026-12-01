@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AURA Extendess — страница</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F4}
+a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
+.orb{border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);box-shadow:0 10px 24px rgba(30,32,36,.12),inset 0 -8px 20px rgba(255,255,255,.45)}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;min-height:1640px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FAF8F4;font-variant-numeric:tabular-nums">
+
+<div style="position:relative;height:180px;background-image:url(../photos/salon1.jpg);background-size:cover;background-position:center">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,.15) 0%,rgba(250,248,244,0) 45%,#FAF8F4 100%)"></div>
+  <button type="button" aria-label="История разговоров" onClick="{{ openMenu }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;color:#1E2024;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,32,36,.08);padding:0;position:absolute;top:16px;left:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></button>
+</div>
+
+<section style="padding:0 20px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+  <div role="img" aria-label="Логотип Extendess" style="width:76px;height:76px;margin-top:-52px;position:relative;border-radius:50%;background:#1E2024;color:#FFFFFF;border:4px solid #FAF8F4;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(30,32,36,.12)">E</div>
+  <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;font-size:24px;font-weight:600;letter-spacing:-0.01em">Extendess<span style="font-size:14px;font-weight:600;letter-spacing:.02em;padding:3px 9px;border-radius:999px;color:#1E2024;background:linear-gradient(120deg,#BDE8DB 0%,#D9DDF8 55%,#E4F6EF 100%);border:1px solid rgba(30,32,36,.06)">AI</span></p>
+  <p style="margin:0;font-size:14px;color:#5F636C">Консьерж салона красоты</p>
+  <div style="position:relative;width:250px;height:250px;margin:14px 0 6px;display:flex;align-items:center;justify-content:center">
+    <span aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,.16) 0%,rgba(126,216,178,0) 70%)"></span>
+    <span aria-hidden="true" style="position:absolute;inset:22px;border-radius:50%;border:1px solid #E3DEF7"></span>
+    <span aria-hidden="true" style="position:absolute;inset:40px;border-radius:50%;border:1px solid #D7EFE5"></span>
+    <span aria-hidden="true" style="position:absolute;left:62px;top:38px;width:10px;height:10px;border-radius:50%;background:#E4F6EF;border:1px solid #BDE8DB"></span>
+    <span aria-hidden="true" style="position:absolute;right:26px;top:120px;width:8px;height:8px;border-radius:50%;background:#E4F6EF;border:1px solid #BDE8DB"></span>
+    <span aria-hidden="true" style="position:absolute;left:120px;bottom:28px;width:8px;height:8px;border-radius:50%;background:#EEEAFB;border:1px solid #D7CFF5"></span>
+    <button type="button" aria-label="Нажмите и говорите" class="orb" style="position:relative;width:150px;height:150px;border:0;padding:0;cursor:pointer"></button>
+  </div>
+  <p style="margin:0;font-size:15px;line-height:1.45;color:#5F636C;max-width:320px">нажмите на сферу и спросите что угодно: цены, мастера, свободное время</p>
+</section>
+
+<div style="padding:14px 20px 6px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none">
+  <button type="button" style="flex:none;padding:10px 16px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF;font-size:15px;color:#1E2024">Записаться</button>
+  <button type="button" style="flex:none;padding:10px 16px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF;font-size:15px;color:#1E2024">Цены</button>
+  <button type="button" style="flex:none;padding:10px 16px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF;font-size:15px;color:#1E2024">Услуги</button>
+  <button type="button" style="flex:none;padding:10px 16px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF;font-size:15px;color:#1E2024">Подобрать мастера</button>
+  <button type="button" style="flex:none;padding:10px 16px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF;font-size:15px;color:#1E2024">Адреса</button>
+</div>
+
+<div style="padding:10px 16px 4px;display:flex;align-items:center;gap:8px">
+  <button type="button" aria-label="Быстрые действия" onClick="{{ openQuick }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;color:#1E2024;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,32,36,.08);padding:0;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg></button>
+  <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:52px;border-radius:999px;border:1px solid #ECE8E1;background:#FFFFFF;padding:0 8px 0 6px;box-shadow:0 6px 18px rgba(30,32,36,.06)">
+    <button type="button" aria-label="Прикрепить фото" style="width:40px;height:40px;border:0;background:transparent;color:#1E2024;display:flex;align-items:center;justify-content:center;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <label for="e-q" style="position:absolute;left:-9999px">Вопрос для AURA</label>
+    <input id="e-q" type="text" placeholder="Спросить AURA" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;background:transparent;color:#1E2024">
+    <span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;background:#EEEAFB;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:8px;height:8px;border-radius:50%;background:#8B7BE0"></span></span>
+  </div>
+  <button type="button" aria-label="Говорить голосом" style="width:44px;height:44px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;color:#1E2024;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,32,36,.08);padding:0;width:52px;height:52px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+</div>
+<p style="margin:6px 0 26px;text-align:center;font-size:12px;letter-spacing:.04em;color:#5F636C">AURA · hiaura.me</p>
+
+<section style="padding:0 20px 24px">
+  <h2 style="margin:0 0 12px;font-size:19px;font-weight:600">Услуги</h2>
+  <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px">
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #ECE8E1;font-size:15px"><span>Наращивание волос</span><span style="color:#5F636C;white-space:nowrap">от [ЦЕНА]</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #ECE8E1;font-size:15px"><span>Окрашивание</span><span style="color:#5F636C;white-space:nowrap">от [ЦЕНА]</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #ECE8E1;font-size:15px"><span>Маникюр с покрытием</span><span style="color:#5F636C;white-space:nowrap">от [ЦЕНА]</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font-size:15px"><span>Уход и укладка</span><span style="color:#5F636C;white-space:nowrap">от [ЦЕНА]</span></div>
+  </div>
+</section>
+
+<section style="padding:0 20px 24px">
+  <h2 style="margin:0 0 12px;font-size:19px;font-weight:600">Работы</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+    <img src="../photos/nails.jpg" alt="Пример работы: маникюр" style="width:100%;height:150px;object-fit:cover;border-radius:12px;display:block">
+    <img src="../photos/hall.jpg" alt="Интерьер салона" style="width:100%;height:150px;object-fit:cover;border-radius:12px;display:block">
+  </div>
+</section>
+
+<section style="padding:0 20px 24px">
+  <h2 style="margin:0 0 12px;font-size:19px;font-weight:600">Отзывы</h2>
+  <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:16px">
+    <p style="margin:0 0 6px;font-size:14px;color:#5F636C">Подтягиваются с Яндекс Карт и 2ГИС</p>
+    <p style="margin:0;font-size:15px;line-height:1.5">[ОТЗЫВ КЛИЕНТА С КАРТ]</p>
+  </div>
+</section>
+
+<section style="padding:0 20px 24px">
+  <h2 style="margin:0 0 12px;font-size:19px;font-weight:600">Контакты</h2>
+  <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px">
+    <div style="padding:14px 16px;border-bottom:1px solid #ECE8E1;font-size:15px">[АДРЕС САЛОНА] · [ЧАСЫ РАБОТЫ]</div>
+    <div style="padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px">
+      <a href="https://extendess.ru" style="padding:10px 14px;border-radius:999px;background:#F4F1EB;font-size:14px">Сайт</a>
+      <a href="#" style="padding:10px 14px;border-radius:999px;background:#F4F1EB;font-size:14px">Telegram</a>
+      <a href="#" style="padding:10px 14px;border-radius:999px;background:#F4F1EB;font-size:14px">VK</a>
+      <a href="#" style="padding:10px 14px;border-radius:999px;background:#F4F1EB;font-size:14px">Яндекс Карты</a>
+    </div>
+  </div>
+</section>
+
+<a href="Main.dc.html" style="margin:8px 20px 32px;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:20px;border:1px solid #ECE8E1;background:#FFFFFF">
+  <span class="orb" style="width:36px;height:36px;display:block;flex:none"></span>
+  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left">
+    <span style="font-size:14px;color:#1E2024">Эта AURA сделана на <b style="font-weight:600">hiaura.me</b></span>
+    <span style="font-size:13px;color:#1F7A58">Создать свою за пару минут</span>
+  </span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F636C" stroke-width="1.8" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+
+<sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;background:rgba(20,21,23,.35);z-index:30">
+  <div role="dialog" aria-label="История" style="position:absolute;top:0;bottom:0;left:0;width:310px;background:#FFFFFF;border-radius:0 28px 28px 0;padding:28px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px">
+    <button type="button" aria-label="Закрыть" onClick="{{ close }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;color:#1E2024;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,32,36,.08);padding:0;position:absolute;top:24px;right:16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="margin:0;font-size:26px;font-weight:600">История</h2>
+    <p style="margin:0 0 18px;font-size:15px;color:#5F636C">Ваши вопросы к Extendess</p>
+    <button type="button" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid #8B7BE0;background:#FFFFFF;font-size:16px;color:#1E2024"><span style="width:32px;height:32px;border-radius:50%;border:1px solid #ECE8E1;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span>Новый разговор</button>
+    <div style="flex:1;overflow-y:auto;margin:0 -8px">
+      <p style="margin:14px 0 6px;font-size:13px;color:#5F636C;font-weight:500">Сегодня</p>
+      <button type="button" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;border:0;background:transparent;color:#1E2024;min-height:44px"><span style="flex:1;min-width:0;font-size:15px;line-height:1.35">Есть окно на окрашивание в субботу?</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">14:20</span></button>
+      <button type="button" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;border:0;background:transparent;color:#1E2024;min-height:44px"><span style="flex:1;min-width:0;font-size:15px;line-height:1.35">Сколько стоит наращивание?</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">14:12</span></button>
+      <p style="margin:14px 0 6px;font-size:13px;color:#5F636C;font-weight:500">Вчера</p>
+      <button type="button" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;border:0;background:transparent;color:#1E2024;min-height:44px"><span style="flex:1;min-width:0;font-size:15px;line-height:1.35">Какой салон ближе к метро?</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">19:05</span></button>
+      <button type="button" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;border:0;background:transparent;color:#1E2024;min-height:44px"><span style="flex:1;min-width:0;font-size:15px;line-height:1.35">Можно ли перенести запись на час позже?</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">11:40</span></button>
+      <p style="margin:14px 0 6px;font-size:13px;color:#5F636C;font-weight:500">28 ноября</p>
+      <button type="button" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;border:0;background:transparent;color:#1E2024;min-height:44px"><span style="flex:1;min-width:0;font-size:15px;line-height:1.35">Кто из мастеров делает сложное окрашивание?</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">16:33</span></button>
+    </div>
+    <p style="margin:8px 0 0;font-size:12px;color:#5F636C">История хранится на этом устройстве</p>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQuick }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;background:rgba(20,21,23,.35);z-index:30">
+  <div role="dialog" aria-label="Быстрые действия" style="position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:28px 28px 0 0;padding:14px 20px 24px;display:flex;flex-direction:column;gap:10px">
+    <span aria-hidden="true" style="align-self:center;width:40px;height:4px;border-radius:2px;background:#ECE8E1;margin-bottom:8px"></span>
+    <button type="button" aria-label="Закрыть" onClick="{{ close }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;color:#1E2024;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,32,36,.08);padding:0;position:absolute;top:20px;right:20px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="margin:0;font-size:24px;font-weight:600">Быстрые действия</h2>
+    <p style="margin:0 0 6px;font-size:15px;color:#5F636C">Куда перейти?</p>
+    <button type="button" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:16px;color:#1E2024"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>Услуги</button>
+    <button type="button" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:16px;color:#1E2024"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.8.6 2.8 2.2 3 5"/></svg>Мастера</button>
+    <button type="button" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:16px;color:#1E2024"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="15" height="15" rx="2"/><path d="M3 10h15M8 3v4M13 3v4"/><circle cx="18" cy="18" r="4" fill="#FFFFFF"/><path d="M18 16.5V18l1 1"/></svg>Мои записи</button>
+    <button type="button" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:16px;color:#1E2024"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить в салон</button>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sheet: null }; }
+  renderVals() {
+    const sh = this.state.sheet, set = (v) => () => this.setState({ sheet: v });
+    return { isMenu: sh === 'menu', isQuick: sh === 'quick', openMenu: set('menu'), openQuick: set('quick'), close: set(null) };
+  }
+}
+</script>
+</body>
+</html>
