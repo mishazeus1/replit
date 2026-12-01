@@ -54,7 +54,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 
   <div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
     <div aria-label="Пример: клиент говорит с AURA на странице бизнеса" role="img" style="width:340px;max-width:100%;padding:10px;border-radius:50px;background:#1E2024;box-shadow:0 40px 80px -40px rgba(30,32,36,.55)">
-      <div style="position:relative;height:680px;border-radius:40px;overflow:hidden;background:#FAF8F4;display:flex;flex-direction:column">
+      <div style="position:relative;height:690px;border-radius:40px;overflow:hidden;background:#FAF8F4;display:flex;flex-direction:column">
 
         <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
           <div style="position:relative;height:118px;flex:none;background-image:url(../photos/hall.jpg);background-size:cover;background-position:center">
@@ -82,40 +82,73 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         </sc-if>
 
         <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:center;gap:8px;padding:16px 14px 10px;border-bottom:1px solid #ECE8E1;flex:none">
-            <span style="width:30px;height:30px;border-radius:50%;background:#1E2024;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none">С</span>
-            <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Студия красоты <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:linear-gradient(120deg,#BDE8DB,#D9DDF8 55%,#E4F6EF)">AI</span></span><span style="font-size:11px;color:#1F7A58">● онлайн</span></span>
+          <div style="display:flex;align-items:center;gap:8px;padding:16px 14px 10px;border-bottom:1px solid #ECE8E1;flex:none;background:#FAF8F4">
+            <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
+            <span style="flex:1;min-width:0;text-align:center"><span style="display:block;font-size:14px;font-weight:600">Студия красоты <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:linear-gradient(120deg,#BDE8DB,#D9DDF8 55%,#E4F6EF)">AI</span></span><span style="font-size:11px;color:{{ statusColor }}">{{ status }}</span></span>
+            <span style="width:34px;flex:none"></span>
           </div>
-          <div style="flex:1;min-height:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden">
+          <div style="flex:1;min-height:0;padding:12px 14px 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden">
             <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2">
-              <sc-if value="{{ m.user }}" hint-placeholder-val="{{ true }}"><p style="margin:0;align-self:flex-end;background:#1E2024;color:#FFFFFF;padding:9px 12px;border-radius:16px 16px 4px 16px;font-size:13px;line-height:1.4;max-width:82%;animation:rise .35s ease-out">{{ m.text }}</p></sc-if>
-              <sc-if value="{{ m.aura }}" hint-placeholder-val="{{ false }}"><p style="margin:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px;line-height:1.4;max-width:88%;animation:rise .35s ease-out">{{ m.text }}</p></sc-if>
+              <sc-if value="{{ m.user }}" hint-placeholder-val="{{ true }}"><p style="margin:0;align-self:flex-end;background:#1E2024;color:#FFFFFF;padding:9px 12px;border-radius:16px 16px 4px 16px;font-size:13px;line-height:1.4;max-width:82%;animation:rise .3s ease-out">{{ m.text }}</p></sc-if>
+              <sc-if value="{{ m.aura }}" hint-placeholder-val="{{ false }}"><p style="margin:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px;line-height:1.45;max-width:88%">{{ m.text }}<span style="{{ m.caret }}"></span></p></sc-if>
+              <sc-if value="{{ m.service }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self:flex-start;width:88%;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
+                  <div style="height:84px;background-image:url(../photos/salon1.jpg);background-size:cover;background-position:center"></div>
+                  <div style="padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+                    <span style="font-size:14px;font-weight:600">Наращивание волос</span>
+                    <span style="display:flex;gap:10px;font-size:12px;color:#5F636C"><span>⏱ 2–3 часа</span><span>✨ натуральные волосы</span></span>
+                    <span style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><b style="font-size:15px;font-weight:600">от 4 500 ₽</b><span style="font-size:12px;padding:6px 10px;border-radius:999px;background:#F4F1EB">Подробнее</span></span>
+                  </div>
+                </div>
+              </sc-if>
               <sc-if value="{{ m.master }}" hint-placeholder-val="{{ false }}">
-                <div style="align-self:flex-start;display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:7px;animation:rise .35s ease-out">
-                  <img src="../photos/salon1.jpg" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:10px">
-                  <img src="../photos/nails.jpg" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:10px">
-                  <span><span style="display:block;font-size:13px;font-weight:600">Анна</span><span style="font-size:11px;color:#5F636C">Мастер по наращиванию</span></span>
+                <div style="align-self:flex-start;width:88%;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);padding:12px;display:flex;flex-direction:column;gap:10px">
+                  <span style="display:flex;align-items:center;gap:10px">
+                    <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F2C6D8,#DCD0F6);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex:none">А</span>
+                    <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Анна</span><span style="font-size:12px;color:#5F636C">Наращивание · 8 лет опыта</span></span>
+                    <span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">Свободна в сб</span>
+                  </span>
+                  <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+                    <img src="../photos/salon1.jpg" alt="" style="width:100%;height:64px;object-fit:cover;border-radius:10px">
+                    <img src="../photos/nails.jpg" alt="" style="width:100%;height:64px;object-fit:cover;border-radius:10px">
+                    <img src="../photos/hall.jpg" alt="" style="width:100%;height:64px;object-fit:cover;border-radius:10px">
+                  </span>
                 </div>
               </sc-if>
               <sc-if value="{{ m.slots }}" hint-placeholder-val="{{ false }}">
-                <div style="align-self:flex-start;display:flex;gap:5px;flex-wrap:wrap;animation:rise .35s ease-out">
-                  <span style="{{ m.s1 }}">Сб, 16:30</span><span style="font-size:12px;padding:7px 10px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF">Сб, 12:00</span><span style="font-size:12px;padding:7px 10px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF">Другое</span>
+                <div style="align-self:flex-start;width:88%;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);padding:12px;display:flex;flex-direction:column;gap:8px">
+                  <span style="font-size:12px;color:#5F636C">📅 Суббота · к Анне</span>
+                  <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+                    <span style="font-size:13px;text-align:center;padding:8px 0;border-radius:10px;border:1px solid #ECE8E1;color:#B4B7BD;text-decoration:line-through">10:00</span>
+                    <span style="font-size:13px;text-align:center;padding:8px 0;border-radius:10px;border:1px solid #C9BCFB">12:00</span>
+                    <span style="{{ m.s1 }}">16:30</span>
+                  </span>
                 </div>
               </sc-if>
-              <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><p style="margin:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px;line-height:1.4;max-width:88%;animation:rise .35s ease-out;background:#EEF9F4;border-color:transparent;color:#1F7A58">{{ m.text }}</p></sc-if>
+              <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self:flex-start;width:88%;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);border-color:transparent;background:#EEF9F4;padding:12px;display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:14px;font-weight:600;color:#1F7A58">✅ Вы записаны</span>
+                  <span style="font-size:13px;line-height:1.45">Наращивание · Анна<br>Суббота, 16:30</span>
+                  <span style="align-self:flex-start;font-size:12px;padding:6px 10px;border-radius:999px;background:#FFFFFF;margin-top:2px">Добавить в календарь</span>
+                </div>
+              </sc-if>
             </sc-for>
-            <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
-              <p style="margin:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:11px 12px;border-radius:16px 16px 16px 4px;display:flex;gap:4px"><span style="width:5px;height:5px;border-radius:50%;background:#8A8E96;animation:dot 1s infinite"></span><span style="width:5px;height:5px;border-radius:50%;background:#8A8E96;animation:dot 1s .15s infinite"></span><span style="width:5px;height:5px;border-radius:50%;background:#8A8E96;animation:dot 1s .3s infinite"></span></p>
-            </sc-if>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 0;flex:none">
+            <span class="orb" style="{{ midOrb }}"></span>
+            <span style="font-size:11px;min-height:14px;color:{{ statusColor }}">{{ orbLabel }}</span>
           </div>
         </sc-if>
 
-        <div style="margin-top:auto;padding:10px 12px 16px;display:flex;align-items:center;gap:7px;flex:none">
+        <div style="margin-top:auto;padding:8px 12px 16px;display:flex;align-items:center;gap:7px;flex:none">
           <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="12" r="1.2" fill="#1E2024"/><circle cx="12" cy="12" r="1.2" fill="#1E2024"/><circle cx="18" cy="12" r="1.2" fill="#1E2024"/></svg></span>
-          <span style="{{ fieldStyle }}">{{ field }}</span>
-          <span style="position:relative;flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
-            <span class="orb" style="{{ smallOrb }}"></span>
-            <sc-if value="{{ tapSmall }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(30,32,36,.18);border:2px solid rgba(255,255,255,.9);animation:tap .6s ease-out"></span></sc-if>
+          <span style="{{ fieldWrap }}">
+            <span style="font-size:18px;line-height:1;color:#1E2024;flex:none">+</span>
+            <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{ fieldColor }}">{{ field }}</span>
+            <span style="width:14px;height:14px;border-radius:50%;background:#EEEAFB;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:6px;height:6px;border-radius:50%;background:#8B7BE0"></span></span>
+          </span>
+          <span style="{{ micStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <sc-if value="{{ tapMic }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(30,32,36,.18);border:2px solid rgba(255,255,255,.9);animation:tap .6s ease-out"></span></sc-if>
           </span>
         </div>
       </div>
@@ -384,36 +417,42 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 class Component extends DCLogic {
   componentDidMount() {
     this.alive = true;
-    const Q1 = 'Расскажите про наращивание — сколько стоит?';
-    const Q2 = 'А кто из мастеров лучше это делает?';
-    const A1 = 'Наращивание — от 4 500 ₽, занимает 2–3 часа. Первая коррекция через 2 месяца.';
-    const A2 = 'Лучше всего — Анна, 8 лет опыта, сложные техники. Вот её работы:';
-    const A3 = 'Могу записать к Анне: в субботу свободно 12:00 и 16:30. Записать?';
+    const Q1 = 'Здравствуйте! Хочу узнать про наращивание волос — сколько стоит и сколько по времени?';
+    const A1 = 'Здравствуйте! Наращивание у нас от 4 500 ₽, занимает 2–3 часа. Работаем с натуральными волосами.';
+    const Q2 = 'А кто из мастеров лучше всего это делает?';
+    const A2 = 'Рекомендую Анну — она 8 лет делает наращивание, в том числе сложные техники. Вот её работы:';
+    const A3 = 'В субботу у Анны свободно 12:00 и 16:30. Записать вас?';
+    const Q3 = 'Давайте на 16:30';
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { this.setState({ ph: 'chat', msgs: [{ t: 'u', x: Q1 }, { t: 'a', x: A1 }, { t: 'u', x: Q2 }, { t: 'a', x: A2 }, { t: 'm' }, { t: 'a', x: A3 }, { t: 's' }] }); return; }
+    if (reduce) { this.setState({ ph: 'chat', msgs: [{ t: 'u', x: Q1 }, { t: 'a', x: A1 }, { t: 'svc' }, { t: 'u', x: Q2 }, { t: 'a', x: A2 }, { t: 'm' }, { t: 'a', x: A3 }, { t: 's' }] }); return; }
     const sleep = (ms) => new Promise((r) => { this.t = setTimeout(r, ms); });
-    const say = async (q) => { for (let i = 1; i <= q.length && this.alive; i++) { this.setState({ heard: q.slice(0, i) }); await sleep(38); } };
     const push = (m) => this.setState({ msgs: (this.state.msgs || []).concat([m]) });
+    const say = async (q) => { this.setState({ listen: true, heard: '' }); for (let i = 1; i <= q.length && this.alive; i++) { this.setState({ heard: q.slice(0, i) }); await sleep(34); } await sleep(450); this.setState({ listen: false, heard: '' }); };
+    const reply = async (txt, think) => {
+      this.setState({ typing: true }); await sleep(think || 1100);
+      push({ t: 'a', x: '', live: true });
+      for (let i = 1; i <= txt.length && this.alive; i += 2) {
+        const ms = this.state.msgs.slice(); ms[ms.length - 1] = { t: 'a', x: txt.slice(0, i), live: true }; this.setState({ msgs: ms }); await sleep(22);
+      }
+      const ms = this.state.msgs.slice(); ms[ms.length - 1] = { t: 'a', x: txt }; this.setState({ msgs: ms, typing: false });
+    };
     const run = async () => {
       while (this.alive) {
         this.setState({ ph: 'home', msgs: [], heard: '', tap: '', listen: false, typing: false, pick: false });
-        await sleep(1600);
-        this.setState({ tap: 'big' }); await sleep(550);
-        this.setState({ tap: '', listen: true }); await sleep(500);
-        await say(Q1); await sleep(600);
-        this.setState({ listen: false, heard: '', ph: 'chat' }); push({ t: 'u', x: Q1 });
-        await sleep(500); this.setState({ typing: true }); await sleep(1200); this.setState({ typing: false }); push({ t: 'a', x: A1 });
-        await sleep(2200);
-        this.setState({ tap: 'small' }); await sleep(550);
-        this.setState({ tap: '', listen: true }); await say(Q2); await sleep(500);
-        this.setState({ listen: false, heard: '' }); push({ t: 'u', x: Q2 });
-        await sleep(500); this.setState({ typing: true }); await sleep(1300); this.setState({ typing: false }); push({ t: 'a', x: A2 });
-        await sleep(500); push({ t: 'm' });
-        await sleep(1800); this.setState({ typing: true }); await sleep(1000); this.setState({ typing: false }); push({ t: 'a', x: A3 });
-        await sleep(400); push({ t: 's' });
-        await sleep(1500); this.setState({ pick: true }); await sleep(700);
-        push({ t: 'd', x: '✅ Записала: суббота, 16:30 к Анне. Напомню за день.' });
-        await sleep(4500);
+        await sleep(1700);
+        this.setState({ tap: 'big' }); await sleep(550); this.setState({ tap: '' });
+        await say(Q1);
+        this.setState({ ph: 'chat' }); push({ t: 'u', x: Q1 });
+        await sleep(400); await reply(A1, 1300); await sleep(300); push({ t: 'svc' });
+        await sleep(2400);
+        this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
+        await say(Q2); push({ t: 'u', x: Q2 });
+        await sleep(400); await reply(A2, 1400); await sleep(300); push({ t: 'm' });
+        await sleep(2200); await reply(A3, 900); await sleep(300); push({ t: 's' });
+        await sleep(1600); this.setState({ pick: true }); await sleep(600);
+        push({ t: 'u', x: Q3 }); await sleep(500);
+        this.setState({ typing: true }); await sleep(900); this.setState({ typing: false }); push({ t: 'done' });
+        await sleep(5000);
       }
     };
     run();
@@ -422,19 +461,23 @@ class Component extends DCLogic {
   renderVals() {
     const go = (d) => () => { if (this.scroller) this.scroller.scrollBy({ left: d * 296, behavior: 'smooth' }); };
     const S = this.state || {};
-    const listen = !!S.listen, ph = S.ph || 'home';
+    const listen = !!S.listen, ph = S.ph || 'home', typing = !!S.typing;
     const sph = 'background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);';
-    const msgs = (S.msgs || []).map((m) => ({ user: m.t === 'u', aura: m.t === 'a', master: m.t === 'm', slots: m.t === 's', done: m.t === 'd', text: m.x || '',
-      s1: 'font-size:12px;padding:7px 10px;border-radius:999px;' + (S.pick ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024' : 'border:1px solid #C9BCFB;background:#FFFFFF') }));
-    return { isHome: ph === 'home', isChat: ph === 'chat', msgs, typing: !!S.typing,
-      tapBig: S.tap === 'big', tapSmall: S.tap === 'small',
-      bigOrb: 'position:relative;display:block;width:118px;height:118px;' + sph + (listen && ph === 'home' ? 'animation:pulse .9s ease-in-out infinite' : ''),
-      smallOrb: 'display:block;width:40px;height:40px;' + sph + (listen && ph === 'chat' ? 'animation:pulse .9s ease-in-out infinite' : ''),
+    const msgs = (S.msgs || []).map((m) => ({ user: m.t === 'u', aura: m.t === 'a', service: m.t === 'svc', master: m.t === 'm', slots: m.t === 's', done: m.t === 'done', text: m.x || '',
+      caret: m.live ? 'display:inline-block;width:2px;height:13px;margin-left:2px;vertical-align:-2px;background:#1F7A58;animation:dot .8s infinite' : 'display:none',
+      s1: 'font-size:13px;text-align:center;padding:8px 0;border-radius:10px;' + (S.pick ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024' : 'border:1px solid #C9BCFB') }));
+    return { isHome: ph === 'home', isChat: ph === 'chat', msgs,
+      status: listen ? 'слушает…' : typing ? 'AURA печатает…' : 'онлайн', statusColor: listen || typing ? '#5B47C9' : '#1F7A58',
+      orbLabel: listen ? 'Слушаю…' : typing ? 'AURA печатает…' : '',
+      tapBig: S.tap === 'big', tapMic: S.tap === 'mic',
+      bigOrb: 'position:relative;display:block;width:118px;height:118px;' + sph + (listen ? 'animation:pulse .9s ease-in-out infinite' : ''),
+      midOrb: 'display:block;width:46px;height:46px;' + sph + (listen || typing ? 'animation:pulse .9s ease-in-out infinite' : ''),
       glow: 'position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,' + (listen ? '.32' : '.14') + ') 0%,rgba(126,216,178,0) 70%)',
       hint: listen ? 'Слушаю…' : 'нажмите на сферу и спросите что угодно',
-      hintStyle: 'margin:2px 0 0;font-size:12px;min-height:16px;' + (listen ? 'color:#1F7A58;font-weight:500' : 'color:#5F636C'),
-      field: S.heard ? S.heard : (listen ? '🎙️ Говорите…' : 'Спросить AURA'),
-      fieldStyle: 'flex:1;min-width:0;font-size:13px;line-height:1.3;padding:11px 13px;border-radius:999px;background:#FFFFFF;border:1px solid ' + (listen ? '#8B7BE0' : '#ECE8E1') + ';color:' + (S.heard ? '#1E2024' : '#8A8E96') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+      hintStyle: 'margin:2px 0 0;font-size:12px;min-height:16px;' + (listen ? 'color:#5B47C9;font-weight:500' : 'color:#5F636C'),
+      field: S.heard ? S.heard : (listen ? 'Говорите…' : 'Спросить AURA'), fieldColor: S.heard ? '#1E2024' : '#8A8E96',
+      fieldWrap: 'flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;padding:10px 12px;border-radius:999px;background:#FFFFFF;border:1px solid ' + (listen ? '#8B7BE0' : '#ECE8E1') + ';box-shadow:0 6px 18px rgba(30,32,36,.06)',
+      micStyle: 'position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;' + (listen ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024;animation:pulse .9s ease-in-out infinite' : 'background:#FFFFFF;color:#1E2024;border:1px solid #ECE8E1'),
       wOpen: !!(this.state && this.state.w), openW: () => this.setState({ w: true }), closeW: () => this.setState({ w: false }), noSubmit: (e) => e.preventDefault(), setScroller: (el) => { this.scroller = el; }, prev: go(-1), next: go(1) };
   }
 }
