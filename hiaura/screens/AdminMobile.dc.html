@@ -20,6 +20,24 @@ button{font:inherit;cursor:pointer}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.lq{position:relative;display:block;border-radius:50%;overflow:hidden;isolation:isolate;--c1:#63D49F;--c2:#AAB3F3;--c3:#E4F6EF;--c4:#BDE8DB;--c5:#C49AF2;--k:1;--bl:9px;background:var(--c3);box-shadow:0 10px 24px rgba(30,32,36,.12);transition:transform .3s ease}
+.lq i{position:absolute;border-radius:50%;filter:blur(var(--bl));will-change:transform}
+.lq i:nth-child(1){left:-12%;top:28%;width:78%;height:78%;background:var(--c1);animation:lqa calc(8s*var(--k)) ease-in-out infinite}
+.lq i:nth-child(2){left:38%;top:-14%;width:72%;height:72%;background:var(--c2);animation:lqb calc(9s*var(--k)) ease-in-out infinite}
+.lq i:nth-child(3){left:34%;top:46%;width:58%;height:58%;background:var(--c5);opacity:.75;animation:lqc calc(7s*var(--k)) ease-in-out infinite}
+.lq i:nth-child(4){left:4%;top:-4%;width:52%;height:52%;background:var(--c4);animation:lqa calc(11s*var(--k)) ease-in-out infinite reverse}
+.lq::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 20%),radial-gradient(circle at 50% 115%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%);box-shadow:inset 0 -8px 20px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.55)}
+.lq.sm{--bl:4px}
+@keyframes lqa{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22%,-16%) scale(1.15)}66%{transform:translate(-12%,18%) scale(.9)}}
+@keyframes lqb{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-24%,20%) scale(.88)}70%{transform:translate(10%,12%) scale(1.12)}}
+@keyframes lqc{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-30%,-28%) scale(1.2)}}
+.rw{position:relative;display:block;flex:none}
+.rw .rg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(139,123,224,.55);opacity:0;pointer-events:none}
+.rw.on .lq,.rw.talk .lq{--k:.22}
+.rw.on .lq{transform:scale(1.06)}
+.rw.on .rg{animation:rg 1.8s ease-out infinite}.rw.on .rg:nth-child(2){animation-delay:.6s}.rw.on .rg:nth-child(3){animation-delay:1.2s}
+.rw.talk .rg{border-color:rgba(99,212,159,.6);animation:rg 2.6s ease-out infinite}.rw.talk .rg:nth-child(2){animation-delay:.85s}.rw.talk .rg:nth-child(3){animation-delay:1.7s}
+@keyframes rg{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.9);opacity:0}}
 </style>
 </helmet>
 <div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FAF8F4;font-variant-numeric:tabular-nums;display:flex;flex-direction:column">
@@ -132,7 +150,7 @@ button{font:inherit;cursor:pointer}
 <nav aria-label="Разделы" style="position:absolute;left:14px;right:14px;bottom:24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(30,32,36,.06);box-shadow:0 10px 30px rgba(30,32,36,.14)">
     <button type="button" onClick="{{ tab_home }}" aria-label="Обзор" style="{{ ts_home }}"><span style="{{ te_home }}" aria-hidden="true">🏠</span><span style="font-size:11px;font-weight:500;letter-spacing:.01em">Обзор</span></button>
     <button type="button" onClick="{{ tab_dialogs }}" aria-label="Диалоги" style="{{ ts_dialogs }}"><span style="{{ te_dialogs }}" aria-hidden="true">💬</span><span style="font-size:11px;font-weight:500;letter-spacing:.01em">Диалоги</span></button>
-    <button type="button" onClick="{{ tab_aura }}" aria-label="AURA" style="{{ ts_aura }}"><span class="orb" aria-hidden="true" style="{{ te_aura }}"></span><span style="font-size:11px;font-weight:500;letter-spacing:.01em">AURA</span></button>
+    <button type="button" onClick="{{ tab_aura }}" aria-label="AURA" style="{{ ts_aura }}"><span class="lq sm" aria-hidden="true" style="{{ te_aura }}"><i></i><i></i><i></i><i></i></span><span style="font-size:11px;font-weight:500;letter-spacing:.01em">AURA</span></button>
     <button type="button" onClick="{{ tab_bookings }}" aria-label="Записи" style="{{ ts_bookings }}"><span style="{{ te_bookings }}" aria-hidden="true">📅</span><span style="font-size:11px;font-weight:500;letter-spacing:.01em">Записи</span></button>
     <button type="button" onClick="{{ tab_more }}" aria-label="Ещё" style="{{ ts_more }}"><span style="{{ te_more }}" aria-hidden="true">☰</span><span style="font-size:11px;font-weight:500;letter-spacing:.01em">Ещё</span></button>
 </nav>
@@ -149,7 +167,7 @@ class Component extends DCLogic {
     const base = 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;padding:7px 0 6px;min-height:52px;border-radius:999px;';
     const ts = (id) => base + (v === id ? 'background:rgba(30,32,36,.07);color:#1E2024' : 'background:transparent;color:#8A8E96');
     const tabs = {};
-    ['home','dialogs','bookings','aura','more'].forEach((id) => { tabs['tab_' + id] = go(id); tabs['ts_' + id] = ts(id); tabs['te_' + id] = id === 'aura' ? 'display:block;width:40px;height:40px;margin-top:-18px;border:3px solid #FFFFFF;box-shadow:0 8px 18px rgba(30,32,36,.18);animation:breathe 3s ease-in-out infinite;' + sph(P[this.state.color]) : 'font-size:21px;line-height:1;' + (v === id ? '' : 'opacity:.5;filter:grayscale(.3)'); });
+    ['home','dialogs','bookings','aura','more'].forEach((id) => { tabs['tab_' + id] = go(id); tabs['ts_' + id] = ts(id); tabs['te_' + id] = id === 'aura' ? 'width:40px;height:40px;margin-top:-18px;border:3px solid #FFFFFF;box-shadow:0 8px 18px rgba(30,32,36,.18);--c1:' + P[this.state.color][0] + ';--c2:' + P[this.state.color][1] + ';--c3:' + P[this.state.color][2] + ';--c4:' + P[this.state.color][3] + ';--c5:' + P[this.state.color][1] + ';' : 'font-size:21px;line-height:1;' + (v === id ? '' : 'opacity:.5;filter:grayscale(.3)'); });
     const ci = this.state.color;
     const colors = P.map((p, i) => ({ name: N[i], pick: () => this.setState({ color: i }), orb: 'display:block;width:36px;height:36px;' + sph(p) + (i === ci ? 'outline:2px solid #1E2024;outline-offset:3px;' : '') }));
     const tag = (t) => t === 'Запись' ? 'font-size:11px;padding:3px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58;white-space:nowrap' : t === 'Без ответа' ? 'font-size:11px;padding:3px 8px;border-radius:999px;background:#F5F2FE;color:#5B47C9;white-space:nowrap' : 'font-size:11px;padding:3px 8px;border-radius:999px;background:#F4F1EB;color:#5F636C;white-space:nowrap';

@@ -48,6 +48,24 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   .why{grid-template-columns:1fr}.why-night{grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){[aria-label="машет рукой"],p,div,span{animation:none!important}}
+.lq{position:relative;display:block;border-radius:50%;overflow:hidden;isolation:isolate;--c1:#63D49F;--c2:#AAB3F3;--c3:#E4F6EF;--c4:#BDE8DB;--c5:#C49AF2;--k:1;--bl:9px;background:var(--c3);box-shadow:0 10px 24px rgba(30,32,36,.12);transition:transform .3s ease}
+.lq i{position:absolute;border-radius:50%;filter:blur(var(--bl));will-change:transform}
+.lq i:nth-child(1){left:-12%;top:28%;width:78%;height:78%;background:var(--c1);animation:lqa calc(8s*var(--k)) ease-in-out infinite}
+.lq i:nth-child(2){left:38%;top:-14%;width:72%;height:72%;background:var(--c2);animation:lqb calc(9s*var(--k)) ease-in-out infinite}
+.lq i:nth-child(3){left:34%;top:46%;width:58%;height:58%;background:var(--c5);opacity:.75;animation:lqc calc(7s*var(--k)) ease-in-out infinite}
+.lq i:nth-child(4){left:4%;top:-4%;width:52%;height:52%;background:var(--c4);animation:lqa calc(11s*var(--k)) ease-in-out infinite reverse}
+.lq::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 20%),radial-gradient(circle at 50% 115%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%);box-shadow:inset 0 -8px 20px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.55)}
+.lq.sm{--bl:4px}
+@keyframes lqa{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22%,-16%) scale(1.15)}66%{transform:translate(-12%,18%) scale(.9)}}
+@keyframes lqb{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-24%,20%) scale(.88)}70%{transform:translate(10%,12%) scale(1.12)}}
+@keyframes lqc{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-30%,-28%) scale(1.2)}}
+.rw{position:relative;display:block;flex:none}
+.rw .rg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(139,123,224,.55);opacity:0;pointer-events:none}
+.rw.on .lq,.rw.talk .lq{--k:.22}
+.rw.on .lq{transform:scale(1.06)}
+.rw.on .rg{animation:rg 1.8s ease-out infinite}.rw.on .rg:nth-child(2){animation-delay:.6s}.rw.on .rg:nth-child(3){animation-delay:1.2s}
+.rw.talk .rg{border-color:rgba(99,212,159,.6);animation:rg 2.6s ease-out infinite}.rw.talk .rg:nth-child(2){animation-delay:.85s}.rw.talk .rg:nth-child(3){animation-delay:1.7s}
+@keyframes rg{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.9);opacity:0}}
 </style>
 </helmet>
 <div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FAF8F4;font-variant-numeric:tabular-nums">
@@ -112,7 +130,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
               <span aria-hidden="true" style="position:absolute;inset:32px;border-radius:50%;border:1px solid #D7EFE5"></span>
               <span aria-hidden="true" style="position:absolute;left:50px;top:30px;width:8px;height:8px;border-radius:50%;background:#E4F6EF;border:1px solid #BDE8DB"></span>
               <span aria-hidden="true" style="position:absolute;right:22px;top:96px;width:7px;height:7px;border-radius:50%;background:#EEEAFB;border:1px solid #D7CFF5"></span>
-              <span class="orb" style="{{ bigOrb }}"></span>
+              <span class="{{ bigRw }}" style="width:118px;height:118px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
               <sc-if value="{{ tapBig }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(30,32,36,.18);border:2px solid rgba(255,255,255,.9);animation:tap .6s ease-out"></span></sc-if>
             </div>
             <p style="{{ hintStyle }}">{{ hint }}</p>
@@ -202,7 +220,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
             </sc-for>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 0;flex:none">
-            <span class="orb" style="{{ midOrb }}"></span>
+            <span class="{{ midRw }}" style="width:46px;height:46px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq sm" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
             <span style="font-size:11px;min-height:14px;color:{{ statusColor }}">{{ orbLabel }}</span>
           </div>
         </sc-if>
@@ -584,7 +602,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 <section style="padding:0 24px 88px">
   <div class="reveal" style="max-width:1152px;margin:0 auto;background:#1E2024;color:#F1EFEA;border-radius:32px;padding:clamp(40px,6vw,72px) 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;position:relative;overflow:hidden">
     <span aria-hidden="true" style="position:absolute;width:520px;height:520px;border-radius:50%;left:50%;top:-300px;margin-left:-260px;background:radial-gradient(circle,rgba(126,216,178,.22) 0%,rgba(126,216,178,0) 65%)"></span>
-    <span class="orb" style="position:relative;width:96px;height:96px;display:block;animation:breathe 3.2s ease-in-out infinite"></span>
+    <span class="rw talk" style="width:96px;height:96px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
     <h2 style="position:relative;margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-0.03em;font-weight:600">Скажите «привет» своей AURA 👋</h2>
     <p style="position:relative;margin:0;font-size:17px;color:#A3A6AB">Вставьте ссылку — первая версия будет готова через пару минут.</p>
     <form style="position:relative;display:flex;flex-wrap:wrap;gap:8px;background:#FFFFFF;border-radius:14px;padding:6px;width:100%;max-width:560px;box-sizing:border-box" onSubmit="{{ noSubmit }}">
@@ -610,7 +628,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 <div class="{{ launcherCls }}" style="position:fixed;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:20;pointer-events:none">
   <p class="launcher-tip" style="margin:0;position:relative;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px rgba(30,32,36,.12);pointer-events:auto">{{ tip }}
     <span aria-hidden="true" style="position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#FFFFFF;border-right:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1;transform:translateX(-50%) rotate(45deg)"></span></p>
-  <button type="button" aria-label="Открыть AURA" onClick="{{ openW }}" ref="{{ setLauncher }}" class="orb" style="width:72px;height:72px;border:0;padding:0;cursor:pointer;pointer-events:auto;transition:transform .25s ease-out"></button>
+  <button type="button" aria-label="Открыть AURA" onClick="{{ openW }}" ref="{{ setLauncher }}" style="width:72px;height:72px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;transition:transform .25s ease-out"><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button>
 </div>
 
 <sc-if value="{{ wOpen }}" hint-placeholder-val="{{ false }}">
@@ -764,7 +782,7 @@ class Component extends DCLogic {
       orbLabel: listen ? 'Слушаю…' : typing ? 'AURA печатает…' : '',
       tapBig: S.tap === 'big', tapMic: S.tap === 'mic',
       bigOrb: 'position:relative;display:block;width:118px;height:118px;' + sph + (listen ? 'animation:pulse .9s ease-in-out infinite' : ''),
-      midOrb: 'display:block;width:46px;height:46px;' + sph + (listen || typing ? 'animation:pulse .9s ease-in-out infinite' : ''),
+      midOrb: '', midRw: 'rw' + (listen ? ' on' : typing ? ' talk' : ''), bigRw: 'rw' + (listen ? ' on' : typing ? ' talk' : ''),
       glow: 'position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,' + (listen ? '.32' : '.14') + ') 0%,rgba(126,216,178,0) 70%)',
       hint: listen ? 'Слушаю…' : 'нажмите на сферу и спросите что угодно',
       hintStyle: 'margin:2px 0 0;font-size:12px;min-height:16px;' + (listen ? 'color:#5B47C9;font-weight:500' : 'color:#5F636C'),
