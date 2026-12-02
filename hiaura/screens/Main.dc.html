@@ -18,41 +18,74 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 @keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 @keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-@media(prefers-reduced-motion:reduce){[aria-label="машет рукой"],p,div{animation:none!important}}
+@keyframes bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.btn-dark{display:inline-flex;align-items:center;justify-content:center;background:#1E2024;color:#FFFFFF;border-radius:10px;font-weight:500;transition:transform .15s ease}
+.btn-dark:hover{color:#FFFFFF;transform:translateY(-1px)}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ECE8E1;background:#FFFFFF;border-radius:10px;font-weight:500;color:#1E2024}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"copy phone" "act phone";column-gap:72px;row-gap:28px;align-items:center}
+.hero-copy{grid-area:copy;align-self:end}.hero-act{grid-area:act;align-self:start}.hero-phone{grid-area:phone;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lead-m{display:none}
+.hdr-burger{display:none}
+.launcher{transition:opacity .3s ease,transform .3s ease}
+.faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}
+.faq details[open] .faq-plus{transform:rotate(45deg)}
+.faq-plus{transition:transform .2s ease}
+@keyframes reveal{from{transform:translateY(28px) scale(.985)}to{transform:none}}
+@supports (animation-timeline: view()){.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"copy" "phone" "act"}
+  .lead-d{display:none}.lead-m{display:block}
+  .hdr-nav,.hdr-login{display:none!important}.hdr-burger{display:flex}
+  .hdr{gap:10px!important;padding:16px!important}.hdr-cta{padding:10px 14px!important;font-size:14px!important}
+  .launcher{opacity:0;transform:translateY(24px);pointer-events:none}
+  .launcher.on{opacity:1;transform:none}
+  .launcher-tip{display:none!important}
+  .steps-line{display:none}
+}
+@media(prefers-reduced-motion:reduce){[aria-label="машет рукой"],p,div,span{animation:none!important}}
 </style>
 </helmet>
 <div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FAF8F4;font-variant-numeric:tabular-nums">
 
-<header style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px">
-  <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px"><span class="orb" style="width:28px;height:28px;display:inline-block"></span><span>Hi<span style="margin-left:4px">Aura</span></span><span role="img" aria-label="машет рукой" style="font-size:20px;line-height:1;display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite">👋</span></a>
-  <nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;flex:1 1 auto">
-    <a href="#how">Как это работает</a><a href="#formats">Форматы</a><a href="#examples">Примеры</a><a href="#interview">Интервью</a><a href="#prices">Тарифы</a>
+<header class="hdr" style="position:relative;max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;gap:16px 32px">
+  <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex:none"><span class="orb" style="width:28px;height:28px;display:inline-block"></span><span>Hi<span style="margin-left:4px">Aura</span></span><span role="img" aria-label="машет рукой" style="font-size:20px;line-height:1;display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite">👋</span></a>
+  <nav class="hdr-nav" style="display:flex;gap:24px;font-size:15px;flex:1 1 auto">
+    <a href="#how">Как это работает</a><a href="#formats">Форматы</a><a href="#examples">Примеры</a><a href="#prices">Тарифы</a><a href="#faq">Вопросы</a>
   </nav>
-  <a href="Create.dc.html" style="font-size:15px;padding:10px 4px">Войти</a>
-  <a href="Create.dc.html" style="background:#1E2024;color:#FFFFFF;padding:12px 18px;border-radius:10px;font-weight:500;font-size:15px">Создать AURA</a>
+  <span style="flex:1"></span>
+  <a class="hdr-login" href="Create.dc.html" style="font-size:15px;padding:10px 4px">Войти</a>
+  <a class="btn-dark hdr-cta" href="Create.dc.html" style="padding:12px 18px;font-size:15px;flex:none">Создать AURA</a>
+  <button type="button" class="hdr-burger" aria-label="Меню" onClick="{{ toggleMenu }}" style="width:44px;height:44px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;align-items:center;justify-content:center;cursor:pointer;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="position:absolute;top:76px;left:16px;right:16px;z-index:25;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:8px;box-shadow:0 20px 40px rgba(30,32,36,.12);display:flex;flex-direction:column;font-size:17px;animation:rise .2s ease-out">
+      <a href="#how" onClick="{{ closeMenu }}" style="padding:14px 12px">Как это работает</a><a href="#formats" onClick="{{ closeMenu }}" style="padding:14px 12px">Форматы</a><a href="#examples" onClick="{{ closeMenu }}" style="padding:14px 12px">Примеры</a><a href="#prices" onClick="{{ closeMenu }}" style="padding:14px 12px">Тарифы</a><a href="#faq" onClick="{{ closeMenu }}" style="padding:14px 12px">Вопросы</a><a href="Create.dc.html" style="padding:14px 12px;color:#5F636C">Войти</a>
+    </nav>
+  </sc-if>
 </header>
 
-<section id="top" style="max-width:1200px;margin:0 auto;padding:56px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-  <div style="flex:1 1 520px;min-width:0">
-    <p style="margin:0 0 14px;font-size:14px;color:#1F7A58;background:#EEF9F4;display:inline-block;padding:6px 12px;border-radius:999px">✨ AI‑ассистент для бизнеса услуг</p>
-    <h1 style="margin:0 0 18px;font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-0.03em;font-weight:600">Ваш бизнес отвечает клиентам сам — голосом и текстом</h1>
-    <p style="margin:0 0 28px;font-size:19px;line-height:1.5;color:#5F636C;max-width:560px">AURA изучает ваш сайт и соцсети, проходит с вами интервью и дальше сама отвечает на вопросы и записывает клиентов. Своя страница, как в Taplink, и виджет на сайт.</p>
-    <form style="display:flex;flex-wrap:wrap;gap:10px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:8px;max-width:600px" onSubmit="{{ noSubmit }}">
+<section id="top" class="hero" style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;box-sizing:border-box">
+  <div class="hero-copy" style="min-width:0">
+    <p style="margin:0 0 16px;display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#1E2024;background:#FFFFFF;border:1px solid #ECE8E1;padding:5px 12px 5px 5px;border-radius:999px"><span style="width:24px;height:24px;border-radius:50%;background:#1E2024;color:#FFFFFF;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center">E</span>Пилот: Extendess · 6 салонов красоты</p>
+    <h1 style="margin:0 0 18px;font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-0.035em;font-weight:600;text-wrap:balance">Ваш бизнес отвечает клиентам сам — голосом и текстом</h1>
+    <p class="lead-d" style="margin:0;font-size:19px;line-height:1.5;color:#5F636C;max-width:560px">AURA изучает ваш сайт и соцсети, проходит с вами интервью и дальше сама отвечает на вопросы и записывает клиентов. Своя страница, как в Taplink, и виджет на сайт.</p>
+    <p class="lead-m" style="margin:0;font-size:17px;line-height:1.5;color:#5F636C">AI‑администратор для вашего бизнеса: отвечает и записывает 24/7.</p>
+  </div>
+  <div class="hero-act" style="min-width:0">
+    <form style="display:flex;flex-wrap:wrap;gap:10px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:8px;max-width:600px;box-shadow:0 12px 30px -18px rgba(30,32,36,.25)" onSubmit="{{ noSubmit }}">
       <label for="hero-url" style="position:absolute;left:-9999px">Ссылка на сайт или соцсеть</label>
-      <input id="hero-url" type="text" placeholder="Ссылка на сайт, Instagram или Яндекс Карты" style="flex:1 1 280px;min-width:0;border:0;outline:none;font:inherit;font-size:16px;padding:12px 12px;background:transparent;color:#1E2024">
-      <a href="Create.dc.html" style="background:#1E2024;color:#FFFFFF;padding:14px 20px;border-radius:10px;font-weight:500;font-size:16px;white-space:nowrap">Создать мою AURA</a>
+      <input id="hero-url" type="text" placeholder="Ссылка на сайт, Instagram или Яндекс Карты" style="flex:1 1 260px;min-width:0;border:0;outline:none;font:inherit;font-size:16px;padding:12px 12px;background:transparent;color:#1E2024">
+      <a class="btn-dark" href="Create.dc.html" style="flex:1 0 auto;padding:14px 20px;font-size:16px;white-space:nowrap">Создать мою AURA</a>
     </form>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
-      <a href="Create.dc.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Только страница</a>
-      <a href="Create.dc.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>Только виджет на сайт</a>
-      <a href="Extendess.dc.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;font-size:14px;color:#1F7A58">Посмотреть пример →</a>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;font-size:14px;color:#5F636C">
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A58" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Бесплатно</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A58" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Без кода</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A58" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Готово за 15 минут</span>
     </div>
-    <p style="margin:14px 0 0;font-size:13px;color:#5F636C">Бесплатно. Без кода. Первая AURA — за пару минут.</p>
   </div>
 
-  <div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
+  <div class="hero-phone" style="min-width:0">
     <div aria-label="Пример: клиент говорит с AURA на странице бизнеса" role="img" style="width:316px;max-width:100%;padding:7px;border-radius:50px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(30,32,36,.06),0 0 0 1px #D3CEC6,0 34px 70px -34px rgba(30,32,36,.38),0 10px 24px -12px rgba(30,32,36,.18)">
       <div style="position:relative;height:640px;border-radius:43px;overflow:hidden;background:#FAF8F4;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(30,32,36,.08)">
         <span aria-hidden="true" style="position:absolute;top:9px;left:50%;transform:translateX(-50%);width:82px;height:24px;border-radius:999px;background:#141517;z-index:5"></span>
@@ -184,105 +217,212 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         </div>
       </div>
     </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:#5F636C">
+      <span>Живой пример — «Студия красоты»</span>
+      <button type="button" onClick="{{ openW }}" style="font:inherit;font-size:14px;font-weight:500;color:#1F7A58;background:#EEF9F4;border:0;border-radius:999px;padding:8px 14px;cursor:pointer">Попробовать самому →</button>
+    </div>
   </div>
 </section>
 
-<section id="how" style="background:#FFFFFF;border-top:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1">
-  <div style="max-width:1200px;margin:0 auto;padding:72px 24px">
-    <h2 style="margin:0 0 8px;font-size:36px;letter-spacing:-0.02em;font-weight:600">Три шага до своей AURA</h2>
-    <p style="margin:0 0 36px;font-size:17px;color:#5F636C">Никаких конструкторов и блоков — AURA собирает всё сама.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-      <div style="border:1px solid #ECE8E1;border-radius:16px;padding:24px;background:#FAF8F4">
-        <p style="margin:0 0 16px;width:32px;height:32px;border-radius:50%;background:#EEF9F4;color:#1F7A58;display:flex;align-items:center;justify-content:center;font-weight:600">1</p>
-        <h3 style="margin:0 0 8px;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🔗</span>Добавьте ссылку</h3>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Сайт, Instagram, VK, Telegram или Яндекс Карты. AURA сама соберёт услуги, цены, фото, адрес и отзывы.</p>
+<section id="how" data-tip="Покажу, как создать AURA за 3 шага" style="background:#FFFFFF;border-top:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1">
+  <div style="max-width:1200px;margin:0 auto;padding:88px 24px">
+    <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:44px">
+      <div>
+        <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Как это работает</p>
+        <h2 style="margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Три шага до своей AURA</h2>
       </div>
-      <div style="border:1px solid #ECE8E1;border-radius:16px;padding:24px;background:#FAF8F4">
-        <p style="margin:0 0 16px;width:32px;height:32px;border-radius:50%;background:#EEF9F4;color:#1F7A58;display:flex;align-items:center;justify-content:center;font-weight:600">2</p>
-        <h3 style="margin:0 0 8px;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🎙️</span>Пройдите интервью</h3>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Около 10 минут голосом или текстом: чем вы отличаетесь, как записывать, что отвечать на частые вопросы.</p>
+      <p style="margin:0;font-size:17px;color:#5F636C;max-width:380px">Никаких конструкторов и блоков — AURA собирает всё сама.</p>
+    </div>
+    <div style="position:relative">
+      <span class="steps-line" aria-hidden="true" style="position:absolute;left:16px;right:16px;top:16px;height:1px;background:repeating-linear-gradient(90deg,#C9BCFB 0 6px,transparent 6px 12px)"></span>
+      <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+        <div class="reveal" style="display:flex;flex-direction:column;gap:14px">
+          <span style="width:32px;height:32px;border-radius:50%;background:#1E2024;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;box-shadow:0 0 0 6px #FFFFFF">1</span>
+          <h3 style="margin:6px 0 0;font-size:20px;font-weight:600">Добавьте ссылку</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Сайт, Instagram, VK, Telegram или Яндекс Карты. AURA сама соберёт услуги, цены, фото, адрес и отзывы.</p>
+          <div aria-hidden="true" style="margin-top:6px;border:1px solid #ECE8E1;border-radius:14px;background:#FAF8F4;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <span style="display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:10px;padding:9px 10px;font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F636C" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>studia-krasoty.ru</span>
+            <span style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px"><span style="padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">✓ 24 услуги</span><span style="padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">✓ 6 мастеров</span><span style="padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">✓ 180 отзывов</span></span>
+          </div>
+        </div>
+        <div class="reveal" style="display:flex;flex-direction:column;gap:14px">
+          <span style="width:32px;height:32px;border-radius:50%;background:#1E2024;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;box-shadow:0 0 0 6px #FFFFFF">2</span>
+          <h3 style="margin:6px 0 0;font-size:20px;font-weight:600">Пройдите интервью</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Около 10 минут голосом или текстом: чем вы отличаетесь, как записывать, что отвечать на частые вопросы.</p>
+          <div aria-hidden="true" style="margin-top:6px;border:1px solid #ECE8E1;border-radius:14px;background:#FAF8F4;padding:14px;display:flex;align-items:center;gap:12px">
+            <span class="orb" style="width:36px;height:36px;display:block;flex:none;animation:breathe 3s ease-in-out infinite"></span>
+            <span style="display:flex;align-items:center;gap:3px;height:28px;flex:1">
+              <span style="width:3px;height:100%;border-radius:2px;background:#8B7BE0;transform-origin:center;animation:bar 1s ease-in-out infinite"></span><span style="width:3px;height:100%;border-radius:2px;background:#8B7BE0;animation:bar 1s ease-in-out .15s infinite"></span><span style="width:3px;height:100%;border-radius:2px;background:#8B7BE0;animation:bar 1s ease-in-out .3s infinite"></span><span style="width:3px;height:100%;border-radius:2px;background:#8B7BE0;animation:bar 1s ease-in-out .45s infinite"></span><span style="width:3px;height:100%;border-radius:2px;background:#8B7BE0;animation:bar 1s ease-in-out .6s infinite"></span><span style="width:3px;height:100%;border-radius:2px;background:#C9BCFB;animation:bar 1s ease-in-out .75s infinite"></span><span style="width:3px;height:100%;border-radius:2px;background:#C9BCFB;animation:bar 1s ease-in-out .9s infinite"></span>
+            </span>
+            <span style="font-size:12px;color:#5F636C">4 / 12</span>
+          </div>
+        </div>
+        <div class="reveal" style="display:flex;flex-direction:column;gap:14px">
+          <span style="width:32px;height:32px;border-radius:50%;background:#1E2024;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;box-shadow:0 0 0 6px #FFFFFF">3</span>
+          <h3 style="margin:6px 0 0;font-size:20px;font-weight:600">Получите AURA</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Ссылка hiaura.me/ваш‑бизнес, QR‑код для ресепшена и код виджета для сайта.</p>
+          <div aria-hidden="true" style="margin-top:6px;border:1px solid #ECE8E1;border-radius:14px;background:#FAF8F4;padding:14px;display:flex;align-items:center;gap:12px">
+            <svg width="44" height="44" viewBox="0 0 7 7" shape-rendering="crispEdges" style="flex:none;background:#FFFFFF;border-radius:6px;padding:4px"><path fill="#1E2024" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z"/><path fill="#FFFFFF" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"/></svg>
+            <span style="display:flex;flex-direction:column;gap:4px;font-size:13px;min-width:0"><span style="font-weight:600">hiaura.me/studia</span><span style="color:#1F7A58">● AURA онлайн</span></span>
+          </div>
+        </div>
       </div>
-      <div style="border:1px solid #ECE8E1;border-radius:16px;padding:24px;background:#FAF8F4">
-        <p style="margin:0 0 16px;width:32px;height:32px;border-radius:50%;background:#EEF9F4;color:#1F7A58;display:flex;align-items:center;justify-content:center;font-weight:600">3</p>
-        <h3 style="margin:0 0 8px;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🎉</span>Получите AURA</h3>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Ссылка hiaura.me/ваш‑бизнес, QR‑код для ресепшена и код виджета для сайта.</p>
+    </div>
+  </div>
+</section>
+
+<section id="formats" data-tip="Страница, виджет или всё сразу?" style="max-width:1200px;margin:0 auto;padding:88px 24px">
+  <div class="reveal" style="margin-bottom:40px">
+    <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Форматы</p>
+    <h2 style="margin:0 0 10px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Одна AURA — везде, где ваши клиенты</h2>
+    <p style="margin:0;font-size:17px;color:#5F636C">Выберите формат или используйте все сразу.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div aria-hidden="true" style="height:190px;background:linear-gradient(160deg,#EEF9F4,#F5F2FE);display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+        <div style="width:150px;height:170px;border-radius:24px 24px 0 0;background:#FFFFFF;border:1px solid #ECE8E1;border-bottom:0;box-shadow:0 -10px 30px rgba(30,32,36,.08);display:flex;flex-direction:column;align-items:center;padding:16px 12px 0;gap:8px;box-sizing:border-box">
+          <span style="width:30px;height:30px;border-radius:50%;background:#1E2024;color:#FFFFFF;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center">E</span>
+          <span style="width:70px;height:6px;border-radius:3px;background:#1E2024"></span>
+          <span style="width:90px;height:5px;border-radius:3px;background:#ECE8E1"></span>
+          <span class="orb" style="margin-top:8px;width:54px;height:54px;display:block;animation:breathe 3s ease-in-out infinite"></span>
+        </div>
+      </div>
+      <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px">
+        <h3 style="margin:0;font-size:20px;font-weight:600">Страница</h3>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Как Taplink, только она разговаривает. Ставьте ссылку в соцсети, Яндекс Карты, 2ГИС и на QR‑код.</p>
+        <a href="Extendess.dc.html" style="margin-top:4px;font-size:14px;color:#1F7A58">hiaura.me/extendess →</a>
+      </div>
+    </div>
+    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div aria-hidden="true" style="height:190px;background:linear-gradient(160deg,#E6F6FB,#F4F1EB);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+        <div style="width:100%;max-width:250px;height:150px;border-radius:12px;background:#FFFFFF;border:1px solid #ECE8E1;box-shadow:0 14px 30px rgba(30,32,36,.08);overflow:hidden;position:relative">
+          <div style="height:22px;background:#F4F1EB;display:flex;align-items:center;gap:5px;padding:0 9px"><span style="width:7px;height:7px;border-radius:50%;background:#E4A79B"></span><span style="width:7px;height:7px;border-radius:50%;background:#EBCB86"></span><span style="width:7px;height:7px;border-radius:50%;background:#9FD3B2"></span><span style="margin-left:8px;height:10px;flex:1;border-radius:5px;background:#FFFFFF"></span></div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:7px"><span style="width:60%;height:8px;border-radius:4px;background:#1E2024"></span><span style="width:85%;height:5px;border-radius:3px;background:#ECE8E1"></span><span style="width:70%;height:5px;border-radius:3px;background:#ECE8E1"></span></div>
+          <span class="orb" style="position:absolute;left:50%;bottom:12px;margin-left:-20px;width:40px;height:40px;display:block;animation:breathe 3s ease-in-out infinite"></span>
+        </div>
+      </div>
+      <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px">
+        <h3 style="margin:0;font-size:20px;font-weight:600">Виджет на сайт</h3>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Сфера по центру внизу сайта. Одна строка кода или готовые инструкции для Tilda и WordPress. Цвет сферы — ваш.</p>
+        <p style="margin:4px 0 0;font-size:12px;color:#5F636C;font-family:ui-monospace,Menlo,monospace;background:#F4F1EB;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere">&lt;script src="hiaura.me/w/extendess.js"&gt;&lt;/script&gt;</p>
+      </div>
+    </div>
+    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+      <div aria-hidden="true" style="height:190px;background:linear-gradient(160deg,#FBF4E2,#F3EEFC);position:relative;overflow:hidden">
+        <span class="orb" style="position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:block;z-index:1"></span>
+        <span style="position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px dashed #D9D3C8"></span>
+        <span style="position:absolute;left:14%;top:18%;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #ECE8E1">YCLIENTS</span>
+        <span style="position:absolute;right:10%;top:22%;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #ECE8E1">Telegram</span>
+        <span style="position:absolute;left:8%;bottom:20%;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #ECE8E1">Яндекс Карты</span>
+        <span style="position:absolute;right:14%;bottom:16%;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #ECE8E1">2ГИС</span>
+        <span style="position:absolute;left:44%;bottom:6%;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #ECE8E1">DIKIDI</span>
+      </div>
+      <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px">
+        <h3 style="margin:0;font-size:20px;font-weight:600">Подключения</h3>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Записи сразу в вашу CRM, уведомления в Telegram, отзывы с карт. AURA знает о бизнесе больше.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="formats" style="max-width:1200px;margin:0 auto;padding:72px 24px">
-  <h2 style="margin:0 0 8px;font-size:36px;letter-spacing:-0.02em;font-weight:600">Одна AURA — везде, где ваши клиенты</h2>
-  <p style="margin:0 0 36px;font-size:17px;color:#5F636C">Выберите формат или используйте все сразу.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-    <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px">
-      <h3 style="margin:0;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">📱</span>Страница</h3>
-      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Как Taplink, только она разговаривает. Ставьте ссылку в соцсети, Яндекс Карты, 2ГИС и на QR‑код.</p>
-      <p style="margin:6px 0 0;font-size:14px;color:#1F7A58">hiaura.me/extendess</p>
+<section id="interview" data-tip="Хотите, проведу интервью прямо сейчас?" style="background:#1E2024;color:#F1EFEA">
+  <div style="max-width:1200px;margin:0 auto;padding:88px 24px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div class="reveal" style="flex:1 1 420px;min-width:0">
+      <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7ED8B2">Интервью</p>
+      <h2 style="margin:0 0 14px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">AURA берёт у вас интервью</h2>
+      <p style="margin:0 0 24px;font-size:17px;line-height:1.55;color:#A3A6AB;max-width:480px">Как новый администратор в первый день: спрашивает обо всём, что знаете только вы. После интервью она отвечает так, как ответили бы вы — голосом и текстом.</p>
+      <a href="Create.dc.html" style="display:inline-flex;background:#F1EFEA;color:#141517;padding:14px 20px;border-radius:10px;font-weight:500;font-size:16px">Начать интервью</a>
     </div>
-    <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px">
-      <h3 style="margin:0;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">💻</span>Виджет на сайт</h3>
-      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Сфера по центру внизу сайта. Одна строка кода или готовые инструкции для Tilda и WordPress. Цвет сферы — ваш.</p>
-      <p style="margin:6px 0 0;font-size:13px;color:#5F636C;font-family:ui-monospace,Menlo,monospace;background:#F4F1EB;padding:8px 10px;border-radius:8px">&lt;script src="hiaura.me/w/extendess.js"&gt;&lt;/script&gt;</p>
-    </div>
-    <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px">
-      <h3 style="margin:0;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🔌</span>Подключения</h3>
-      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Записи сразу в вашу CRM, уведомления в Telegram, отзывы с карт. AURA знает о бизнесе больше.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
-        <span style="font-size:13px;padding:5px 10px;border-radius:999px;background:#F4F1EB">YCLIENTS</span><span style="font-size:13px;padding:5px 10px;border-radius:999px;background:#F4F1EB">Telegram</span><span style="font-size:13px;padding:5px 10px;border-radius:999px;background:#F4F1EB">Яндекс Карты</span><span style="font-size:13px;padding:5px 10px;border-radius:999px;background:#F4F1EB">2ГИС</span><span style="font-size:13px;padding:5px 10px;border-radius:999px;background:#F4F1EB">DIKIDI</span>
+    <div class="reveal" style="flex:1 1 440px;min-width:0;background:#25282C;border:1px solid #33373C;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;height:430px;box-sizing:border-box">
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #33373C">
+        <span class="orb" style="width:30px;height:30px;display:block;flex:none;animation:breathe 3s ease-in-out infinite"></span>
+        <span style="display:flex;flex-direction:column;flex:1"><span style="font-size:14px;font-weight:600">Интервью с AURA</span><span style="font-size:12px;color:#A3A6AB">{{ ivStatus }}</span></span>
+        <span style="width:90px;height:4px;border-radius:2px;background:#33373C;overflow:hidden"><span style="{{ ivBar }}"></span></span>
+      </div>
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden">
+        <sc-for list="{{ ivMsgs }}" as="v" hint-placeholder-count="3">
+          <sc-if value="{{ v.aura }}" hint-placeholder-val="{{ true }}"><div style="flex-shrink:0;align-self:flex-start;max-width:86%;display:flex;gap:8px;align-items:flex-end;animation:rise .3s ease-out"><span class="orb" style="width:22px;height:22px;display:block;flex:none"></span><p style="margin:0;background:#33373C;padding:11px 14px;border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.45">{{ v.text }}<span style="{{ v.caret }}"></span></p></div></sc-if>
+          <sc-if value="{{ v.voice }}" hint-placeholder-val="{{ false }}"><div style="flex-shrink:0;align-self:flex-end;display:flex;align-items:center;gap:3px;height:40px;padding:0 16px;border-radius:16px 16px 4px 16px;background:#F1EFEA;animation:rise .3s ease-out"><span style="width:3px;height:18px;border-radius:2px;background:#1E2024;animation:bar .8s ease-in-out infinite"></span><span style="width:3px;height:18px;border-radius:2px;background:#1E2024;animation:bar .8s ease-in-out .1s infinite"></span><span style="width:3px;height:18px;border-radius:2px;background:#1E2024;animation:bar .8s ease-in-out .2s infinite"></span><span style="width:3px;height:18px;border-radius:2px;background:#1E2024;animation:bar .8s ease-in-out .3s infinite"></span><span style="width:3px;height:18px;border-radius:2px;background:#1E2024;animation:bar .8s ease-in-out .4s infinite"></span><span style="width:3px;height:18px;border-radius:2px;background:#1E2024;animation:bar .8s ease-in-out .5s infinite"></span><span style="margin-left:8px;font-size:12px;color:#5F636C">говорите…</span></div></sc-if>
+          <sc-if value="{{ v.me }}" hint-placeholder-val="{{ false }}"><p style="margin:0;flex-shrink:0;align-self:flex-end;max-width:82%;background:#F1EFEA;color:#141517;padding:11px 14px;border-radius:16px 16px 4px 16px;font-size:15px;line-height:1.45;animation:rise .3s ease-out">{{ v.text }}</p></sc-if>
+        </sc-for>
       </div>
     </div>
   </div>
 </section>
 
-<section id="interview" style="background:#1E2024;color:#F1EFEA">
-  <div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-    <div style="flex:1 1 440px;min-width:0">
-      <h2 style="margin:0 0 12px;font-size:36px;letter-spacing:-0.02em;font-weight:600">AURA берёт у вас интервью 🎙️</h2>
-      <p style="margin:0 0 20px;font-size:17px;line-height:1.55;color:#A3A6AB">Как новый администратор в первый день: спрашивает обо всём, что знаете только вы. После интервью она отвечает так, как ответили бы вы — голосом и текстом.</p>
-      <a href="Create.dc.html" style="display:inline-block;background:#F1EFEA;color:#141517;padding:14px 20px;border-radius:10px;font-weight:500;font-size:16px">Начать интервью</a>
-    </div>
-    <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:10px">
-      <p style="margin:0;background:#25282C;padding:14px 16px;border-radius:14px;font-size:15px">Чем ваш салон отличается от соседних?</p>
-      <p style="margin:0;background:#25282C;padding:14px 16px;border-radius:14px;font-size:15px">Кого из мастеров советовать на окрашивание, а кого — на маникюр?</p>
-      <p style="margin:0;background:#25282C;padding:14px 16px;border-radius:14px;font-size:15px">Какие правила отмены и предоплаты?</p>
-      <p style="margin:0;background:#25282C;padding:14px 16px;border-radius:14px;font-size:15px">Что отвечать, если клиент недоволен? Когда звать человека?</p>
-    </div>
+<section style="max-width:1200px;margin:0 auto;padding:88px 24px">
+  <div class="reveal" style="margin-bottom:40px">
+    <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Зачем бизнесу</p>
+    <h2 style="margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Администратор, который не спит и не устаёт</h2>
   </div>
-</section>
-
-<section style="max-width:1200px;margin:0 auto;padding:72px 24px">
-  <h2 style="margin:0 0 36px;font-size:36px;letter-spacing:-0.02em;font-weight:600">Зачем это бизнесу</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-    <div style="border-top:2px solid #1E2024;padding-top:18px"><h3 style="margin:0 0 8px;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🌙</span>Не теряете клиентов ночью</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Клиент спрашивает в 23:40 — AURA отвечает и записывает, пока вы спите.</p></div>
-    <div style="border-top:2px solid #1E2024;padding-top:18px"><h3 style="margin:0 0 8px;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">☕️</span>Администратор свободен</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Цены, адрес, «есть ли окно» — AURA снимает повторяющиеся вопросы.</p></div>
-    <div style="border-top:2px solid #1E2024;padding-top:18px"><h3 style="margin:0 0 8px;font-size:19px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">💸</span>Окупается одной записью</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Один новый клиент в месяц покрывает подписку.</p></div>
-  </div>
-</section>
-
-<section id="prices" style="background:#FFFFFF;border-top:1px solid #ECE8E1">
-  <div style="max-width:1200px;margin:0 auto;padding:72px 24px">
-    <h2 style="margin:0 0 36px;font-size:36px;letter-spacing:-0.02em;font-weight:600">Тарифы</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-      <div style="border:1px solid #ECE8E1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🌱</span>Бесплатно</h3><p style="margin:0;font-size:30px;font-weight:600">0 ₽</p><p style="margin:0;font-size:14px;line-height:1.5;color:#5F636C">Страница, 30 диалогов текстом в месяц, подпись hiaura</p></div>
-      <div style="border:1px solid #ECE8E1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">💬</span>Текст</h3><p style="margin:0;font-size:30px;font-weight:600">590 ₽<span style="font-size:14px;font-weight:400;color:#5F636C"> / мес</span></p><p style="margin:0;font-size:14px;line-height:1.5;color:#5F636C">300 диалогов, запись, календарь, без подписи</p></div>
-      <div style="border:1px solid #C9BCFB;background:#F5F2FE;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px;font-weight:600;color:#5B47C9"><span aria-hidden="true" style="margin-right:8px">🎧</span>Голос</h3><p style="margin:0;font-size:30px;font-weight:600">1 290 ₽<span style="font-size:14px;font-weight:400;color:#5F636C"> / мес</span></p><p style="margin:0;font-size:14px;line-height:1.5;color:#5F636C">300 диалогов голосом и текстом, свой домен</p></div>
-      <div style="border:1px solid #ECE8E1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px;font-weight:600"><span aria-hidden="true" style="margin-right:8px">🚀</span>Бизнес</h3><p style="margin:0;font-size:30px;font-weight:600">4 990 ₽<span style="font-size:14px;font-weight:400;color:#5F636C"> / мес</span></p><p style="margin:0;font-size:14px;line-height:1.5;color:#5F636C">До 5 мастеров, виджет, YCLIENTS, статистика</p></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em">23:40</p>
+      <h3 style="margin:8px 0 0;font-size:18px;font-weight:600">Клиент записан, пока вы спите</h3>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Вопросы приходят вечером и ночью — AURA отвечает сразу и ставит запись.</p>
+    </div>
+    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em">10<span style="font-size:24px;letter-spacing:0;color:#5F636C"> мин</span></p>
+      <h3 style="margin:8px 0 0;font-size:18px;font-weight:600">Вместо недели обучения</h3>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Одно интервью — и AURA знает цены, мастеров и правила. Администратор свободен от «сколько стоит?».</p>
+    </div>
+    <div class="reveal" style="background:#F5F2FE;border:1px solid #C9BCFB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em;color:#5B47C9">1<span style="font-size:24px;letter-spacing:0"> запись</span></p>
+      <h3 style="margin:8px 0 0;font-size:18px;font-weight:600">Окупает подписку за месяц</h3>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Один новый клиент в месяц покрывает тариф. Всё остальное — ваш плюс.</p>
     </div>
   </div>
 </section>
 
-<section id="examples" style="border-top:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1;background:#FAF8F4">
-  <div style="max-width:1200px;margin:0 auto;padding:72px 24px 64px">
+<section id="prices" data-tip="Помогу выбрать тариф" style="background:#FFFFFF;border-top:1px solid #ECE8E1">
+  <div style="max-width:1200px;margin:0 auto;padding:88px 24px">
+    <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px">
+      <div>
+        <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Тарифы</p>
+        <h2 style="margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Начните бесплатно</h2>
+      </div>
+      <p style="margin:0;font-size:15px;color:#5F636C">Закончились диалоги? +100 — 290 ₽, +300 — 699 ₽</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:stretch">
+      <div class="reveal" style="border:1px solid #ECE8E1;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-size:17px;font-weight:600">Бесплатно</h3>
+        <p style="margin:0;font-size:36px;font-weight:600;letter-spacing:-0.02em">0 ₽</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;color:#5F636C;flex:1"><li>✓ Своя страница</li><li>✓ 30 диалогов текстом</li><li>✓ Подпись hiaura</li></ul>
+        <a class="btn-line" href="Create.dc.html" style="padding:12px;font-size:15px">Начать</a>
+      </div>
+      <div class="reveal" style="border:1px solid #ECE8E1;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-size:17px;font-weight:600">Текст</h3>
+        <p style="margin:0;font-size:36px;font-weight:600;letter-spacing:-0.02em">590 ₽<span style="font-size:14px;font-weight:400;letter-spacing:0;color:#5F636C"> / мес</span></p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;color:#5F636C;flex:1"><li>✓ 300 диалогов</li><li>✓ Запись и календарь</li><li>✓ Без подписи hiaura</li></ul>
+        <a class="btn-line" href="Create.dc.html" style="padding:12px;font-size:15px">Выбрать</a>
+      </div>
+      <div class="reveal" style="position:relative;border:1.5px solid #8B7BE0;background:#F5F2FE;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px -24px rgba(91,71,201,.45)">
+        <span style="position:absolute;top:-12px;left:24px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#5B47C9;color:#FFFFFF">Популярный</span>
+        <h3 style="margin:0;font-size:17px;font-weight:600;color:#5B47C9">Голос</h3>
+        <p style="margin:0;font-size:36px;font-weight:600;letter-spacing:-0.02em">1 290 ₽<span style="font-size:14px;font-weight:400;letter-spacing:0;color:#5F636C"> / мес</span></p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;color:#5F636C;flex:1"><li>✓ 300 диалогов голосом и текстом</li><li>✓ Свой домен</li><li>✓ Всё из «Текст»</li></ul>
+        <a class="btn-dark" href="Create.dc.html" style="padding:12px;font-size:15px">Выбрать</a>
+      </div>
+      <div class="reveal" style="border:1px solid #ECE8E1;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-size:17px;font-weight:600">Бизнес</h3>
+        <p style="margin:0;font-size:36px;font-weight:600;letter-spacing:-0.02em">4 990 ₽<span style="font-size:14px;font-weight:400;letter-spacing:0;color:#5F636C"> / мес</span></p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;color:#5F636C;flex:1"><li>✓ До 5 мастеров</li><li>✓ Виджет и YCLIENTS</li><li>✓ Статистика</li></ul>
+        <a class="btn-line" href="Create.dc.html" style="padding:12px;font-size:15px">Выбрать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="examples" data-tip="Соберу пример для вашего бизнеса" style="border-top:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1;background:#FAF8F4">
+  <div style="max-width:1200px;margin:0 auto;padding:88px 24px 72px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px">
       <div style="flex:1 1 420px;min-width:0">
-        <h2 style="margin:0 0 8px;font-size:36px;letter-spacing:-0.02em;font-weight:600">Созданные AURA</h2>
+        <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Примеры</p>
+        <h2 style="margin:0 0 10px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Созданные AURA</h2>
         <p style="margin:0;font-size:17px;color:#5F636C">Салоны, клиники, кофейни, школы — AURA подстраивается под любой бизнес услуг.</p>
       </div>
-      <div style="text-align:right">
-        <p style="margin:0;font-size:44px;line-height:1;font-weight:600;letter-spacing:-0.03em;color:#1E2024">[ЧИСЛО]</p>
-        <p style="margin:8px 0 0;display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#1F7A58"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#1F7A58;display:inline-block"></span>AURA уже создано</p>
-      </div>
+      <p style="margin:0;display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#1F7A58;background:#EEF9F4;padding:8px 14px;border-radius:999px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#1F7A58;display:inline-block;animation:dot 1.6s infinite"></span>Первые бизнесы уже с AURA</p>
     </div>
     <div ref="{{ setScroller }}" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none">
       <a href="Extendess.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -309,7 +449,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Барбершоп</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Стрижки и бритьё, выбор мастера, свободное время</p>
-          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/[имя] →</p>
+          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/barber-ivan →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -325,7 +465,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Фитнес‑студия</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Расписание групп, абонементы, пробное занятие</p>
-          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/[имя] →</p>
+          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/fit-studio →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -341,7 +481,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Кофейня</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Меню, часы работы, бронь стола на компанию</p>
-          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/[имя] →</p>
+          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/coffee-point →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -357,7 +497,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Стоматология</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Запись к врачу, цены на приём, как подготовиться</p>
-          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/[имя] →</p>
+          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/dent-smile →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -373,7 +513,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Автосервис</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Запись на ТО и шиномонтаж, примерная стоимость</p>
-          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/[имя] →</p>
+          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/auto-pro →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -389,7 +529,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Школа английского</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Уровни и группы, стоимость, пробный урок</p>
-          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/[имя] →</p>
+          <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/english-hub →</p>
         </div>
       </a>
     </div>
@@ -401,17 +541,52 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   </div>
 </section>
 
-<section style="max-width:1200px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
-  <span class="orb" style="width:120px;height:120px;display:block"></span>
-  <h2 style="margin:0;font-size:40px;letter-spacing:-0.02em;font-weight:600">Скажите «привет» своей AURA 👋</h2>
-  <a href="Create.dc.html" style="background:#1E2024;color:#FFFFFF;padding:16px 24px;border-radius:10px;font-weight:500;font-size:17px">Создать мою AURA бесплатно</a>
+<section id="faq" data-tip="Не нашли ответ? Спросите меня" style="max-width:1200px;margin:0 auto;padding:88px 24px;display:flex;flex-wrap:wrap;gap:48px">
+  <div class="reveal" style="flex:1 1 300px;min-width:0">
+    <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Вопросы</p>
+    <h2 style="margin:0 0 14px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Частые вопросы</h2>
+    <p style="margin:0 0 20px;font-size:16px;line-height:1.5;color:#5F636C">Не нашли ответ — спросите AURA, она знает про hiaura всё.</p>
+    <button type="button" onClick="{{ openW }}" class="btn-line" style="font:inherit;font-size:15px;font-weight:500;padding:12px 16px;gap:10px;cursor:pointer"><span class="orb" style="width:20px;height:20px;display:block"></span>Спросить AURA</button>
+  </div>
+  <div class="faq" style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column">
+    <details open style="border-bottom:1px solid #ECE8E1;padding:20px 0"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Что если AURA ответит неправильно?<span class="faq-plus" aria-hidden="true" style="font-size:24px;font-weight:400;color:#5F636C">+</span></summary><p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#5F636C">AURA отвечает только по вашей базе знаний. Если ответа нет, она не придумывает, а передаёт вопрос вам — он появится в разделе «Без ответа», и после вашего ответа AURA его запомнит.</p></details>
+    <details style="border-bottom:1px solid #ECE8E1;padding:20px 0"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Когда AURA зовёт человека?<span class="faq-plus" aria-hidden="true" style="font-size:24px;font-weight:400;color:#5F636C">+</span></summary><p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#5F636C">Когда клиент недоволен, просит администратора или вопрос выходит за рамки правил из интервью. Вы получаете уведомление в Telegram с перепиской.</p></details>
+    <details style="border-bottom:1px solid #ECE8E1;padding:20px 0"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Где хранятся данные клиентов?<span class="faq-plus" aria-hidden="true" style="font-size:24px;font-weight:400;color:#5F636C">+</span></summary><p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#5F636C">[УТОЧНИТЬ: хранение и обработка персональных данных по 152‑ФЗ — серверы в РФ, согласие клиента на обработку.]</p></details>
+    <details style="border-bottom:1px solid #ECE8E1;padding:20px 0"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Нужно ли что-то программировать?<span class="faq-plus" aria-hidden="true" style="font-size:24px;font-weight:400;color:#5F636C">+</span></summary><p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#5F636C">Нет. Страница работает сразу по ссылке. Для виджета — одна строка кода или готовая инструкция для Tilda и WordPress.</p></details>
+    <details style="border-bottom:1px solid #ECE8E1;padding:20px 0"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Можно ли отменить подписку?<span class="faq-plus" aria-hidden="true" style="font-size:24px;font-weight:400;color:#5F636C">+</span></summary><p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#5F636C">Да, в любой момент в кабинете. AURA перейдёт на бесплатный тариф, страница и база знаний сохранятся.</p></details>
+  </div>
 </section>
 
-<footer style="border-top:1px solid #ECE8E1;padding:24px 24px 140px;text-align:center;font-size:13px;color:#5F636C">hiaura.me · AI‑ассистент для бизнеса услуг</footer>
-<div style="position:fixed;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:20;pointer-events:none">
-  <p style="margin:0;position:relative;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px rgba(30,32,36,.12);pointer-events:auto">Спросите AURA, как всё устроено
+<section style="padding:0 24px 88px">
+  <div class="reveal" style="max-width:1152px;margin:0 auto;background:#1E2024;color:#F1EFEA;border-radius:32px;padding:clamp(40px,6vw,72px) 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;position:relative;overflow:hidden">
+    <span aria-hidden="true" style="position:absolute;width:520px;height:520px;border-radius:50%;left:50%;top:-300px;margin-left:-260px;background:radial-gradient(circle,rgba(126,216,178,.22) 0%,rgba(126,216,178,0) 65%)"></span>
+    <span class="orb" style="position:relative;width:96px;height:96px;display:block;animation:breathe 3.2s ease-in-out infinite"></span>
+    <h2 style="position:relative;margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-0.03em;font-weight:600">Скажите «привет» своей AURA 👋</h2>
+    <p style="position:relative;margin:0;font-size:17px;color:#A3A6AB">Вставьте ссылку — первая версия будет готова через пару минут.</p>
+    <form style="position:relative;display:flex;flex-wrap:wrap;gap:8px;background:#FFFFFF;border-radius:14px;padding:6px;width:100%;max-width:560px;box-sizing:border-box" onSubmit="{{ noSubmit }}">
+      <label for="cta-url" style="position:absolute;left:-9999px">Ссылка на сайт или соцсеть</label>
+      <input id="cta-url" type="text" placeholder="Ссылка на сайт или соцсеть" style="flex:1 1 220px;min-width:0;border:0;outline:none;font:inherit;font-size:16px;padding:12px;background:transparent;color:#1E2024">
+      <a class="btn-dark" href="Create.dc.html" style="flex:1 0 auto;padding:14px 20px;font-size:16px;white-space:nowrap">Создать бесплатно</a>
+    </form>
+  </div>
+</section>
+
+<footer style="border-top:1px solid #ECE8E1;background:#FFFFFF">
+  <div style="max-width:1200px;margin:0 auto;padding:48px 24px 140px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;font-size:14px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px"><span class="orb" style="width:22px;height:22px;display:inline-block"></span>Hi Aura</span>
+      <span style="color:#5F636C;line-height:1.5">AI‑администратор для бизнеса услуг</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:600">Продукт</span><a href="#how" style="color:#5F636C">Как это работает</a><a href="#prices" style="color:#5F636C">Тарифы</a><a href="#examples" style="color:#5F636C">Примеры</a><a href="#faq" style="color:#5F636C">Вопросы</a></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:600">Связаться</span><a href="#" style="color:#5F636C">Telegram</a><a href="#" style="color:#5F636C">[ПОЧТА]</a></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:600">Документы</span><a href="#" style="color:#5F636C">Публичная оферта</a><a href="#" style="color:#5F636C">Политика конфиденциальности</a><span style="color:#8A8E96;margin-top:6px">© 2026 hiaura.me</span></div>
+  </div>
+</footer>
+
+<div class="{{ launcherCls }}" style="position:fixed;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:20;pointer-events:none">
+  <p class="launcher-tip" style="margin:0;position:relative;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px rgba(30,32,36,.12);pointer-events:auto">{{ tip }}
     <span aria-hidden="true" style="position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#FFFFFF;border-right:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1;transform:translateX(-50%) rotate(45deg)"></span></p>
-  <button type="button" aria-label="Открыть AURA" onClick="{{ openW }}" class="orb" style="width:72px;height:72px;border:0;padding:0;cursor:pointer;pointer-events:auto"></button>
+  <button type="button" aria-label="Открыть AURA" onClick="{{ openW }}" ref="{{ setLauncher }}" class="orb" style="width:72px;height:72px;border:0;padding:0;cursor:pointer;pointer-events:auto;transition:transform .25s ease-out"></button>
 </div>
 
 <sc-if value="{{ wOpen }}" hint-placeholder-val="{{ false }}">
@@ -442,12 +617,62 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 </div>
 </sc-if>
 
+
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3780}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6010}}'>
 class Component extends DCLogic {
   componentDidMount() {
     this.alive = true;
+    const IV = [
+      ['a', 'Чем ваш салон отличается от соседних?'],
+      ['m', 'Делаем наращивание на натуральных волосах, первая консультация бесплатно.'],
+      ['a', 'Поняла. Кого советовать на окрашивание, а кого — на наращивание?'],
+      ['m', 'На окрашивание — Марину, на наращивание — Анну.'],
+      ['a', 'Какие правила отмены и предоплаты?'],
+      ['m', 'Отмена за 24 часа. Предоплата 30% — только на наращивание.'],
+      ['a', 'Записала ✓ Теперь я отвечаю клиентам так же, как вы.']
+    ];
+    const reduceIv = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sl2 = (ms) => new Promise((r) => { this.t2 = setTimeout(r, ms); });
+    const ivPush = (m) => this.setState({ iv: (this.state.iv || []).concat([m]).slice(-5) });
+    const ivSet = (m) => { const a = (this.state.iv || []).slice(); a[a.length - 1] = m; this.setState({ iv: a }); };
+    if (reduceIv) { this.setState({ iv: IV.slice(-5).map(([w, x]) => ({ w, x })), ivStep: 7 }); }
+    else {
+      (async () => {
+        while (this.alive) {
+          this.setState({ iv: [], ivStep: 0 }); await sl2(900);
+          for (let k = 0; k < IV.length && this.alive; k++) {
+            const [w, x] = IV[k];
+            if (w === 'a') {
+              this.setState({ ivTyping: true }); ivPush({ w: 'a', x: '', live: true }); await sl2(500);
+              for (let i = 1; i <= x.length && this.alive; i += 2) { ivSet({ w: 'a', x: x.slice(0, i), live: true }); await sl2(24); }
+              ivSet({ w: 'a', x }); this.setState({ ivTyping: false, ivStep: k + 1 }); await sl2(700);
+            } else {
+              ivPush({ w: 'v' }); this.setState({ ivVoice: true }); await sl2(1700);
+              ivSet({ w: 'm', x }); this.setState({ ivVoice: false, ivStep: k + 1 }); await sl2(900);
+            }
+          }
+          await sl2(3500);
+        }
+      })();
+    }
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => {
+        this.raf = 0;
+        const y = window.scrollY || 0;
+        if (this.launcher) this.launcher.style.transform = 'rotate(' + Math.round(y * 0.12) + 'deg) scale(' + (1 + Math.min(y, 600) / 6000) + ')';
+        let tip = 'Спросите AURA, как всё устроено';
+        try {
+          const root = this.launcher ? this.launcher.getRootNode() : document;
+          root.querySelectorAll('[data-tip]').forEach((el) => { const b = el.getBoundingClientRect(); if (b.top < window.innerHeight * 0.55 && b.bottom > window.innerHeight * 0.3) tip = el.getAttribute('data-tip'); });
+        } catch (e) {}
+        const on = y > 480;
+        if (tip !== this.state.tip || on !== !!this.state.scrolled) this.setState({ tip, scrolled: on });
+      });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
     const Q1 = 'Здравствуйте! Хочу узнать про наращивание волос — сколько стоит и сколько по времени?';
     const A1 = 'Здравствуйте! Наращивание у нас от 4 500 ₽, занимает 2–3 часа. Работаем с натуральными волосами.';
     const Q2 = 'А кто из мастеров лучше всего это делает?';
@@ -500,7 +725,8 @@ class Component extends DCLogic {
     };
     run();
   }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
+  componentWillUnmount() { this.alive = false; clearTimeout(this.t); clearTimeout(this.t2); window.removeEventListener('scroll', this.onScroll); if (this.raf) cancelAnimationFrame(this.raf); }
+
   renderVals() {
     const go = (d) => () => { if (this.scroller) this.scroller.scrollBy({ left: d * 296, behavior: 'smooth' }); };
     const S = this.state || {};
@@ -521,7 +747,12 @@ class Component extends DCLogic {
       field: S.heard ? S.heard : (listen ? 'Говорите…' : 'Спросить AURA'), fieldColor: S.heard ? '#1E2024' : '#8A8E96',
       fieldWrap: 'flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;padding:10px 12px;border-radius:999px;background:#FFFFFF;border:1px solid ' + (listen ? '#8B7BE0' : '#ECE8E1') + ';box-shadow:0 6px 18px rgba(30,32,36,.06)',
       micStyle: 'position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;' + (listen ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024;animation:pulse .9s ease-in-out infinite' : 'background:#FFFFFF;color:#1E2024;border:1px solid #ECE8E1'),
-      wOpen: !!(this.state && this.state.w), openW: () => this.setState({ w: true }), closeW: () => this.setState({ w: false }), noSubmit: (e) => e.preventDefault(), setScroller: (el) => { this.scroller = el; }, prev: go(-1), next: go(1) };
+      wOpen: !!(this.state && this.state.w), openW: () => this.setState({ w: true }), closeW: () => this.setState({ w: false }), noSubmit: (e) => e.preventDefault(), setScroller: (el) => { this.scroller = el; }, prev: go(-1), next: go(1),
+      menuOpen: !!S.menu, toggleMenu: () => this.setState({ menu: !S.menu }), closeMenu: () => this.setState({ menu: false }),
+      ivMsgs: (S.iv || []).map((v) => ({ aura: v.w === 'a', voice: v.w === 'v', me: v.w === 'm', text: v.x || '', caret: v.live ? 'display:inline-block;width:2px;height:14px;margin-left:2px;vertical-align:-2px;background:#7ED8B2;animation:dot .8s infinite' : 'display:none' })),
+      ivStatus: S.ivVoice ? 'слушаю вас…' : S.ivTyping ? 'AURA спрашивает…' : 'вопрос ' + Math.min(12, (S.ivStep || 0) + 1) + ' из 12',
+      ivBar: 'display:block;height:100%;border-radius:2px;background:#7ED8B2;transition:width .4s ease;width:' + Math.round(((S.ivStep || 0) / 7) * 100) + '%',
+      tip: S.tip || 'Спросите AURA, как всё устроено', launcherCls: 'launcher' + (S.scrolled ? ' on' : ''), setLauncher: (el) => { this.launcher = el; } };
   }
 }
 </script>
