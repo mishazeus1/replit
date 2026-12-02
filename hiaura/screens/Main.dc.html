@@ -26,6 +26,8 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .btn-line{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ECE8E1;background:#FFFFFF;border-radius:10px;font-weight:500;color:#1E2024}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"copy phone" "act phone";column-gap:72px;row-gap:28px;align-items:center}
 .hero-copy{grid-area:copy;align-self:end}.hero-act{grid-area:act;align-self:start}.hero-phone{grid-area:phone;display:flex;flex-direction:column;align-items:center;gap:14px}
+.why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px}
+.why-night{grid-row:span 2}
 .lead-m{display:none}
 .hdr-burger{display:none}
 .launcher{transition:opacity .3s ease,transform .3s ease}
@@ -43,6 +45,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   .launcher.on{opacity:1;transform:none}
   .launcher-tip{display:none!important}
   .steps-line{display:none}
+  .why{grid-template-columns:1fr}.why-night{grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){[aria-label="машет рукой"],p,div,span{animation:none!important}}
 </style>
@@ -351,26 +354,71 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   </div>
 </section>
 
-<section style="max-width:1200px;margin:0 auto;padding:88px 24px">
-  <div class="reveal" style="margin-bottom:40px">
-    <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Зачем бизнесу</p>
-    <h2 style="margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Администратор, который не спит и не устаёт</h2>
+<section data-tip="Посчитаю, сколько вы сэкономите" style="max-width:1200px;margin:0 auto;padding:88px 24px">
+  <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px">
+    <div>
+      <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Зачем бизнесу</p>
+      <h2 style="margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Администратор, который не спит и не устаёт</h2>
+    </div>
+    <p style="margin:0;font-size:17px;color:#5F636C;max-width:360px">Отвечает за секунды, записывает сам и зовёт вас только когда нужно.</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
-      <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em">23:40</p>
-      <h3 style="margin:8px 0 0;font-size:18px;font-weight:600">Клиент записан, пока вы спите</h3>
-      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Вопросы приходят вечером и ночью — AURA отвечает сразу и ставит запись.</p>
+  <div class="why">
+    <div class="reveal why-night" style="position:relative;overflow:hidden;border-radius:24px;padding:32px;color:#FFFFFF;background:linear-gradient(165deg,#191B28 0%,#262A4A 55%,#463B7E 100%);display:flex;flex-direction:column;gap:22px">
+      <span aria-hidden="true" style="position:absolute;right:36px;top:34px;width:56px;height:56px;border-radius:50%;box-shadow:inset -14px 8px 0 0 #F3E9C6;transform:rotate(-20deg)"></span>
+      <span aria-hidden="true" style="position:absolute;right:120px;top:40px;width:3px;height:3px;border-radius:50%;background:#FFFFFF;opacity:.8;animation:dot 2.4s infinite"></span>
+      <span aria-hidden="true" style="position:absolute;right:70px;top:110px;width:2px;height:2px;border-radius:50%;background:#FFFFFF;opacity:.6;animation:dot 3s .6s infinite"></span>
+      <span aria-hidden="true" style="position:absolute;right:170px;top:86px;width:2px;height:2px;border-radius:50%;background:#FFFFFF;opacity:.7;animation:dot 2.6s 1.1s infinite"></span>
+      <span aria-hidden="true" style="position:absolute;left:52%;top:24px;width:3px;height:3px;border-radius:50%;background:#FFFFFF;opacity:.5;animation:dot 3.4s .3s infinite"></span>
+      <span aria-hidden="true" style="position:absolute;left:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,.25) 0%,rgba(126,216,178,0) 70%)"></span>
+      <div style="position:relative">
+        <p style="margin:0;font-size:clamp(56px,7vw,88px);line-height:.95;font-weight:600;letter-spacing:-0.045em">23:40</p>
+        <h3 style="margin:14px 0 6px;font-size:22px;font-weight:600">Клиент записан, пока вы спите</h3>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.7);max-width:360px">Вопросы приходят вечером и ночью — AURA отвечает сразу и ставит запись. Утром вы видите готовое.</p>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:8px;margin-top:auto">
+          <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;opacity:1">
+            <span class="orb" style="width:28px;height:28px;display:block;flex:none;box-shadow:none"></span>
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><span style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.6)"><span>AURA · Студия красоты</span><span>сейчас</span></span><span style="font-size:14px;font-weight:600;color:#FFFFFF">Новая запись ✨</span><span style="font-size:13px;color:rgba(255,255,255,.75)">Мария — наращивание, сб 12:00</span></span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;opacity:.8">
+            <span class="orb" style="width:28px;height:28px;display:block;flex:none;box-shadow:none"></span>
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><span style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.6)"><span>AURA · Студия красоты</span><span>23:38</span></span><span style="font-size:14px;font-weight:600;color:#FFFFFF">Ответила на 3 вопроса</span><span style="font-size:13px;color:rgba(255,255,255,.75)">Цена, адрес, есть ли парковка</span></span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;opacity:.6">
+            <span class="orb" style="width:28px;height:28px;display:block;flex:none;box-shadow:none"></span>
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><span style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.6)"><span>AURA · Студия красоты</span><span>23:31</span></span><span style="font-size:14px;font-weight:600;color:#FFFFFF">Передала вам</span><span style="font-size:13px;color:rgba(255,255,255,.75)">Клиентка просит скидку на курс</span></span>
+          </div>
+      </div>
     </div>
-    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
-      <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em">10<span style="font-size:24px;letter-spacing:0;color:#5F636C"> мин</span></p>
-      <h3 style="margin:8px 0 0;font-size:18px;font-weight:600">Вместо недели обучения</h3>
-      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Одно интервью — и AURA знает цены, мастеров и правила. Администратор свободен от «сколько стоит?».</p>
+    <div class="reveal" style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+        <div>
+          <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em">10<span style="font-size:22px;letter-spacing:0;color:#5F636C"> мин</span></p>
+          <h3 style="margin:10px 0 0;font-size:19px;font-weight:600">Вместо недели обучения</h3>
+        </div>
+        <span class="ic" style="background:#EEF9F4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F7A58" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:13px;color:#5F636C"><span>Обучить нового администратора</span><span>≈ 1 неделя</span></span><span style="height:10px;border-radius:5px;background:#ECE8E1;display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:13px;color:#1E2024;font-weight:500"><span>Интервью с AURA</span><span style="color:#1F7A58">10 мин</span></span><span style="height:10px;border-radius:5px;background:#F4F1EB;display:block;overflow:hidden"><span style="display:block;width:8%;height:100%;border-radius:5px;background:#1F7A58"></span></span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto">
+        <span style="font-size:12px;padding:5px 10px;border-radius:999px;background:#F4F1EB">💰 Цены</span><span style="font-size:12px;padding:5px 10px;border-radius:999px;background:#F4F1EB">💇‍♀️ Мастера</span><span style="font-size:12px;padding:5px 10px;border-radius:999px;background:#F4F1EB">📅 Правила записи</span><span style="font-size:12px;padding:5px 10px;border-radius:999px;background:#F4F1EB">🎁 Акции</span>
+      </div>
     </div>
-    <div class="reveal" style="background:#F5F2FE;border:1px solid #C9BCFB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
-      <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em;color:#5B47C9">1<span style="font-size:24px;letter-spacing:0"> запись</span></p>
-      <h3 style="margin:8px 0 0;font-size:18px;font-weight:600">Окупает подписку за месяц</h3>
-      <p style="margin:0;font-size:15px;line-height:1.5;color:#5F636C">Один новый клиент в месяц покрывает тариф. Всё остальное — ваш плюс.</p>
+    <div class="reveal" style="background:#F5F2FE;border:1px solid #C9BCFB;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+        <div>
+          <p style="margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.04em;color:#5B47C9">1<span style="font-size:22px;letter-spacing:0"> запись</span></p>
+          <h3 style="margin:10px 0 0;font-size:19px;font-weight:600">Окупает подписку за месяц</h3>
+        </div>
+        <span class="ic" style="background:#FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B47C9" stroke-width="1.8" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:13px;color:#5F636C"><span>Тариф «Голос» в месяц</span><span>1 290 ₽</span></span><span style="height:10px;border-radius:5px;background:#FFFFFF;display:block;overflow:hidden"><span style="display:block;width:29%;height:100%;border-radius:5px;background:#C9BCFB"></span></span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:13px;color:#1E2024;font-weight:500"><span>Одна запись на наращивание</span><span>от 4 500 ₽</span></span><span style="height:10px;border-radius:5px;background:#5B47C9;display:block"></span></div>
+      </div>
+      <p style="margin:auto 0 0;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#FFFFFF;background:#5B47C9;padding:8px 14px;border-radius:999px">Окупается в 3,5 раза с первой записи</p>
     </div>
   </div>
 </section>
@@ -437,96 +485,72 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background:linear-gradient(135deg,#F2F3F6 0%,#D4D8E0 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.7);right:-60px;top:-70px"></span>
-          <span aria-hidden="true" style="position:absolute;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.7);left:-40px;bottom:-60px"></span>
+        <div style="position:relative;height:160px;background-image:url(../photos/ex-barber.jpg);background-size:cover;background-position:center">
+          <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
-          <span style="position:relative;width:104px;height:104px;border-radius:28px;background:#FFFFFF;box-shadow:0 14px 30px rgba(30,32,36,.12);display:flex;align-items:center;justify-content:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
-            <span class="orb" style="position:absolute;right:-14px;bottom:-14px;width:40px;height:40px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#C3C8D4 0%,transparent 48%),radial-gradient(circle at 25% 55%,#7E889C 0%,transparent 58%),radial-gradient(circle at 55% 90%,#F2F3F6 0%,#D4D8E0 70%);"></span>
-          </span>
+          <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#C3C8D4 0%,transparent 48%),radial-gradient(circle at 25% 55%,#7E889C 0%,transparent 58%),radial-gradient(circle at 55% 90%,#F2F3F6 0%,#D4D8E0 70%);"></span>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+        <div style="padding:22px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Барбершоп</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Стрижки и бритьё, выбор мастера, свободное время</p>
           <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/barber-ivan →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background:linear-gradient(135deg,#E6F6FB 0%,#BFE3F2 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.7);right:-60px;top:-70px"></span>
-          <span aria-hidden="true" style="position:absolute;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.7);left:-40px;bottom:-60px"></span>
+        <div style="position:relative;height:160px;background-image:url(../photos/ex-fitness.jpg);background-size:cover;background-position:center">
+          <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
-          <span style="position:relative;width:104px;height:104px;border-radius:28px;background:#FFFFFF;box-shadow:0 14px 30px rgba(30,32,36,.12);display:flex;align-items:center;justify-content:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5h-1v11h1M17.5 6.5h1v11h-1M6.5 12h11M3 9v6M21 9v6"/></svg>
-            <span class="orb" style="position:absolute;right:-14px;bottom:-14px;width:40px;height:40px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#7E9CF5 0%,transparent 48%),radial-gradient(circle at 25% 55%,#4CC0E6 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E6F6FB 0%,#BFE3F2 70%);"></span>
-          </span>
+          <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#7E9CF5 0%,transparent 48%),radial-gradient(circle at 25% 55%,#4CC0E6 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E6F6FB 0%,#BFE3F2 70%);"></span>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+        <div style="padding:22px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Фитнес‑студия</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Расписание групп, абонементы, пробное занятие</p>
           <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/fit-studio →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background:linear-gradient(135deg,#FFF1E8 0%,#FAD3C2 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.7);right:-60px;top:-70px"></span>
-          <span aria-hidden="true" style="position:absolute;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.7);left:-40px;bottom:-60px"></span>
+        <div style="position:relative;height:160px;background-image:url(../photos/ex-coffee.jpg);background-size:cover;background-position:center">
+          <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
-          <span style="position:relative;width:104px;height:104px;border-radius:28px;background:#FFFFFF;box-shadow:0 14px 30px rgba(30,32,36,.12);display:flex;align-items:center;justify-content:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 2v2M10 2v2M14 2v2"/></svg>
-            <span class="orb" style="position:absolute;right:-14px;bottom:-14px;width:40px;height:40px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F59AB0 0%,transparent 48%),radial-gradient(circle at 25% 55%,#FFAE85 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FFF1E8 0%,#FAD3C2 70%);"></span>
-          </span>
+          <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F59AB0 0%,transparent 48%),radial-gradient(circle at 25% 55%,#FFAE85 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FFF1E8 0%,#FAD3C2 70%);"></span>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+        <div style="padding:22px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Кофейня</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Меню, часы работы, бронь стола на компанию</p>
           <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/coffee-point →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background:linear-gradient(135deg,#E4F6EF 0%,#BDE8DB 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.7);right:-60px;top:-70px"></span>
-          <span aria-hidden="true" style="position:absolute;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.7);left:-40px;bottom:-60px"></span>
+        <div style="position:relative;height:160px;background-image:url(../photos/ex-dental.jpg);background-size:cover;background-position:center">
+          <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
-          <span style="position:relative;width:104px;height:104px;border-radius:28px;background:#FFFFFF;box-shadow:0 14px 30px rgba(30,32,36,.12);display:flex;align-items:center;justify-content:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-1.5-1.5-4-2.5-6-1.5S3 7.5 4 11c.7 2.5 1.2 4.5 1.5 7 .2 1.6 1 2.5 2 2.5s1.6-1 2-2.5l.8-3c.3-1 1.1-1.5 1.7-1.5s1.4.5 1.7 1.5l.8 3c.4 1.5 1 2.5 2 2.5s1.8-.9 2-2.5c.3-2.5.8-4.5 1.5-7 1-3.5 0-6-2-7s-4.5 0-6 1.5Z"/></svg>
-            <span class="orb" style="position:absolute;right:-14px;bottom:-14px;width:40px;height:40px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);"></span>
-          </span>
+          <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);"></span>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+        <div style="padding:22px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Стоматология</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Запись к врачу, цены на приём, как подготовиться</p>
           <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/dent-smile →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background:linear-gradient(135deg,#FBF4E2 0%,#F1DCAE 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.7);right:-60px;top:-70px"></span>
-          <span aria-hidden="true" style="position:absolute;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.7);left:-40px;bottom:-60px"></span>
+        <div style="position:relative;height:160px;background-image:url(../photos/ex-auto.jpg);background-size:cover;background-position:center">
+          <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
-          <span style="position:relative;width:104px;height:104px;border-radius:28px;background:#FFFFFF;box-shadow:0 14px 30px rgba(30,32,36,.12);display:flex;align-items:center;justify-content:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 17v-4l2-5h14l2 5v4M7 17v2M17 17v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
-            <span class="orb" style="position:absolute;right:-14px;bottom:-14px;width:40px;height:40px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F2A066 0%,transparent 48%),radial-gradient(circle at 25% 55%,#E7BE5C 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FBF4E2 0%,#F1DCAE 70%);"></span>
-          </span>
+          <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F2A066 0%,transparent 48%),radial-gradient(circle at 25% 55%,#E7BE5C 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FBF4E2 0%,#F1DCAE 70%);"></span>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+        <div style="padding:22px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Автосервис</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Запись на ТО и шиномонтаж, примерная стоимость</p>
           <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/auto-pro →</p>
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background:linear-gradient(135deg,#F3EEFC 0%,#DCD0F6 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.7);right:-60px;top:-70px"></span>
-          <span aria-hidden="true" style="position:absolute;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.7);left:-40px;bottom:-60px"></span>
+        <div style="position:relative;height:160px;background-image:url(../photos/ex-school.jpg);background-size:cover;background-position:center">
+          <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
-          <span style="position:relative;width:104px;height:104px;border-radius:28px;background:#FFFFFF;box-shadow:0 14px 30px rgba(30,32,36,.12);display:flex;align-items:center;justify-content:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3ZM9 13v2h7l4 3V9h-5"/><path d="M7 10l1.5-3 1.5 3M7.5 9h2"/></svg>
-            <span class="orb" style="position:absolute;right:-14px;bottom:-14px;width:40px;height:40px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F2A9D0 0%,transparent 48%),radial-gradient(circle at 25% 55%,#A98BF0 0%,transparent 58%),radial-gradient(circle at 55% 90%,#F3EEFC 0%,#DCD0F6 70%);"></span>
-          </span>
+          <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F2A9D0 0%,transparent 48%),radial-gradient(circle at 25% 55%,#A98BF0 0%,transparent 58%),radial-gradient(circle at 55% 90%,#F3EEFC 0%,#DCD0F6 70%);"></span>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+        <div style="padding:22px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1">
           <h3 style="margin:0;font-size:18px;font-weight:600">Школа английского</h3>
           <p style="margin:0;font-size:14px;line-height:1.45;color:#5F636C">Уровни и группы, стоимость, пробный урок</p>
           <p style="margin:10px 0 0;font-size:14px;color:#1F7A58">hiaura.me/english-hub →</p>
