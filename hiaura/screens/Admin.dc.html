@@ -22,6 +22,7 @@ button{font:inherit;cursor:pointer}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes btnflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 </style>
 </helmet>
 <div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FFFFFF;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;min-height:1000px">
@@ -52,7 +53,7 @@ button{font:inherit;cursor:pointer}
       <h1 style="margin:0 0 8px;font-size:30px;font-weight:600;letter-spacing:-0.025em">Доброе утро, Extendess 👋</h1>
       <p style="margin:0;display:flex;align-items:center;gap:8px;font-size:15px;color:#5F636C"><span style="position:relative;width:10px;height:10px;display:inline-block"><span style="position:absolute;inset:0;border-radius:50%;background:#1F7A58"></span><span style="position:absolute;inset:-4px;border-radius:50%;border:2px solid #7ED8B2;animation:ping 1.8s ease-out infinite"></span></span>За ночь AURA записала <b style="color:#1E2024;font-weight:600">3 клиентов</b> и ответила на <b style="color:#1E2024;font-weight:600">12 вопросов</b></p>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="Extendess.dc.html" style="padding:11px 16px;border-radius:10px;border:1px solid #DCD7CE;background:#FFFFFF;font-size:14px">Открыть страницу</a><button type="button" style="padding:11px 16px;border-radius:10px;border:0;background:linear-gradient(135deg,#0E6B53 0%,#17865F 50%,#2BA877 100%);box-shadow:0 8px 20px -10px rgba(23,134,95,.55);color:#FFFFFF;font-size:14px;font-weight:500">Скопировать ссылку</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="Extendess.dc.html" style="padding:11px 16px;border-radius:10px;border:1px solid #DCD7CE;background:#FFFFFF;font-size:14px">Открыть страницу</a><button type="button" style="padding:11px 16px;border-radius:10px;border:0;background:linear-gradient(120deg,#7EDBB2 0%,#AFC0F5 35%,#CDA8F5 65%,#7EDBB2 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#1E2024;font-size:14px;font-weight:500">Скопировать ссылку</button></div>
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px">
@@ -132,7 +133,7 @@ button{font:inherit;cursor:pointer}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
     <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;padding:22px;display:flex;align-items:center;gap:18px">
       <span style="position:relative;width:64px;height:64px;flex:none"><svg width="64" height="64" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ECE8E1" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#7ED8B2" stroke-width="3" stroke-linecap="round" stroke-dasharray="73 97.4" transform="rotate(-90 18 18)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">6/8</span></span>
-      <div style="flex:1;min-width:0"><h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Интервью почти готово</h2><p style="margin:0 0 10px;font-size:13px;color:#5F636C">Ещё 2 вопроса — про акции и опоздания.</p><a href="Create.dc.html" style="display:inline-flex;padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#0E6B53 0%,#17865F 50%,#2BA877 100%);box-shadow:0 8px 20px -10px rgba(23,134,95,.55);color:#FFFFFF;font-size:14px;font-weight:500">Продолжить</a></div>
+      <div style="flex:1;min-width:0"><h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Интервью почти готово</h2><p style="margin:0 0 10px;font-size:13px;color:#5F636C">Ещё 2 вопроса — про акции и опоздания.</p><a href="Create.dc.html" style="display:inline-flex;padding:9px 14px;border-radius:10px;background:linear-gradient(120deg,#7EDBB2 0%,#AFC0F5 35%,#CDA8F5 65%,#7EDBB2 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#1E2024;font-size:14px;font-weight:500">Продолжить</a></div>
     </div>
     <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px;padding:22px;display:flex;align-items:center;gap:18px">
       <span style="width:84px;height:64px;flex:none;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;position:relative;overflow:hidden"><span style="position:absolute;left:8px;top:8px;width:40px;height:5px;border-radius:3px;background:#1E2024"></span><span style="position:absolute;left:8px;top:18px;width:60px;height:4px;border-radius:2px;background:#ECE8E1"></span><span class="orb" style="position:absolute;left:50%;bottom:6px;margin-left:-11px;width:22px;height:22px;display:block;animation:breathe 3s ease-in-out infinite"></span></span>
@@ -169,7 +170,7 @@ button{font:inherit;cursor:pointer}
         <p style="margin:0;font-size:13px;color:#5F636C">{{ u.meta }}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input aria-label="Ваш ответ" placeholder="Ваш ответ для AURA" style="flex:1 1 280px;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #ECE8E1;border-radius:10px;background:#FFFFFF;color:#1E2024">
-          <button type="button" style="padding:10px 16px;border-radius:10px;border:0;background:linear-gradient(135deg,#0E6B53 0%,#17865F 50%,#2BA877 100%);box-shadow:0 8px 20px -10px rgba(23,134,95,.55);color:#FFFFFF;font-size:14px;font-weight:500">Научить AURA</button>
+          <button type="button" style="padding:10px 16px;border-radius:10px;border:0;background:linear-gradient(120deg,#7EDBB2 0%,#AFC0F5 35%,#CDA8F5 65%,#7EDBB2 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#1E2024;font-size:14px;font-weight:500">Научить AURA</button>
         </div>
       </div>
     </sc-for>
@@ -216,7 +217,7 @@ button{font:inherit;cursor:pointer}
       <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
         <h2 style="margin:0;font-size:17px;font-weight:600">💻 Виджет на сайт</h2>
         <p style="margin:0;font-size:13px;font-family:ui-monospace,Menlo,monospace;background:#F4F1EB;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:nowrap">&lt;script src="https://aurais.me/w/extendess.js" async&gt;&lt;/script&gt;</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" style="padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#0E6B53 0%,#17865F 50%,#2BA877 100%);box-shadow:0 8px 20px -10px rgba(23,134,95,.55);color:#FFFFFF;font-size:14px;font-weight:500">Скопировать код</button><button type="button" style="padding:10px 14px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;color:#1E2024">Инструкция для Tilda</button><button type="button" style="padding:10px 14px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;color:#1E2024">WordPress</button><button type="button" style="padding:10px 14px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;color:#1E2024">Отправить разработчику</button></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" style="padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(120deg,#7EDBB2 0%,#AFC0F5 35%,#CDA8F5 65%,#7EDBB2 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#1E2024;font-size:14px;font-weight:500">Скопировать код</button><button type="button" style="padding:10px 14px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;color:#1E2024">Инструкция для Tilda</button><button type="button" style="padding:10px 14px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;color:#1E2024">WordPress</button><button type="button" style="padding:10px 14px;border-radius:10px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;color:#1E2024">Отправить разработчику</button></div>
         <p style="margin:0;display:flex;align-items:center;gap:8px;font-size:13px;color:#1F7A58"><span style="width:8px;height:8px;border-radius:50%;background:#1F7A58;display:inline-block"></span>Виджет найден на extendess.ru</p>
       </div>
     </div>
@@ -239,7 +240,7 @@ button{font:inherit;cursor:pointer}
   <p style="margin:0 0 20px;font-size:15px;color:#5F636C">Записи, которые сделала AURA. Подтверждённые уходят в вашу CRM.</p>
   <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;background:#EEF9F4;border-color:transparent">
     <span style="font-size:15px;flex:1;min-width:220px">🔌 Подключите YCLIENTS — AURA будет видеть свободное время и записывать прямо в журнал.</span>
-    <button type="button" onClick="{{ goIntegrations }}" style="padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#0E6B53 0%,#17865F 50%,#2BA877 100%);box-shadow:0 8px 20px -10px rgba(23,134,95,.55);color:#FFFFFF;font-size:14px;font-weight:500">Подключить</button>
+    <button type="button" onClick="{{ goIntegrations }}" style="padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(120deg,#7EDBB2 0%,#AFC0F5 35%,#CDA8F5 65%,#7EDBB2 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#1E2024;font-size:14px;font-weight:500">Подключить</button>
   </div>
   <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:20px;padding:8px 20px">
     <sc-for list="{{ bookings }}" as="b" hint-placeholder-count="4">
@@ -298,7 +299,7 @@ button{font:inherit;cursor:pointer}
         <button type="button" style="padding:12px;border-radius:12px;border:2px solid #1F7A58;background:#EEF9F4;color:#1E2024"><b style="display:block;font-size:17px">+300</b><span style="font-size:13px;color:#5F636C">699 ₽</span></button>
         <button type="button" style="padding:12px;border-radius:12px;border:1px solid #ECE8E1;background:#FFFFFF;color:#1E2024"><b style="display:block;font-size:17px">+1000</b><span style="font-size:13px;color:#5F636C">[ЦЕНА]</span></button>
       </div>
-      <button type="button" style="padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,#0E6B53 0%,#17865F 50%,#2BA877 100%);box-shadow:0 8px 20px -10px rgba(23,134,95,.55);color:#FFFFFF;font-size:15px;font-weight:500">Пополнить</button>
+      <button type="button" style="padding:12px;border-radius:10px;border:0;background:linear-gradient(120deg,#7EDBB2 0%,#AFC0F5 35%,#CDA8F5 65%,#7EDBB2 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#1E2024;font-size:15px;font-weight:500">Пополнить</button>
     </div>
   </div>
   <a href="Main.dc.html#prices" style="font-size:14px;color:#1F7A58">Сменить тариф →</a>
