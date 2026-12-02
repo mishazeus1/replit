@@ -53,14 +53,16 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   </div>
 
   <div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
-    <div aria-label="Пример: клиент говорит с AURA на странице бизнеса" role="img" style="width:340px;max-width:100%;padding:10px;border-radius:50px;background:#1E2024;box-shadow:0 40px 80px -40px rgba(30,32,36,.55)">
-      <div style="position:relative;height:690px;border-radius:40px;overflow:hidden;background:#FAF8F4;display:flex;flex-direction:column">
+    <div aria-label="Пример: клиент говорит с AURA на странице бизнеса" role="img" style="width:316px;max-width:100%;padding:7px;border-radius:50px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(30,32,36,.06),0 0 0 1px #D3CEC6,0 34px 70px -34px rgba(30,32,36,.38),0 10px 24px -12px rgba(30,32,36,.18)">
+      <div style="position:relative;height:640px;border-radius:43px;overflow:hidden;background:#FAF8F4;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(30,32,36,.08)">
+        <span aria-hidden="true" style="position:absolute;top:9px;left:50%;transform:translateX(-50%);width:82px;height:24px;border-radius:999px;background:#141517;z-index:5"></span>
+        <span aria-hidden="true" style="position:absolute;inset:0;border-radius:43px;pointer-events:none;z-index:4;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 38%)"></span>
 
         <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
           <div style="flex:1;min-height:0;display:flex;flex-direction:column">
           <div style="position:relative;flex:1;min-height:172px;background-image:url(../photos/hall.jpg);background-size:cover;background-position:center">
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,.1) 0%,rgba(250,248,244,0) 60%,#FAF8F4 100%)"></div>
-            <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;position:absolute;top:14px;left:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
+            <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;position:absolute;top:40px;left:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px">
             <span style="width:62px;height:62px;margin-top:-40px;position:relative;border-radius:50%;background:#1E2024;color:#FFFFFF;border:3px solid #FAF8F4;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600">С</span>
@@ -86,7 +88,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
         </sc-if>
 
         <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:center;gap:8px;padding:16px 14px 10px;border-bottom:1px solid #ECE8E1;flex:none;background:#FAF8F4">
+          <div style="display:flex;align-items:center;gap:8px;padding:40px 14px 10px;border-bottom:1px solid #ECE8E1;flex:none;background:#FAF8F4">
             <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
             <span style="flex:1;min-width:0;text-align:center"><span style="display:block;font-size:14px;font-weight:600">Студия красоты <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:linear-gradient(120deg,#BDE8DB,#D9DDF8 55%,#E4F6EF)">AI</span></span><span style="font-size:11px;color:{{ statusColor }}">{{ status }}</span></span>
             <span style="width:34px;flex:none"></span>
