@@ -36,7 +36,12 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .faq-plus{transition:transform .2s ease}
 @keyframes reveal{from{transform:translateY(28px) scale(.985)}to{transform:none}}
 @supports (animation-timeline: view()){.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+.bgl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ghost{position:absolute;opacity:.42;--bl:46px;translate:0 calc(var(--sy,0px) * var(--sp,-.15));animation:drift var(--d,26s) ease-in-out infinite}
+.ghost::after{box-shadow:inset -24px -30px 70px rgba(91,71,201,.12),inset 20px 24px 60px rgba(255,255,255,.6),inset 0 0 0 1.5px rgba(255,255,255,.8)}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(3%,-4%) scale(1.05)}66%{transform:translate(-3%,3%) scale(.97)}}
 @media(max-width:860px){
+  .ghost{opacity:.3}
   .hero{grid-template-columns:1fr;grid-template-areas:"copy" "phone" "act"}
   .lead-d{display:none}.lead-m{display:block}
   .hdr-nav,.hdr-login{display:none!important}.hdr-burger{display:flex}
@@ -68,7 +73,8 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 @keyframes rg{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.9);opacity:0}}
 </style>
 </helmet>
-<div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FFFFFF;font-variant-numeric:tabular-nums">
+<div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FFFFFF;font-variant-numeric:tabular-nums;position:relative;isolation:isolate;overflow-x:clip">
+<div class="bgl" aria-hidden="true" ref="{{ setBgl }}"><span class="lq ghost" style="left:-180px;top:-140px;width:560px;height:560px;--sp:-.10;--d:28s;"><i></i><i></i><i></i><i></i></span><span class="lq ghost" style="right:-220px;top:620px;width:520px;height:520px;--sp:-.22;--d:32s;--c1:#AAB3F3;--c2:#C49AF2;--c3:#F3EEFC;--c4:#DCD0F6;--c5:#63D49F;"><i></i><i></i><i></i><i></i></span><span class="lq ghost" style="left:-240px;top:1700px;width:600px;height:600px;--sp:-.12;--d:30s;"><i></i><i></i><i></i><i></i></span><span class="lq ghost" style="right:-200px;top:2750px;width:480px;height:480px;--sp:-.2;--d:27s;--c1:#4CC0E6;--c2:#AAB3F3;--c3:#E6F6FB;--c4:#BFE3F2;--c5:#C49AF2;"><i></i><i></i><i></i><i></i></span><span class="lq ghost" style="left:-160px;top:3900px;width:520px;height:520px;--sp:-.16;--d:34s;--c1:#C49AF2;--c2:#F2A9D0;--c3:#F3EEFC;--c4:#DCD0F6;--c5:#63D49F;"><i></i><i></i><i></i><i></i></span><span class="lq ghost" style="right:-240px;top:5000px;width:600px;height:600px;--sp:-.1;--d:29s;"><i></i><i></i><i></i><i></i></span></div>
 
 <header class="hdr" style="position:relative;max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;gap:16px 32px">
   <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex:none"><span class="orb" style="width:28px;height:28px;display:inline-block"></span><span>Aura</span></a>
@@ -244,7 +250,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   </div>
 </section>
 
-<section id="how" data-tip="Покажу, как создать AURA за 3 шага" style="background:#FFFFFF;border-top:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1">
+<section id="how" data-tip="Покажу, как создать AURA за 3 шага" style="background:rgba(255,255,255,.35);border-top:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1">
   <div style="max-width:1200px;margin:0 auto;padding:88px 24px">
     <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:44px">
       <div>
@@ -439,7 +445,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   </div>
 </section>
 
-<section id="prices" data-tip="Помогу выбрать тариф" style="background:#FFFFFF;border-top:1px solid #ECE8E1">
+<section id="prices" data-tip="Помогу выбрать тариф" style="background:rgba(255,255,255,.35);border-top:1px solid #ECE8E1">
   <div style="max-width:1200px;margin:0 auto;padding:88px 24px">
     <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px">
       <div>
@@ -611,7 +617,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
   </div>
 </section>
 
-<footer style="border-top:1px solid #ECE8E1;background:#FFFFFF">
+<footer style="border-top:1px solid #ECE8E1;background:rgba(255,255,255,.7)">
   <div style="max-width:1200px;margin:0 auto;padding:48px 24px 140px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;font-size:14px">
     <div style="display:flex;flex-direction:column;gap:12px">
       <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px"><span class="orb" style="width:22px;height:22px;display:inline-block"></span>Aura</span>
@@ -721,6 +727,7 @@ class Component extends DCLogic {
       this.raf = requestAnimationFrame(() => {
         this.raf = 0;
         const y = window.scrollY || 0;
+        if (this.bgl) this.bgl.style.setProperty('--sy', y + 'px');
         if (this.launcher) this.launcher.style.transform = 'rotate(' + Math.round(y * 0.12) + 'deg) scale(' + (1 + Math.min(y, 600) / 6000) + ')';
         let tip = 'Спросите AURA, как всё устроено';
         try {
@@ -845,7 +852,7 @@ class Component extends DCLogic {
       wHint: wListen ? 'Слушаю…' : 'Нажмите и говорите',
       wStatus: wListen ? 'слушает…' : wTyp ? 'думает…' : wLive ? 'отвечает…' : 'онлайн', wStatusColor: (wListen || wTyp || wLive) ? '#5B47C9' : '#1F7A58',
       wMicStyle: 'width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;' + (wListen ? 'background:#5B47C9;color:#FFFFFF;border:0;animation:pulse .9s ease-in-out infinite' : 'background:#F4F1EB;color:#1E2024;border:0'),
-      tip: S.tip || 'Спросите AURA, как всё устроено', launcherCls: 'launcher' + (S.scrolled ? ' on' : ''), setLauncher: (el) => { this.launcher = el; } };
+      tip: S.tip || 'Спросите AURA, как всё устроено', launcherCls: 'launcher' + (S.scrolled ? ' on' : ''), setLauncher: (el) => { this.launcher = el; }, setBgl: (el) => { this.bgl = el; } };
   }
 }
 </script>
