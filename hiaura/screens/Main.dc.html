@@ -42,7 +42,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .glare{position:absolute;top:-20%;left:-60%;width:45%;height:140%;z-index:5;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);transform:rotate(12deg);animation:glare 7s ease-in-out infinite}
 @keyframes glare{0%,62%{left:-60%}82%,100%{left:130%}}
 h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
-.launcher{opacity:0;transform:translateY(24px);pointer-events:none}
+.launcher{opacity:0;transform:translateY(40px) scale(.9);pointer-events:none}
 .launcher.on{opacity:1;transform:none}
 .launcher.on .launcher-tip,.launcher.on button{pointer-events:auto}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -58,7 +58,9 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 .mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .lead-m{display:none}
 .hdr-burger{display:none}
-.launcher{transition:opacity .3s ease,transform .3s ease}
+.launcher{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1.25)}
+.launcher.on .launcher-tip{animation:tipin .5s .35s both}
+@keyframes tipin{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
 .faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}
 .faq details[open] .faq-plus{transform:rotate(45deg)}
 .faq-plus{transition:transform .2s ease}
@@ -671,7 +673,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
   </div>
 </section>
 
-<section id="faq" data-tip="Не нашли ответ? Спросите меня" style="max-width:1200px;margin:0 auto;padding:88px 24px;display:flex;flex-wrap:wrap;gap:48px">
+<section id="faq" data-tip="Задайте любой вопрос — AURA ответит" style="max-width:1200px;margin:0 auto;padding:88px 24px;display:flex;flex-wrap:wrap;gap:48px">
   <div class="reveal" style="flex:1 1 300px;min-width:0">
     <p style="margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F7A58">Вопросы</p>
     <h2 style="margin:0 0 14px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Частые вопросы</h2>
@@ -813,12 +815,14 @@ class Component extends DCLogic {
         const y = window.scrollY || 0;
         if (this.bgl) this.bgl.style.setProperty('--sy', y + 'px');
         if (this.launcher) this.launcher.style.transform = 'rotate(' + Math.round(y * 0.12) + 'deg) scale(' + (1 + Math.min(y, 600) / 6000) + ')';
-        let tip = 'Спросите AURA, как всё устроено';
+        let tip = 'Задайте любой вопрос — AURA ответит';
         try {
           const root = this.launcher ? this.launcher.getRootNode() : document;
           root.querySelectorAll('[data-tip]').forEach((el) => { const b = el.getBoundingClientRect(); if (b.top < window.innerHeight * 0.55 && b.bottom > window.innerHeight * 0.3) tip = el.getAttribute('data-tip'); });
         } catch (e) {}
-        const on = y > 480;
+        let on = false;
+        try { const root = this.launcher ? this.launcher.getRootNode() : document; const fq = root.querySelector('#faq'); if (fq) on = fq.getBoundingClientRect().top < window.innerHeight * 0.85; } catch (e) {}
+        if (on) tip = 'Задайте любой вопрос — AURA ответит';
         if (tip !== this.state.tip || on !== !!this.state.scrolled) this.setState({ tip, scrolled: on });
         this.lastScroll = Date.now();
         if (this.story && !this.state.storyAuto) { const r = this.story.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight))); const st = Math.min(2, Math.floor(p * 3)); if (st !== this.state.step || Math.abs((this.state.sp || 0) - p) > .02) this.setState({ step: st, sp: p }); }
@@ -826,6 +830,8 @@ class Component extends DCLogic {
       });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll, { passive: true });
+    setTimeout(this.onScroll, 300);
     const auto = window.innerHeight > 1800;
     this.setState({ storyAuto: auto, step: 0, sp: .17 });
     if (auto) this.count();
@@ -883,7 +889,7 @@ class Component extends DCLogic {
     run();
   }
   count() { if (this.counted) return; this.counted = true; let k = 0; this.ct = setInterval(() => { k++; this.setState({ cnt: Math.min(1, k / 30) }); if (k >= 30) clearInterval(this.ct); }, 30); }
-  componentWillUnmount() { clearInterval(this.cyc); clearInterval(this.ct); this.alive = false; clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.wt); window.removeEventListener('scroll', this.onScroll); if (this.raf) cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { clearInterval(this.cyc); clearInterval(this.ct); this.alive = false; clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.wt); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this.raf) cancelAnimationFrame(this.raf); }
 
   renderVals() {
     const go = (d) => () => { if (this.scroller) this.scroller.scrollBy({ left: d * 296, behavior: 'smooth' }); };
@@ -902,6 +908,9 @@ class Component extends DCLogic {
       else if (/виджет|сайт|tilda|тильд|wordpress|код|встав/.test(low)) { ans = 'Виджет — это сфера внизу вашего сайта: клиент нажимает и говорит с AURA голосом или пишет.\nСтавится одной строкой кода. Для Tilda и WordPress есть пошаговые инструкции, а если сайт делал разработчик — отправите ему ссылку прямо из кабинета.'; extra = [{ t: 'code' }]; }
       else if (/интервью|вопрос|обуч|учит/.test(low)) { ans = 'Интервью — это разговор с AURA минут на десять. Она спрашивает то, чего нет на сайте: чем вы отличаетесь, кого из мастеров советовать, правила отмены и предоплаты, когда звать человека.\nОтвечать можно голосом, как администратору в первый день. После этого AURA отвечает клиентам вашими словами, а не общими фразами.'; extra = [{ t: 'cta', x: 'Пройти интервью' }]; }
       else if (/созда|начать|как сделать|подключ|запуст/.test(low)) { ans = 'Всё занимает пару минут, без кода. Начните со ссылки на сайт, Instagram или Яндекс Карты — AURA сама соберёт услуги, цены, мастеров и отзывы.'; extra = [{ t: 'steps' }]; }
+      else if (/yclients|dikidi|crm|срм|telegram|телеграм|интеграц|систем|подключени|2гис|яндекс/.test(low)) { ans = 'AURA подключается к тому, чем вы уже пользуетесь: записи уходят в YCLIENTS или DIKIDI, уведомления и передача диалога — в Telegram, отзывы и рейтинг подтягиваются с Яндекс Карт и 2ГИС.\nЕсли CRM нет — AURA ведёт записи в собственном календаре в кабинете.'; }
+      else if (/данн|хран|152|безопас|персонал/.test(low)) { ans = 'Хороший вопрос. Точные условия хранения и обработки персональных данных мы сейчас оформляем — оставьте контакт, и я пришлю документы, как только они будут готовы.'; extra = [{ t: 'cta', x: 'Оставить контакт' }]; }
+      else if (/диалог|лимит|закончат|закончил/.test(low)) { ans = 'Диалог — это один разговор с клиентом в течение суток, сколько бы сообщений в нём ни было. Остаток видно в кабинете, а если диалоги закончились, можно докупить: +100 за 290 ₽ или +300 за 699 ₽.'; }
       else if (/ошиб|неправ|не знает|человек|админ/.test(low)) { ans = 'AURA отвечает только по вашей базе знаний и ничего не придумывает. Если ответа нет — честно скажет, что уточнит, и передаст вопрос вам в Telegram. Вы отвечаете один раз — и дальше она знает.'; }
       else { ans = 'Хороший вопрос. Расскажите про ваш бизнес — чем занимаетесь и откуда приходят клиенты, — и я покажу, как AURA будет отвечать именно вашим клиентам.'; extra = [{ t: 'cta', x: 'Создать мою AURA' }]; }
       const push = (m) => this.setState({ wm: (this.state.wm || []).concat([m]) });
@@ -976,7 +985,7 @@ class Component extends DCLogic {
       storyBar: 'position:absolute;left:0;top:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#1E9E72,#5B73DE,#8A5BD6);transition:height .4s ease;height:' + Math.round(Math.min(1, S.sp == null ? .17 : S.sp) * 100) + '%',
       setStory: (el) => { this.story = el; }, setWhy: (el) => { this.why = el; },
       cTime: String(Math.round(23 * (S.cnt || 0))).padStart(2, '0') + ':' + String(Math.round(40 * (S.cnt || 0))).padStart(2, '0'), cMin: Math.round(10 * (S.cnt || 0)),
-      tip: S.tip || 'Спросите AURA, как всё устроено', launcherCls: 'launcher' + (S.scrolled || S.storyAuto ? ' on' : ''), setLauncher: (el) => { this.launcher = el; }, setBgl: (el) => { this.bgl = el; } };
+      tip: S.tip || 'Задайте любой вопрос — AURA ответит', launcherCls: 'launcher' + (S.scrolled ? ' on' : ''), setLauncher: (el) => { this.launcher = el; }, setBgl: (el) => { this.bgl = el; } };
   }
 }
 </script>
