@@ -65,6 +65,10 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 @keyframes fl2{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,9px)}}
 @keyframes fl3{0%,100%{transform:translate(0,0)}33%{transform:translate(8px,10px)}66%{transform:translate(-8px,-6px)}}
 .orb-ring{animation:spin 60s linear infinite}.orb-ring.r2{animation-duration:90s;animation-direction:reverse}
+.halo{position:relative;display:block}
+.halo::before{content:'';position:absolute;inset:-36%;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,.2) 0%,rgba(126,216,178,0) 70%);animation:breathe 3.2s ease-in-out infinite;pointer-events:none;z-index:-1}
+.halo::after{content:'';position:absolute;inset:-14%;border-radius:50%;border:1px solid rgba(201,188,251,.32);background:radial-gradient(circle,rgba(255,255,255,0) 62%,rgba(201,188,251,.15) 100%);animation:breathe 4s ease-in-out infinite;pointer-events:none;z-index:-1}
+.halo>*{position:relative;z-index:1}
 @keyframes lpop{0%{transform:translateY(30px) scale(.5);opacity:0}60%{transform:translateY(-6px) scale(1.06);opacity:1}100%{transform:none}}
 @keyframes lring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
@@ -666,7 +670,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
               <span style="margin-top:2px;font-size:12px;color:#5F636C">{{ e.role }}</span>
             </div>
             <div style="position:relative;width:130px;height:130px;margin:8px auto 4px;display:flex;align-items:center;justify-content:center;flex:none">
-              <span aria-hidden="true" style="position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(201,188,251,.3);background:radial-gradient(circle,rgba(255,255,255,0) 62%,rgba(201,188,251,.14) 100%)"></span>
+              <span aria-hidden="true" style="position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,.18) 0%,rgba(126,216,178,0) 70%);animation:breathe 3.2s ease-in-out infinite"></span><span aria-hidden="true" style="position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(201,188,251,.3);background:radial-gradient(circle,rgba(255,255,255,0) 62%,rgba(201,188,251,.14) 100%);animation:breathe 4s ease-in-out infinite"></span>
               <span class="lq" style="{{ e.orb }}"><i></i><i></i><i></i><i></i></span>
             </div>
             <p style="margin:0;text-align:center;font-size:11px;color:#5F636C">нажмите на сферу и спросите что угодно</p>
@@ -719,7 +723,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         <span aria-hidden="true" style="position:absolute;right:-90px;top:120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,179,243,.6),rgba(170,179,243,0));filter:blur(10px)"></span>
         <span aria-hidden="true" class="orb-ring" style="position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1px dashed rgba(139,123,224,.28)"></span>
         <span aria-hidden="true" class="orb-ring r2" style="position:absolute;left:50%;top:46%;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;border:1px solid rgba(139,123,224,.14)"></span>
-        <button type="button" aria-label="Открыть разговор с AURA" onClick="{{ fqOpenBtn }}" class="rw talk" style="position:absolute;left:50%;top:46%;width:120px;height:120px;margin:-60px 0 0 -60px;border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer;z-index:2"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button>
+        <span class="halo" style="position:absolute;left:50%;top:46%;width:130px;height:130px;margin:-65px 0 0 -65px;z-index:2;isolation:isolate"><button type="button" aria-label="Открыть разговор с AURA" onClick="{{ fqOpenBtn }}" class="{{ fqRw }}" style="width:100%;height:100%;border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button></span>
         <sc-for list="{{ fqBadges }}" as="q" hint-placeholder-count="7"><button type="button" onClick="{{ q.go }}" class="qb" style="{{ q.s }}">{{ q.q }}</button></sc-for>
         <p style="position:absolute;left:0;right:0;bottom:26px;margin:0;text-align:center;font-size:14px;color:#5F636C">Популярные вопросы — нажмите на любой</p>
       </div>
@@ -792,7 +796,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 <div class="{{ launcherCls }}" style="position:fixed;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:20;pointer-events:none">
   <p class="launcher-tip" style="margin:0;position:relative;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px rgba(30,32,36,.12);pointer-events:auto">{{ tip }}
     <span aria-hidden="true" style="position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#FFFFFF;border-right:1px solid #ECE8E1;border-bottom:1px solid #ECE8E1;transform:translateX(-50%) rotate(45deg)"></span></p>
-  <button type="button" aria-label="Открыть AURA" onClick="{{ openW }}" ref="{{ setLauncher }}" style="width:72px;height:72px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;transition:transform .25s ease-out"><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button>
+  <button type="button" aria-label="Открыть AURA" onClick="{{ openW }}" ref="{{ setLauncher }}" class="halo" style="width:72px;height:72px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;transition:transform .25s ease-out;isolation:isolate"><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button>
 </div>
 
 <sc-if value="{{ wOpen }}" hint-placeholder-val="{{ false }}">
