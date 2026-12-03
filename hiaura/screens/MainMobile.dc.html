@@ -84,6 +84,11 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
   .story-grid{grid-template-columns:1fr!important;height:auto!important;position:static!important;padding:64px 24px!important}
   .story-phone{display:none!important}
   .caps span:nth-child(n+6){display:none}
+  .fin{height:auto!important;padding:72px 20px 260px!important}
+  .fin-s{width:340px!important;height:340px!important;margin-left:-170px!important;bottom:-190px!important}
+  .foot{grid-template-columns:1fr 1fr!important;gap:28px 20px!important;padding:40px 20px 120px!important}
+  .foot>div:first-child{grid-column:1/-1}
+
   .faq-d{display:none!important}.faq-m{display:flex!important}.faq-sub{display:none}
   .wov{padding:0!important}.wdlg{width:100%!important;height:100%!important;max-height:none!important;border-radius:0!important;animation:wup .35s cubic-bezier(.2,.8,.2,1)}
   .launcher{bottom:18px!important;align-items:flex-end!important;padding-right:16px}.launcher button{width:60px!important;height:60px!important}
@@ -741,7 +746,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
   <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><h3>Что если AURA ответит неправильно?</h3><p>AURA отвечает только по вашей базе знаний. Если ответа нет, она не придумывает, а передаёт вопрос вам — он появится в разделе «Без ответа», и после вашего ответа AURA его запомнит.</p><h3>Когда AURA зовёт человека?</h3><p>Когда клиент недоволен, просит администратора или вопрос выходит за рамки правил из интервью. Вы получаете уведомление в Telegram с перепиской.</p><h3>Где хранятся данные клиентов?</h3><p>Точные условия хранения и обработки данных клиентов по 152‑ФЗ мы сейчас оформляем. Оставьте контакт — пришлю документы, как только они будут готовы.</p><h3>Нужно ли что-то программировать?</h3><p>Нет. Страница работает сразу по ссылке. Для виджета — одна строка кода или готовая инструкция для Tilda и WordPress.</p><h3>Сколько времени занимает запуск?</h3><p>Около 15 минут. Пара минут — AURA сама собирает данные по ссылке, ещё около 10 — интервью. Сразу после него вы получаете ссылку, QR‑код и код виджета.</p><h3>Что считается диалогом?</h3><p>Один разговор с клиентом в течение суток, сколько бы сообщений в нём ни было. Остаток диалогов виден в кабинете; если закончились — можно докупить пакет.</p><h3>С какими системами работает AURA?</h3><p>Записи — в YCLIENTS и DIKIDI, уведомления и передача диалога — в Telegram, отзывы и рейтинг — с Яндекс Карт и 2ГИС. Без CRM AURA ведёт записи в собственном календаре.</p><h3>Можно ли поправить ответы AURA?</h3><p>Да. В кабинете есть база знаний и раздел «AURA не знает ответа»: ответьте один раз, и AURA запомнит. Можно в любой момент пройти интервью заново по одной теме.</p><h3>Можно ли отменить подписку?</h3><p>Да, в любой момент в кабинете. AURA перейдёт на бесплатный тариф, страница и база знаний сохранятся.</p></div>
 </section>
 
-<section style="position:relative;height:620px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:96px 24px 0;box-sizing:border-box">
+<section class="fin" style="position:relative;height:620px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:96px 24px 0;box-sizing:border-box">
   <h2 class="reveal" style="position:relative;z-index:2;margin:0;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-0.04em;font-weight:600">Скажите «привет» своей AURA</h2>
   <p style="position:relative;z-index:2;margin:16px 0 24px;font-size:18px;color:#5F636C">Вставьте ссылку — первая версия будет готова через пару минут.</p>
   <form style="position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:6px;width:100%;max-width:560px;box-sizing:border-box;box-shadow:0 20px 50px -30px rgba(30,32,36,.35)" onSubmit="{{ noSubmit }}">
@@ -750,12 +755,12 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
     <a class="btn-dark" href="Create.dc.html" style="flex:1 0 auto;padding:14px 20px;font-size:16px;white-space:nowrap">Создать бесплатно</a>
   </form>
   <p style="position:relative;z-index:2;margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:14px;color:#5F636C"><span>✓ Бесплатно навсегда на старте</span><span>✓ Без кода и карты</span><span>✓ Готово за 15 минут</span></p>
-  <span aria-hidden="true" style="position:absolute;left:50%;bottom:-330px;width:560px;height:560px;margin-left:-280px;border-radius:50%;box-shadow:0 -30px 90px rgba(139,123,224,.28)"></span>
-  <span class="lq" aria-hidden="true" style="position:absolute;left:50%;bottom:-330px;width:560px;height:560px;margin-left:-280px;--bl:46px;animation:sunrise 9s ease-in-out infinite"><i></i><i></i><i></i><i></i></span>
+  <span class="fin-s" aria-hidden="true" style="position:absolute;left:50%;bottom:-330px;width:560px;height:560px;margin-left:-280px;border-radius:50%;box-shadow:0 -30px 90px rgba(139,123,224,.28)"></span>
+  <span class="lq fin-s" aria-hidden="true" style="position:absolute;left:50%;bottom:-330px;width:560px;height:560px;margin-left:-280px;--bl:46px;animation:sunrise 9s ease-in-out infinite"><i></i><i></i><i></i><i></i></span>
 </section>
 
 <footer style="background:rgba(255,255,255,.7)">
-  <div style="max-width:1200px;margin:0 auto;padding:48px 24px 140px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;font-size:14px">
+  <div class="foot" style="max-width:1200px;margin:0 auto;padding:48px 24px 140px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;font-size:14px">
     <div style="display:flex;flex-direction:column;gap:12px">
       <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px"><span class="orb" style="width:22px;height:22px;display:inline-block"></span>Aura</span>
       <span style="color:#5F636C;line-height:1.5">AI‑консьерж для бизнеса услуг. Отвечает клиентам голосом и текстом, советует, записывает и напоминает о визите — 24/7.</span>
@@ -823,7 +828,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":12280}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":12060}}'>
 const FQA = [["Что если AURA ответит неправильно?", "AURA отвечает только по вашей базе знаний. Если ответа нет, она не придумывает, а передаёт вопрос вам — он появится в разделе «Без ответа», и после вашего ответа AURA его запомнит."], ["Когда AURA зовёт человека?", "Когда клиент недоволен, просит администратора или вопрос выходит за рамки правил из интервью. Вы получаете уведомление в Telegram с перепиской."], ["Где хранятся данные клиентов?", "Точные условия хранения и обработки данных клиентов по 152‑ФЗ мы сейчас оформляем. Оставьте контакт — пришлю документы, как только они будут готовы."], ["Нужно ли что-то программировать?", "Нет. Страница работает сразу по ссылке. Для виджета — одна строка кода или готовая инструкция для Tilda и WordPress."], ["Сколько времени занимает запуск?", "Около 15 минут. Пара минут — AURA сама собирает данные по ссылке, ещё около 10 — интервью. Сразу после него вы получаете ссылку, QR‑код и код виджета."], ["Что считается диалогом?", "Один разговор с клиентом в течение суток, сколько бы сообщений в нём ни было. Остаток диалогов виден в кабинете; если закончились — можно докупить пакет."], ["С какими системами работает AURA?", "Записи — в YCLIENTS и DIKIDI, уведомления и передача диалога — в Telegram, отзывы и рейтинг — с Яндекс Карт и 2ГИС. Без CRM AURA ведёт записи в собственном календаре."], ["Можно ли поправить ответы AURA?", "Да. В кабинете есть база знаний и раздел «AURA не знает ответа»: ответьте один раз, и AURA запомнит. Можно в любой момент пройти интервью заново по одной теме."], ["Можно ли отменить подписку?", "Да, в любой момент в кабинете. AURA перейдёт на бесплатный тариф, страница и база знаний сохранятся."]];
 const FQ0 = [{ t: 'u', x: FQA[0][0] }, { t: 'a', x: FQA[0][1] }];
 class Component extends DCLogic {
