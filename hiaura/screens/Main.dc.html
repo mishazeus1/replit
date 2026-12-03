@@ -28,9 +28,14 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .hero-copy{grid-area:copy;align-self:end}.hero-act{grid-area:act;align-self:start}.hero-phone{grid-area:phone;display:flex;flex-direction:column;align-items:center;gap:14px}
 .why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px}
 .why-night{grid-row:span 2}
-.phone3d{transform:perspective(1600px) rotateY(-16deg) rotateX(6deg) rotateZ(1.5deg) scale(.86);transform-origin:50% 40%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.phone3d:hover{transform:perspective(1600px) rotateY(-6deg) rotateX(2deg) rotateZ(.5deg) scale(.88)}
+.phone3d{transform:perspective(1600px) rotateY(-10deg) rotateX(3deg) rotateZ(.5deg) scale(.86);transform-origin:50% 40%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone3d:hover{transform:perspective(1600px) rotateY(-4deg) rotateX(1deg) scale(.88)}
 .hero-phone{animation:phfloat 7s ease-in-out infinite}
+.hero-phone{position:relative}
+.hchip{position:absolute;z-index:9;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -18px rgba(46,36,110,.35),0 0 0 1px rgba(30,32,36,.05);font-size:13px;line-height:1.3;color:#1E2024;white-space:nowrap;animation:chipf var(--d,6s) ease-in-out infinite}
+.hchip b{font-weight:600}.hchip small{display:block;font-size:12px;color:#5F636C}
+@keyframes chipf{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x,4px),var(--y,-10px))}}
+.story-crop{position:relative;width:360px;height:600px;overflow:hidden;align-self:end;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
 @keyframes phfloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:-.8deg}}
 .glare{position:absolute;top:-20%;left:-60%;width:45%;height:140%;z-index:5;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);transform:rotate(12deg);animation:glare 7s ease-in-out infinite}
 @keyframes glare{0%,62%{left:-60%}82%,100%{left:130%}}
@@ -56,7 +61,8 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0) scale(1)}33%{transform:translate(4%,-5%) rotate(8deg) scale(1.08)}66%{transform:translate(-4%,4%) rotate(-6deg) scale(.95)}}
 @media(max-width:860px){
   .gblob{opacity:.7}
-  .phone3d{transform:perspective(1400px) rotateY(-8deg) rotateX(4deg) scale(.9)}
+  .phone3d{transform:perspective(1400px) rotateY(-6deg) rotateX(2deg) scale(.9)}
+  .hchip{font-size:12px;padding:8px 10px 8px 8px}.hchip.c1{right:-4px!important}.hchip.c2{left:-4px!important}.hchip.c3{display:none}
   .hero{grid-template-columns:1fr;grid-template-areas:"copy" "phone" "act"}
   .lead-d{display:none}.lead-m{display:block}
   .hdr-nav,.hdr-login{display:none!important}.hdr-burger{display:flex}
@@ -136,7 +142,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 
         <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
           <div style="flex:1;min-height:0;display:flex;flex-direction:column">
-          <div style="position:relative;flex:1;min-height:172px;background-image:url(../photos/hall.jpg);background-size:cover;background-position:center">
+          <div style="position:relative;flex:1;min-height:172px;background-image:url(/_blob/f541c3b5c1c9a80c33597b456fc70b6a);background-size:cover;background-position:center">
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,.1) 0%,rgba(255,255,255,0) 60%,#FFFFFF 100%)"></div>
             <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;position:absolute;top:40px;left:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
           </div>
@@ -173,7 +179,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
               <sc-if value="{{ m.aura }}" hint-placeholder-val="{{ false }}"><p style="margin:0;flex-shrink:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px;line-height:1.45;max-width:88%">{{ m.text }}<span style="{{ m.caret }}"></span></p></sc-if>
               <sc-if value="{{ m.service }}" hint-placeholder-val="{{ false }}">
                 <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="height:72px;background-image:url(../photos/salon1.jpg);background-size:cover;background-position:center"></div>
+                  <div style="height:72px;background-image:url(/_blob/028d4651f32e9538f9dddbb59622b577);background-size:cover;background-position:center"></div>
                   <div style="padding:10px 12px;display:flex;flex-direction:column;gap:4px">
                     <span style="font-size:14px;font-weight:600">Наращивание волос</span>
                     <span style="display:flex;gap:10px;font-size:12px;color:#5F636C"><span>⏱ 2–3 часа</span><span>✨ натуральные волосы</span></span>
@@ -183,9 +189,9 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
               </sc-if>
               <sc-if value="{{ m.master }}" hint-placeholder-val="{{ false }}">
                 <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="position:relative;height:96px;background-image:url(../photos/master.jpg);background-size:cover;background-position:center 20%">
+                  <div style="position:relative;height:96px;background-image:url(/_blob/2e2e561ddcaf4782768747ec6953ab54);background-size:cover;background-position:center 20%">
                     <span style="position:absolute;top:8px;right:8px;font-size:11px;padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">Свободна в сб</span>
-                    <span style="position:absolute;left:12px;bottom:-22px;width:48px;height:48px;border-radius:50%;border:3px solid #FFFFFF;background-image:url(../photos/master-avatar.jpg);background-size:cover;background-position:center;box-shadow:0 4px 12px rgba(30,32,36,.12)" role="img" aria-label="Фото мастера Анны"></span>
+                    <span style="position:absolute;left:12px;bottom:-22px;width:48px;height:48px;border-radius:50%;border:3px solid #FFFFFF;background-image:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb);background-size:cover;background-position:center;box-shadow:0 4px 12px rgba(30,32,36,.12)" role="img" aria-label="Фото мастера Анны"></span>
                   </div>
                   <div style="padding:26px 12px 12px;display:flex;flex-direction:column;gap:5px">
                     <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600">Анна</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">★ 4,9 · 212</span></span>
@@ -198,10 +204,10 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
                 <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:10px;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
                   <span style="display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px"><span style="font-size:13px;font-weight:600">📸 Работы Анны</span><span style="font-size:11px;color:#5F636C">4 из 126</span></span>
                   <span style="display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:84px 84px;gap:5px">
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work3.jpg);background-size:cover;background-position:center;grid-row:span 2" role="img" aria-label="Работа: Мелирование · 60 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Мелирование · 60 см</span></span>
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work1.jpg);background-size:cover;background-position:center" role="img" aria-label="Работа: Блонд"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Блонд</span></span>
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work4.jpg);background-size:cover;background-position:center" role="img" aria-label="Работа: Локоны"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Локоны</span></span>
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(../photos/work2.jpg);background-size:cover;background-position:center;grid-column:span 2" role="img" aria-label="Работа: Волна · 70 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Волна · 70 см</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center;grid-row:span 2" role="img" aria-label="Работа: Мелирование · 60 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Мелирование · 60 см</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/8fe40fd1a916ad048d50263e7aec96aa);background-size:cover;background-position:center" role="img" aria-label="Работа: Блонд"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Блонд</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/fc4c9af36233b26387a870572e5de81b);background-size:cover;background-position:center" role="img" aria-label="Работа: Локоны"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Локоны</span></span>
+                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/3e9026ffe7ea1dc8a54760548cb84157);background-size:cover;background-position:center;grid-column:span 2" role="img" aria-label="Работа: Волна · 70 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Волна · 70 см</span></span>
                   </span>
                   <span style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;font-size:12px"><span style="color:#5F636C">⭐ 4.9 · 212 отзывов</span><span style="font-weight:600;color:#1F7A58">Все работы →</span></span>
                 </div>
@@ -218,7 +224,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
               </sc-if>
               <sc-if value="{{ m.article }}" hint-placeholder-val="{{ false }}">
                 <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="position:relative;height:64px;background-image:url(../photos/work3.jpg);background-size:cover;background-position:center 30%" role="img" aria-label="Ухоженные длинные волосы">
+                  <div style="position:relative;height:64px;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center 30%" role="img" aria-label="Ухоженные длинные волосы">
                     <span style="position:absolute;top:8px;left:8px;font-size:11px;padding:3px 8px;border-radius:999px;background:#FFFFFF">📖 Гайд · 3 мин</span>
                   </div>
                   <div style="padding:10px 12px 11px;display:flex;flex-direction:column;gap:6px">
@@ -258,6 +264,9 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </div>
     </div>
+    <div class="hchip c1" aria-hidden="true" style="top:96px;right:-58px;--d:6.5s;--x:3px;--y:-9px"><span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7ED8B2,#93A3EE);display:flex;align-items:center;justify-content:center;flex:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Записаны · Сб 16:30</b><small>Окрашивание · Анна</small></span></div>
+    <div class="hchip c2" aria-hidden="true" style="top:300px;left:-70px;--d:7.5s;--x:-4px;--y:8px"><span style="width:36px;height:36px;border-radius:50%;background:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb) center/cover;flex:none"></span><span><b>Мастер Анна</b><small>★ 4,9 · 212 отзывов</small></span></div>
+    <div class="hchip c3" aria-hidden="true" style="top:30px;left:-74px;--d:8s;--x:2px;--y:-7px"><span class="lq sm" style="width:28px;height:28px"><i></i><i></i><i></i><i></i></span><span><b>Ответ за 2 сек</b><small>днём и ночью</small></span></div>
 
   </div>
 </section>
@@ -286,52 +295,53 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </sc-for>
       </div>
     </div>
-    <div class="story-phone" style="display:flex;justify-content:center">
-      <div style="width:280px;padding:6px;border-radius:44px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px #D3CEC6,0 50px 90px -40px rgba(91,71,201,.35);transform:perspective(1200px) rotateY(-10deg) rotateX(4deg)">
-        <div style="position:relative;height:560px;border-radius:38px;overflow:hidden;background:#FFFFFF">
-          <span aria-hidden="true" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:999px;background:#141517;z-index:5"></span>
+    <div class="story-phone" style="display:flex;justify-content:center;align-self:end">
+      <div class="story-crop">
+      <div aria-label="Как создаётся AURA: экран телефона крупным планом" role="img" style="{{ storyPh }}">
+        <div style="position:relative;height:720px;border-radius:44px;overflow:hidden;background:#FFFFFF;box-shadow:0 0 0 1px rgba(30,32,36,.08)">
+          <span aria-hidden="true" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:999px;background:#141517;z-index:5"></span>
+          <span aria-hidden="true" style="position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:4;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 30%)"></span>
           <sc-if value="{{ st1 }}" hint-placeholder-val="{{ true }}">
-            <div style="position:absolute;inset:0;padding:56px 18px 18px;display:flex;flex-direction:column;gap:12px;animation:rise .5s ease-out">
-              <p class="h" style="margin:0;font-size:21px;font-weight:600">Ссылка на ваш бизнес</p>
-              <span style="display:flex;align-items:center;gap:8px;border:1.5px solid #8B7BE0;border-radius:14px;padding:11px 14px;font-size:15px">extendess.ru<span style="width:2px;height:16px;background:#6A4FDB;animation:dot .9s infinite"></span></span>
-              <div style="position:relative;flex:1;border-radius:16px;background:#F7F6FB;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <div style="position:absolute;inset:0;padding:64px 20px 20px;display:flex;flex-direction:column;gap:14px;animation:rise .5s ease-out">
+              <p style="margin:0;font-size:13px;color:#5F636C">Шаг 1 из 3</p>
+              <p class="h" style="margin:-8px 0 0;font-size:25px;font-weight:600;letter-spacing:-.02em">Ссылка на ваш бизнес</p>
+              <span style="display:flex;align-items:center;gap:8px;border:1.5px solid #8B7BE0;border-radius:16px;padding:13px 16px;font-size:17px">extendess.ru<span style="width:2px;height:18px;background:#6A4FDB;animation:dot .9s infinite"></span></span>
+              <div style="position:relative;border-radius:18px;background:#F7F6FB;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:8px">
                 <span aria-hidden="true" style="position:absolute;left:0;right:0;height:60px;background:linear-gradient(180deg,rgba(139,123,224,0),rgba(139,123,224,.22));animation:scan 2.2s linear infinite"></span>
-                <span style="font-size:13px;color:#5F636C">AURA изучает сайт…</span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s .2s both"><span>✓ Услуги и цены</span><b style="font-weight:600">24</b></span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s .7s both"><span>✓ Мастера</span><b style="font-weight:600">6</b></span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s 1.2s both"><span>✓ Отзывы ★ 4,9</span><b style="font-weight:600">180</b></span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s 1.7s both"><span>✓ Фото работ</span><b style="font-weight:600">48</b></span>
+                <span style="font-size:14px;color:#5F636C">AURA изучает сайт…</span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s .2s both"><span>✓ Услуги и цены</span><b style="font-weight:600">24</b></span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s .7s both"><span>✓ Мастера</span><b style="font-weight:600">6</b></span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s 1.2s both"><span>✓ Отзывы ★ 4,9</span><b style="font-weight:600">180</b></span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s 1.7s both"><span>✓ Фото работ</span><b style="font-weight:600">48</b></span>
               </div>
             </div>
           </sc-if>
           <sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;inset:0;padding:56px 16px 18px;display:flex;flex-direction:column;gap:10px;animation:rise .5s ease-out">
-              <p class="h" style="margin:0 0 4px;font-size:21px;font-weight:600">Интервью</p>
-              <p style="margin:0;align-self:flex-start;max-width:85%;background:#F4F1EB;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;animation:pop .4s .1s both">Кого советовать на окрашивание?</p>
-              <p style="margin:0;align-self:flex-end;max-width:85%;background:#1E2024;color:#FFFFFF;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;animation:pop .4s .9s both">Марину. Анну — на наращивание.</p>
-              <p style="margin:0;align-self:flex-start;max-width:85%;background:#F4F1EB;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;animation:pop .4s 1.7s both">Правила отмены и предоплаты?</p>
-              <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px">
-                <span class="rw on" style="width:110px;height:110px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
-                <span style="font-size:13px;color:#5F636C">Слушаю вас…</span>
-              </div>
+            <div style="position:absolute;inset:0;padding:64px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;animation:rise .5s ease-out">
+              <p style="margin:0;align-self:flex-start;font-size:13px;color:#5F636C">Шаг 2 из 3 · Интервью</p>
+              <span class="rw talk" style="width:150px;height:150px;margin:18px 0 6px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
+              <span style="font-size:13px;color:#1F7A58">AURA спрашивает</span>
+              <p class="h" style="margin:0;text-align:center;font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em;animation:pop .4s .2s both">Кого советовать<br>на окрашивание?</p>
+              <p style="margin:6px 0 0;align-self:flex-end;max-width:85%;background:#1E2024;color:#FFFFFF;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:15px;animation:pop .4s 1s both">Марину. Анну — на наращивание.</p>
             </div>
           </sc-if>
           <sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:rise .5s ease-out">
-              <div style="height:170px;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,#FFFFFF 100%),url(../photos/salon1.jpg) center/cover"></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-28px">
-                <span style="width:54px;height:54px;border-radius:50%;background:#1E2024;color:#FFFFFF;border:3px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600">E</span>
-                <span class="h" style="font-size:19px;font-weight:600">Extendess</span>
-                <span style="font-size:12px;color:#5F636C">aurais.me/extendess</span>
-                <span class="lq" style="width:110px;height:110px;margin-top:12px"><i></i><i></i><i></i><i></i></span>
+              <div style="height:190px;flex:none;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,#FFFFFF 100%),url(/_blob/028d4651f32e9538f9dddbb59622b577) center/cover"></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-32px">
+                <span style="width:62px;height:62px;border-radius:50%;background:#1E2024;color:#FFFFFF;border:3px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">E</span>
+                <span class="h" style="font-size:22px;font-weight:600">Extendess</span>
+                <span style="font-size:13px;color:#5F636C">aurais.me/extendess</span>
               </div>
-              <div style="margin:auto 14px 16px;display:flex;align-items:center;gap:12px;background:#F7F6FB;border-radius:16px;padding:12px;animation:pop .5s .4s both">
-                <svg width="48" height="48" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" style="background:#FFFFFF;border-radius:8px;padding:4px;flex:none"><path fill="#1E2024" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z"/><path fill="#FFFFFF" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"/></svg>
-                <span style="display:flex;flex-direction:column;gap:2px;font-size:13px"><b style="font-weight:600">Готово 🎉</b><span style="color:#5F636C">Ссылка, QR и виджет</span></span>
+              <div style="margin:18px 18px 0;display:flex;align-items:center;gap:14px;background:#F7F6FB;border-radius:18px;padding:14px;animation:pop .5s .4s both">
+                <svg width="56" height="56" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" style="background:#FFFFFF;border-radius:10px;padding:5px;flex:none"><path fill="#1E2024" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z"/><path fill="#FFFFFF" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"/></svg>
+                <span style="display:flex;flex-direction:column;gap:3px;font-size:15px"><b style="font-weight:600">Готово 🎉</b><span style="color:#5F636C">Ссылка, QR и виджет</span></span>
               </div>
+              <span class="lq" style="width:96px;height:96px;margin:22px auto 0;flex:none"><i></i><i></i><i></i><i></i></span>
             </div>
           </sc-if>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -536,7 +546,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
     </div>
     <div ref="{{ setScroller }}" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none">
       <a href="Extendess.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/salon1.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/028d4651f32e9538f9dddbb59622b577);background-size:cover;background-position:center">
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#EEF9F4;color:#1F7A58">Пилот</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#C49AF2 0%,transparent 48%),radial-gradient(circle at 25% 55%,#F084AE 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FCEAF1 0%,#F2C6D8 70%);"></span>
         </div>
@@ -547,7 +557,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/ex-barber.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/506364874de99aef38fd15a2fc3b2032);background-size:cover;background-position:center">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#C3C8D4 0%,transparent 48%),radial-gradient(circle at 25% 55%,#7E889C 0%,transparent 58%),radial-gradient(circle at 55% 90%,#F2F3F6 0%,#D4D8E0 70%);"></span>
@@ -559,7 +569,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/ex-fitness.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/43957301d599ec799c3e4a8869d0540a);background-size:cover;background-position:center">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#7E9CF5 0%,transparent 48%),radial-gradient(circle at 25% 55%,#4CC0E6 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E6F6FB 0%,#BFE3F2 70%);"></span>
@@ -571,7 +581,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/ex-coffee.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/70cbd28d4ed226382d71b26c96f7db39);background-size:cover;background-position:center">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F59AB0 0%,transparent 48%),radial-gradient(circle at 25% 55%,#FFAE85 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FFF1E8 0%,#FAD3C2 70%);"></span>
@@ -583,7 +593,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/ex-dental.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/f6a784f05ba32495cba861bb5fdc73fc);background-size:cover;background-position:center">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);"></span>
@@ -595,7 +605,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/ex-auto.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/e4d064f41797708a22e9e8923db4d6ea);background-size:cover;background-position:center">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F2A066 0%,transparent 48%),radial-gradient(circle at 25% 55%,#E7BE5C 0%,transparent 58%),radial-gradient(circle at 55% 90%,#FBF4E2 0%,#F1DCAE 70%);"></span>
@@ -607,7 +617,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </div>
       </a>
       <a href="Create.dc.html" style="flex:0 0 280px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;height:160px;background-image:url(../photos/ex-school.jpg);background-size:cover;background-position:center">
+        <div style="position:relative;height:160px;background-image:url(/_blob/23f7a721d14760ad895fda5a62a5a847);background-size:cover;background-position:center">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 55%,rgba(20,21,23,.25) 100%)"></span>
           <span style="position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#5F636C">Демо</span>
           <span class="orb" style="position:absolute;right:16px;bottom:-22px;width:48px;height:48px;display:block;border:3px solid #FFFFFF;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#F2A9D0 0%,transparent 48%),radial-gradient(circle at 25% 55%,#A98BF0 0%,transparent 58%),radial-gradient(circle at 55% 90%,#F3EEFC 0%,#DCD0F6 70%);"></span>
@@ -910,6 +920,7 @@ class Component extends DCLogic {
       st1: (S.step || 0) === 0, st2: S.step === 1, st3: S.step === 2,
       storyH: S.storyAuto ? 'position:relative' : 'position:relative;height:2200px',
       storyIn: (S.storyAuto ? 'position:relative;height:720px;' : 'position:sticky;top:0;height:100vh;min-height:680px;') + 'max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px;align-items:center',
+      storyPh: 'width:340px;margin:40px auto 0;padding:7px;border-radius:51px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px #D3CEC6,0 40px 80px -40px rgba(91,71,201,.35);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform:perspective(1400px) rotateX(' + (S.storyAuto ? 6 : Math.round(14 - 10 * Math.min(1, (S.sp || 0) * 3))) + 'deg) translateY(' + (S.storyAuto ? 0 : Math.round(120 * (1 - Math.min(1, (S.sp || 0) * 3)))) + 'px)',
       storyBar: 'position:absolute;left:0;top:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#1E9E72,#5B73DE,#8A5BD6);transition:height .4s ease;height:' + Math.round(Math.min(1, S.sp == null ? .17 : S.sp) * 100) + '%',
       setStory: (el) => { this.story = el; }, setWhy: (el) => { this.why = el; },
       cTime: String(Math.round(23 * (S.cnt || 0))).padStart(2, '0') + ':' + String(Math.round(40 * (S.cnt || 0))).padStart(2, '0'), cMin: Math.round(10 * (S.cnt || 0)),
