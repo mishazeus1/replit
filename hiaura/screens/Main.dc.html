@@ -28,8 +28,12 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .hero-copy{grid-area:copy;align-self:end}.hero-act{grid-area:act;align-self:start}.hero-phone{grid-area:phone;display:flex;flex-direction:column;align-items:center;gap:14px}
 .why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px}
 .why-night{grid-row:span 2}
-.phone3d{transform:perspective(1600px) rotateY(-16deg) rotateX(6deg) rotateZ(1.5deg);transform-origin:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.phone3d:hover{transform:perspective(1600px) rotateY(-6deg) rotateX(2deg) rotateZ(.5deg)}
+.phone3d{transform:perspective(1600px) rotateY(-16deg) rotateX(6deg) rotateZ(1.5deg) scale(.86);transform-origin:50% 40%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone3d:hover{transform:perspective(1600px) rotateY(-6deg) rotateX(2deg) rotateZ(.5deg) scale(.88)}
+.hero-phone{animation:phfloat 7s ease-in-out infinite}
+@keyframes phfloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:-.8deg}}
+.glare{position:absolute;top:-20%;left:-60%;width:45%;height:140%;z-index:5;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);transform:rotate(12deg);animation:glare 7s ease-in-out infinite}
+@keyframes glare{0%,62%{left:-60%}82%,100%{left:130%}}
 .lead-m{display:none}
 .hdr-burger{display:none}
 .launcher{transition:opacity .3s ease,transform .3s ease}
@@ -43,7 +47,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0) scale(1)}33%{transform:translate(4%,-5%) rotate(8deg) scale(1.08)}66%{transform:translate(-4%,4%) rotate(-6deg) scale(.95)}}
 @media(max-width:860px){
   .gblob{opacity:.7}
-  .phone3d{transform:perspective(1400px) rotateY(-8deg) rotateX(4deg)}
+  .phone3d{transform:perspective(1400px) rotateY(-8deg) rotateX(4deg) scale(.9)}
   .hero{grid-template-columns:1fr;grid-template-areas:"copy" "phone" "act"}
   .lead-d{display:none}.lead-m{display:block}
   .hdr-nav,.hdr-login{display:none!important}.hdr-burger{display:flex}
@@ -118,6 +122,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
     <div aria-label="Пример: клиент говорит с AURA на странице бизнеса" role="img" class="phone3d" style="width:290px;max-width:100%;padding:6px;border-radius:46px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(30,32,36,.06),0 0 0 1px #D3CEC6,-28px 46px 74px -34px rgba(30,32,36,.36),-8px 14px 26px -12px rgba(91,71,201,.2)">
       <div style="position:relative;height:590px;border-radius:40px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(30,32,36,.08)">
         <span aria-hidden="true" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:76px;height:22px;border-radius:999px;background:#141517;z-index:7"></span>
+        <span class="glare" aria-hidden="true"></span>
         <span aria-hidden="true" style="position:absolute;inset:0;border-radius:40px;pointer-events:none;z-index:4;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 38%)"></span>
 
         <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
