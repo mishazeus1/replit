@@ -14,7 +14,7 @@ body{margin:0;background:#FFFFFF}
 a{color:#1E2024;text-decoration:none}
 button{font:inherit;cursor:pointer}
 .h{font-family:Onest,Inter,system-ui,sans-serif}
-.grad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#FFFFFF;text-shadow:0 1px 3px rgba(46,36,110,.38);border:0;border-radius:14px;font-weight:500;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s ease,box-shadow .2s ease}
+.grad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#FFFFFF;border:0;border-radius:14px;font-weight:500;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s ease,box-shadow .2s ease}
 .grad-btn:hover{color:#FFFFFF;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(139,123,224,.6)}
 .lq{position:relative;display:block;border-radius:50%;overflow:hidden;isolation:isolate;--c1:#63D49F;--c2:#AAB3F3;--c3:#E4F6EF;--c4:#BDE8DB;--c5:#C49AF2;--k:1;--bl:9px;background:var(--c3)}
 .lq i{position:absolute;border-radius:50%;filter:blur(var(--bl));will-change:transform}
@@ -279,7 +279,7 @@ class Component extends DCLogic {
     const plans = P.map(([name, price, per, desc, cta, hot]) => ({ name, price, per, desc, cta,
       card: 'position:relative;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;' + (hot ? 'background:linear-gradient(160deg,#F5F2FE,#FFFFFF);border:1.5px solid #8B7BE0;box-shadow:0 30px 60px -30px rgba(91,71,201,.5)' : 'background:#FFFFFF;border:1px solid #ECE8E1'),
       badge: hot ? 'position:absolute;top:-12px;left:26px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:#FFFFFF;background:linear-gradient(135deg,#3E33B0,#7B5CE6)' : 'display:none',
-      btn: 'margin-top:6px;display:flex;align-items:center;justify-content:center;padding:13px;border-radius:12px;font-weight:500;' + (hot ? 'color:#FFFFFF;text-shadow:0 1px 3px rgba(46,36,110,.38);background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6)' : 'border:1px solid #DCD7CE;color:#1E2024') }));
+      btn: 'margin-top:6px;display:flex;align-items:center;justify-content:center;padding:13px;border-radius:12px;font-weight:500;' + (hot ? 'color:#FFFFFF;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6)' : 'border:1px solid #DCD7CE;color:#1E2024') }));
     return { bubbles, marq1: dbl(n1), marq2: dbl(n2), steps, plans,
       st1: step === 0, st2: step === 1, st3: step === 2,
       storyBar: 'position:absolute;left:0;top:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#3E33B0,#7B5CE6,#1F9E73);transition:height .4s ease;height:' + Math.round(Math.min(1, sp) * 100) + '%',
