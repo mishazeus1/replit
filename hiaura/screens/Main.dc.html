@@ -28,15 +28,18 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .hero-copy{grid-area:copy;align-self:end}.hero-act{grid-area:act;align-self:start}.hero-phone{grid-area:phone;display:flex;flex-direction:column;align-items:center;gap:14px}
 .why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px}
 .why-night{grid-row:span 2}
-.phone3d{transform:perspective(1600px) rotateY(-10deg) rotateX(3deg) rotateZ(.5deg) scale(.86);transform-origin:50% 40%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.phone3d:hover{transform:perspective(1600px) rotateY(-4deg) rotateX(1deg) scale(.88)}
+.phone3d{transform:perspective(1600px) rotateY(14deg) rotateX(4deg) rotateZ(-2deg) scale(.86);transform-origin:50% 40%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone3d:hover{transform:perspective(1600px) rotateY(6deg) rotateX(2deg) rotateZ(-.5deg) scale(.88)}
 .hero-phone{animation:phfloat 7s ease-in-out infinite}
 .hero-phone{position:relative}
-.hchip{position:absolute;z-index:9;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -18px rgba(46,36,110,.35),0 0 0 1px rgba(30,32,36,.05);font-size:13px;line-height:1.3;color:#1E2024;white-space:nowrap;animation:chipf var(--d,6s) ease-in-out infinite}
-.hchip b{font-weight:600}.hchip small{display:block;font-size:12px;color:#5F636C}
-@keyframes chipf{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x,4px),var(--y,-10px))}}
-.story-crop{position:relative;width:360px;height:600px;overflow:hidden;align-self:end;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
-@keyframes phfloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:-.8deg}}
+.vbig.on .rg,.vbig.talk .rg{animation-name:rgs}
+@keyframes rgs{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.desk{position:relative;width:420px;height:560px;display:flex;align-items:center;justify-content:center}
+.desk-shadow{position:absolute;left:50%;top:54%;width:300px;height:420px;border-radius:60px;background:rgba(46,36,110,.28);filter:blur(34px);transform:translate(-40%,-40%) perspective(1600px) rotateX(52deg) rotateZ(-28deg)}
+.notif{position:absolute;z-index:6;top:40px;right:-6px;display:flex;align-items:center;gap:10px;padding:11px 14px 11px 11px;border-radius:18px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 44px -20px rgba(46,36,110,.4),0 0 0 1px rgba(30,32,36,.05);font-size:13px;line-height:1.3;white-space:nowrap;animation:notif .6s cubic-bezier(.2,.8,.2,1.2) both}
+@keyframes notif{from{transform:translateY(-16px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes phfloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:.8deg}}
 .glare{position:absolute;top:-20%;left:-60%;width:45%;height:140%;z-index:5;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);transform:rotate(12deg);animation:glare 7s ease-in-out infinite}
 @keyframes glare{0%,62%{left:-60%}82%,100%{left:130%}}
 h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
@@ -61,8 +64,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0) scale(1)}33%{transform:translate(4%,-5%) rotate(8deg) scale(1.08)}66%{transform:translate(-4%,4%) rotate(-6deg) scale(.95)}}
 @media(max-width:860px){
   .gblob{opacity:.7}
-  .phone3d{transform:perspective(1400px) rotateY(-6deg) rotateX(2deg) scale(.9)}
-  .hchip{font-size:12px;padding:8px 10px 8px 8px}.hchip.c1{right:-4px!important}.hchip.c2{left:-4px!important}.hchip.c3{display:none}
+  .phone3d{transform:perspective(1400px) rotateY(7deg) rotateX(3deg) rotateZ(-1deg) scale(.9)}
   .hero{grid-template-columns:1fr;grid-template-areas:"copy" "phone" "act"}
   .lead-d{display:none}.lead-m{display:block}
   .hdr-nav,.hdr-login{display:none!important}.hdr-burger{display:flex}
@@ -134,139 +136,43 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
   </div>
 
   <div class="hero-phone" style="min-width:0">
-    <div aria-label="Пример: клиент говорит с AURA на странице бизнеса" role="img" class="phone3d" style="width:290px;max-width:100%;padding:6px;border-radius:46px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(30,32,36,.06),0 0 0 1px #D3CEC6,-28px 46px 74px -34px rgba(30,32,36,.36),-8px 14px 26px -12px rgba(91,71,201,.2)">
+    <div aria-label="Пример: клиент голосом записывается через AURA" role="img" class="phone3d" style="width:290px;max-width:100%;padding:6px;border-radius:46px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(30,32,36,.06),0 0 0 1px #D3CEC6,28px 46px 74px -34px rgba(30,32,36,.36),8px 14px 26px -12px rgba(91,71,201,.2)">
       <div style="position:relative;height:590px;border-radius:40px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(30,32,36,.08)">
         <span aria-hidden="true" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:76px;height:22px;border-radius:999px;background:#141517;z-index:7"></span>
         <span class="glare" aria-hidden="true"></span>
         <span aria-hidden="true" style="position:absolute;inset:0;border-radius:40px;pointer-events:none;z-index:4;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 38%)"></span>
 
-        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-          <div style="flex:1;min-height:0;display:flex;flex-direction:column">
-          <div style="position:relative;flex:1;min-height:172px;background-image:url(/_blob/f541c3b5c1c9a80c33597b456fc70b6a);background-size:cover;background-position:center">
-            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,.1) 0%,rgba(255,255,255,0) 60%,#FFFFFF 100%)"></div>
-            <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;position:absolute;top:40px;left:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
+        <div style="position:relative;flex:1;display:flex;flex-direction:column;padding:46px 18px 16px;background:linear-gradient(180deg,#FFFFFF 0%,#F7F6FD 55%,#F1FAF6 100%)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:34px;height:34px;border-radius:50%;background:#1E2024;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none">С</span>
+            <span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><b class="h" style="font-size:15px;font-weight:600">Студия красоты</b><span style="font-size:12px;color:{{ vStatusColor }}">{{ vStatus }}</span></span>
+            <span style="margin-left:auto;font-size:11px;font-weight:600;padding:5px 9px;border-radius:999px;background:#EEF9F4;color:#1F7A58;flex:none">Голос</span>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px">
-            <span style="width:62px;height:62px;margin-top:-40px;position:relative;border-radius:50%;background:#1E2024;color:#FFFFFF;border:3px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600">С</span>
-            <span style="margin-top:8px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:clamp(19px,6vw,22px);line-height:1.15;font-weight:600;letter-spacing:-.01em;text-wrap:balance">Студия красоты<span style="letter-spacing:0;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:linear-gradient(120deg,#BDE8DB,#D9DDF8 55%,#E4F6EF)">AI</span></span>
-            <span style="margin-top:4px;font-size:clamp(13px,4vw,14px);color:#5F636C;text-wrap:balance">Консьерж салона красоты</span>
+          <div style="display:flex;flex-direction:column;align-items:center;margin-top:26px">
+            <span class="{{ vRw }}" style="width:132px;height:132px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
+            <span aria-hidden="true" style="display:flex;align-items:center;gap:3px;height:22px;margin-top:16px">
+              <sc-for list="{{ vBars }}" as="w" hint-placeholder-count="9"><span style="{{ w }}"></span></sc-for>
+            </span>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px">
-            <div style="position:relative;width:200px;height:200px;margin:-14px 0 2px;display:flex;align-items:center;justify-content:center">
-              <span aria-hidden="true" style="{{ glow }}"></span>
-              <span aria-hidden="true" style="position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(201,188,251,.28);background:radial-gradient(circle,rgba(255,255,255,0) 62%,rgba(201,188,251,.14) 100%);backdrop-filter:blur(2px);animation:breathe 4s ease-in-out infinite"></span>
-              <span aria-hidden="true" style="position:absolute;inset:32px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:radial-gradient(circle,rgba(255,255,255,0) 58%,rgba(126,216,178,.16) 100%);box-shadow:0 0 24px rgba(126,216,178,.12)"></span>
-              <span class="{{ bigRw }}" style="width:118px;height:118px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
-              <sc-if value="{{ tapBig }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(30,32,36,.18);border:2px solid rgba(255,255,255,.9);animation:tap .6s ease-out"></span></sc-if>
-            </div>
-            <p style="{{ hintStyle }}">{{ hint }}</p>
-          </div>
-          <div style="display:flex;gap:6px;padding:12px 14px 0;overflow:hidden;flex:none;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)">
-            <span style="flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF">Записаться</span><span style="flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF">Цены</span><span style="flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF">Подобрать мастера</span>
-          </div>
-          </div>
-        </sc-if>
-
-        <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:center;gap:8px;padding:40px 14px 10px;border-bottom:1px solid #ECE8E1;flex:none;background:#FFFFFF">
-            <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 16h9"/></svg></span>
-            <span style="flex:1;min-width:0;text-align:center"><span style="display:block;font-size:14px;font-weight:600">Студия красоты <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:linear-gradient(120deg,#BDE8DB,#D9DDF8 55%,#E4F6EF)">AI</span></span><span style="font-size:11px;color:{{ statusColor }}">{{ status }}</span></span>
-            <span style="width:34px;flex:none"></span>
-          </div>
-          <div style="flex:1;min-height:0;padding:12px 14px 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden">
-            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2">
-              <sc-if value="{{ m.user }}" hint-placeholder-val="{{ true }}"><p style="margin:0;flex-shrink:0;align-self:flex-end;background:#1E2024;color:#FFFFFF;padding:9px 12px;border-radius:16px 16px 4px 16px;font-size:13px;line-height:1.4;max-width:82%;animation:rise .3s ease-out">{{ m.text }}</p></sc-if>
-              <sc-if value="{{ m.aura }}" hint-placeholder-val="{{ false }}"><p style="margin:0;flex-shrink:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px;line-height:1.45;max-width:88%">{{ m.text }}<span style="{{ m.caret }}"></span></p></sc-if>
-              <sc-if value="{{ m.service }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="height:72px;background-image:url(/_blob/028d4651f32e9538f9dddbb59622b577);background-size:cover;background-position:center"></div>
-                  <div style="padding:10px 12px;display:flex;flex-direction:column;gap:4px">
-                    <span style="font-size:14px;font-weight:600">Наращивание волос</span>
-                    <span style="display:flex;gap:10px;font-size:12px;color:#5F636C"><span>⏱ 2–3 часа</span><span>✨ натуральные волосы</span></span>
-                    <span style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><b style="font-size:15px;font-weight:600">от 4 500 ₽</b><span style="font-size:12px;padding:6px 10px;border-radius:999px;background:#F4F1EB">Подробнее</span></span>
-                  </div>
-                </div>
-              </sc-if>
-              <sc-if value="{{ m.master }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="position:relative;height:96px;background-image:url(/_blob/2e2e561ddcaf4782768747ec6953ab54);background-size:cover;background-position:center 20%">
-                    <span style="position:absolute;top:8px;right:8px;font-size:11px;padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">Свободна в сб</span>
-                    <span style="position:absolute;left:12px;bottom:-22px;width:48px;height:48px;border-radius:50%;border:3px solid #FFFFFF;background-image:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb);background-size:cover;background-position:center;box-shadow:0 4px 12px rgba(30,32,36,.12)" role="img" aria-label="Фото мастера Анны"></span>
-                  </div>
-                  <div style="padding:26px 12px 12px;display:flex;flex-direction:column;gap:5px">
-                    <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600">Анна</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">★ 4,9 · 212</span></span>
-                    <span style="font-size:12px;color:#5F636C">Мастер по наращиванию</span>
-                    <span style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#F4F1EB">8 лет опыта</span><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#F4F1EB">Сложные техники</span></span>
-                  </div>
-                </div>
-              </sc-if>
-              <sc-if value="{{ m.works }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:10px;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <span style="display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px"><span style="font-size:13px;font-weight:600">📸 Работы Анны</span><span style="font-size:11px;color:#5F636C">4 из 126</span></span>
-                  <span style="display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:84px 84px;gap:5px">
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center;grid-row:span 2" role="img" aria-label="Работа: Мелирование · 60 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Мелирование · 60 см</span></span>
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/8fe40fd1a916ad048d50263e7aec96aa);background-size:cover;background-position:center" role="img" aria-label="Работа: Блонд"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Блонд</span></span>
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/fc4c9af36233b26387a870572e5de81b);background-size:cover;background-position:center" role="img" aria-label="Работа: Локоны"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Локоны</span></span>
-                    <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/3e9026ffe7ea1dc8a54760548cb84157);background-size:cover;background-position:center;grid-column:span 2" role="img" aria-label="Работа: Волна · 70 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Волна · 70 см</span></span>
-                  </span>
-                  <span style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;font-size:12px"><span style="color:#5F636C">⭐ 4.9 · 212 отзывов</span><span style="font-weight:600;color:#1F7A58">Все работы →</span></span>
-                </div>
-              </sc-if>
-              <sc-if value="{{ m.slots }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);padding:12px;display:flex;flex-direction:column;gap:8px">
-                  <span style="font-size:12px;color:#5F636C">📅 Суббота · к Анне</span>
-                  <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%">
-                    <span style="font-size:13px;text-align:center;padding:8px 0;border-radius:10px;border:1px solid #ECE8E1;color:#B4B7BD;text-decoration:line-through">10:00</span>
-                    <span style="font-size:13px;text-align:center;padding:8px 0;border-radius:10px;border:1px solid #C9BCFB">12:00</span>
-                    <span style="{{ m.s1 }}">16:30</span>
-                  </span>
-                </div>
-              </sc-if>
-              <sc-if value="{{ m.article }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="position:relative;height:64px;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center 30%" role="img" aria-label="Ухоженные длинные волосы">
-                    <span style="position:absolute;top:8px;left:8px;font-size:11px;padding:3px 8px;border-radius:999px;background:#FFFFFF">📖 Гайд · 3 мин</span>
-                  </div>
-                  <div style="padding:10px 12px 11px;display:flex;flex-direction:column;gap:6px">
-                    <span style="font-size:13px;font-weight:600;line-height:1.3">Секущиеся кончики после наращивания</span>
-                    <span style="font-size:12px;line-height:1.4">🧴 Без сульфатов, маска 1–2 раза в неделю</span>
-                    <span style="font-size:12px;line-height:1.4">💨 Тёплый, а не горячий воздух</span>
-                    <span style="font-size:12px;line-height:1.4">✂️ Кончики — раз в 6–8 недель</span>
-                    <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px"><span style="color:#5F636C;white-space:nowrap">Гайд от Анны</span><span style="font-weight:600;color:#1F7A58;white-space:nowrap">Читать →</span></span>
-                  </div>
-                </div>
-              </sc-if>
-              <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;border-radius:16px;animation:rise .35s ease-out;background:#EEF9F4;padding:10px 12px;display:flex;align-items:center;gap:10px">
-                  <span style="width:30px;height:30px;border-radius:50%;background:#1F7A58;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:13px;font-weight:600;color:#1F7A58;white-space:nowrap">Записаны · Сб 16:30</span><span style="font-size:12px;color:#1E2024;white-space:nowrap">Наращивание · Анна</span></span>
-                  <span role="img" aria-label="Добавить в календарь" style="width:30px;height:30px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A58" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg></span>
-                </div>
-              </sc-if>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;min-height:118px">
+            <sc-for list="{{ vLines }}" as="l" hint-placeholder-count="2">
+              <div style="{{ l.wrap }}"><span style="{{ l.who }}">{{ l.w }}</span><span style="{{ l.txt }}">{{ l.x }}</span></div>
             </sc-for>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 0;flex:none">
-            <span class="{{ midRw }}" style="width:46px;height:46px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq sm" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
-            <span style="font-size:11px;min-height:14px;color:{{ statusColor }}">{{ orbLabel }}</span>
+          <sc-if value="{{ vBooked }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:10px;margin-top:auto;margin-bottom:12px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:10px 12px;box-shadow:0 12px 26px -16px rgba(46,36,110,.35);animation:pop .45s ease-out both">
+              <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7ED8B2,#93A3EE);display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+              <span style="display:flex;flex-direction:column;line-height:1.3;font-size:13px;min-width:0"><b style="font-weight:600">Записаны · Сб 16:30</b><span style="color:#5F636C;font-size:12px">Окрашивание · Анна</span></span>
+            </div>
+          </sc-if>
+          <div style="{{ vBarRow }}">
+            <span style="width:40px;height:40px;border-radius:50%;background:#FFFFFF;border:1px solid #ECE8E1;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></span>
+            <span style="{{ vMic }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+            <span style="width:40px;height:40px;border-radius:50%;background:#FFFFFF;border:1px solid #ECE8E1;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
           </div>
-        </sc-if>
-
-        <div style="margin-top:auto;padding:8px 12px 16px;display:flex;align-items:center;gap:7px;flex:none">
-          <span style="width:34px;height:34px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="12" r="1.2" fill="#1E2024"/><circle cx="12" cy="12" r="1.2" fill="#1E2024"/><circle cx="18" cy="12" r="1.2" fill="#1E2024"/></svg></span>
-          <span style="{{ fieldWrap }}">
-            <span style="font-size:18px;line-height:1;color:#1E2024;flex:none">+</span>
-            <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{ fieldColor }}">{{ field }}</span>
-            <span style="width:14px;height:14px;border-radius:50%;background:#EEEAFB;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:6px;height:6px;border-radius:50%;background:#8B7BE0"></span></span>
-          </span>
-          <span style="{{ micStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-            <sc-if value="{{ tapMic }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(30,32,36,.18);border:2px solid rgba(255,255,255,.9);animation:tap .6s ease-out"></span></sc-if>
-          </span>
         </div>
       </div>
     </div>
-    <div class="hchip c1" aria-hidden="true" style="top:96px;right:-58px;--d:6.5s;--x:3px;--y:-9px"><span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7ED8B2,#93A3EE);display:flex;align-items:center;justify-content:center;flex:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Записаны · Сб 16:30</b><small>Окрашивание · Анна</small></span></div>
-    <div class="hchip c2" aria-hidden="true" style="top:300px;left:-70px;--d:7.5s;--x:-4px;--y:8px"><span style="width:36px;height:36px;border-radius:50%;background:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb) center/cover;flex:none"></span><span><b>Мастер Анна</b><small>★ 4,9 · 212 отзывов</small></span></div>
-    <div class="hchip c3" aria-hidden="true" style="top:30px;left:-74px;--d:8s;--x:2px;--y:-7px"><span class="lq sm" style="width:28px;height:28px"><i></i><i></i><i></i><i></i></span><span><b>Ответ за 2 сек</b><small>днём и ночью</small></span></div>
 
   </div>
 </section>
@@ -295,53 +201,57 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         </sc-for>
       </div>
     </div>
-    <div class="story-phone" style="display:flex;justify-content:center;align-self:end">
-      <div class="story-crop">
-      <div aria-label="Как создаётся AURA: экран телефона крупным планом" role="img" style="{{ storyPh }}">
-        <div style="position:relative;height:720px;border-radius:44px;overflow:hidden;background:#FFFFFF;box-shadow:0 0 0 1px rgba(30,32,36,.08)">
-          <span aria-hidden="true" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:999px;background:#141517;z-index:5"></span>
-          <span aria-hidden="true" style="position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:4;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 30%)"></span>
+    <div class="story-phone" style="display:flex;justify-content:center">
+      <div class="desk">
+      <span class="desk-shadow" aria-hidden="true"></span>
+      <div aria-label="Как создаётся AURA: телефон владельца на столе" role="img" style="{{ storyPh }}">
+        <div style="position:relative;height:540px;border-radius:38px;overflow:hidden;background:#FFFFFF">
+          <span aria-hidden="true" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:999px;background:#141517;z-index:5"></span>
+          <span aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(200deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 35%)"></span>
           <sc-if value="{{ st1 }}" hint-placeholder-val="{{ true }}">
-            <div style="position:absolute;inset:0;padding:64px 20px 20px;display:flex;flex-direction:column;gap:14px;animation:rise .5s ease-out">
-              <p style="margin:0;font-size:13px;color:#5F636C">Шаг 1 из 3</p>
-              <p class="h" style="margin:-8px 0 0;font-size:25px;font-weight:600;letter-spacing:-.02em">Ссылка на ваш бизнес</p>
-              <span style="display:flex;align-items:center;gap:8px;border:1.5px solid #8B7BE0;border-radius:16px;padding:13px 16px;font-size:17px">extendess.ru<span style="width:2px;height:18px;background:#6A4FDB;animation:dot .9s infinite"></span></span>
-              <div style="position:relative;border-radius:18px;background:#F7F6FB;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <div style="position:absolute;inset:0;padding:52px 18px 18px;display:flex;flex-direction:column;gap:12px;animation:rise .5s ease-out">
+              <p class="h" style="margin:0;font-size:21px;font-weight:600">Ссылка на ваш бизнес</p>
+              <span style="display:flex;align-items:center;gap:8px;border:1.5px solid #8B7BE0;border-radius:14px;padding:11px 14px;font-size:15px">extendess.ru<span style="width:2px;height:16px;background:#6A4FDB;animation:dot .9s infinite"></span></span>
+              <div style="position:relative;flex:1;border-radius:16px;background:#F7F6FB;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:8px">
                 <span aria-hidden="true" style="position:absolute;left:0;right:0;height:60px;background:linear-gradient(180deg,rgba(139,123,224,0),rgba(139,123,224,.22));animation:scan 2.2s linear infinite"></span>
-                <span style="font-size:14px;color:#5F636C">AURA изучает сайт…</span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s .2s both"><span>✓ Услуги и цены</span><b style="font-weight:600">24</b></span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s .7s both"><span>✓ Мастера</span><b style="font-weight:600">6</b></span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s 1.2s both"><span>✓ Отзывы ★ 4,9</span><b style="font-weight:600">180</b></span>
-                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:12px 14px;font-size:15px;animation:pop .4s 1.7s both"><span>✓ Фото работ</span><b style="font-weight:600">48</b></span>
+                <span style="font-size:13px;color:#5F636C">AURA изучает сайт…</span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s .2s both"><span>✓ Услуги и цены</span><b style="font-weight:600">24</b></span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s .7s both"><span>✓ Мастера</span><b style="font-weight:600">6</b></span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s 1.2s both"><span>✓ Отзывы ★ 4,9</span><b style="font-weight:600">180</b></span>
+                <span style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop .4s 1.7s both"><span>✓ Фото работ</span><b style="font-weight:600">48</b></span>
               </div>
             </div>
           </sc-if>
           <sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;inset:0;padding:64px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;animation:rise .5s ease-out">
-              <p style="margin:0;align-self:flex-start;font-size:13px;color:#5F636C">Шаг 2 из 3 · Интервью</p>
-              <span class="rw talk" style="width:150px;height:150px;margin:18px 0 6px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
-              <span style="font-size:13px;color:#1F7A58">AURA спрашивает</span>
-              <p class="h" style="margin:0;text-align:center;font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em;animation:pop .4s .2s both">Кого советовать<br>на окрашивание?</p>
-              <p style="margin:6px 0 0;align-self:flex-end;max-width:85%;background:#1E2024;color:#FFFFFF;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:15px;animation:pop .4s 1s both">Марину. Анну — на наращивание.</p>
+            <div style="position:absolute;inset:0;padding:52px 16px 18px;display:flex;flex-direction:column;gap:10px;animation:rise .5s ease-out">
+              <p class="h" style="margin:0 0 4px;font-size:21px;font-weight:600">Интервью</p>
+              <p style="margin:0;align-self:flex-start;max-width:85%;background:#F4F1EB;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;animation:pop .4s .1s both">Кого советовать на окрашивание?</p>
+              <p style="margin:0;align-self:flex-end;max-width:85%;background:#1E2024;color:#FFFFFF;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;animation:pop .4s .9s both">Марину. Анну — на наращивание.</p>
+              <p style="margin:0;align-self:flex-start;max-width:85%;background:#F4F1EB;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;animation:pop .4s 1.7s both">Правила отмены и предоплаты?</p>
+              <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px">
+                <span class="rw on" style="width:100px;height:100px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
+                <span style="font-size:13px;color:#5F636C">Слушаю вас…</span>
+              </div>
             </div>
           </sc-if>
           <sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:rise .5s ease-out">
-              <div style="height:190px;flex:none;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,#FFFFFF 100%),url(/_blob/028d4651f32e9538f9dddbb59622b577) center/cover"></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-32px">
-                <span style="width:62px;height:62px;border-radius:50%;background:#1E2024;color:#FFFFFF;border:3px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">E</span>
-                <span class="h" style="font-size:22px;font-weight:600">Extendess</span>
-                <span style="font-size:13px;color:#5F636C">aurais.me/extendess</span>
+            <div style="position:absolute;inset:0;padding:52px 16px 18px;display:flex;flex-direction:column;gap:10px;animation:rise .5s ease-out;background:#FBFAF8">
+              <span style="display:flex;align-items:center;justify-content:space-between"><p class="h" style="margin:0;font-size:21px;font-weight:600">Сегодня</p><span class="lq sm" style="width:30px;height:30px"><i></i><i></i><i></i><i></i></span></span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <span style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column"><b class="h" style="font-size:22px;font-weight:600">14</b><span style="font-size:12px;color:#5F636C">записей от AURA</span></span>
+                <span style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column"><b class="h" style="font-size:22px;font-weight:600">63</b><span style="font-size:12px;color:#5F636C">ответа клиентам</span></span>
               </div>
-              <div style="margin:18px 18px 0;display:flex;align-items:center;gap:14px;background:#F7F6FB;border-radius:18px;padding:14px;animation:pop .5s .4s both">
-                <svg width="56" height="56" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" style="background:#FFFFFF;border-radius:10px;padding:5px;flex:none"><path fill="#1E2024" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z"/><path fill="#FFFFFF" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"/></svg>
-                <span style="display:flex;flex-direction:column;gap:3px;font-size:15px"><b style="font-weight:600">Готово 🎉</b><span style="color:#5F636C">Ссылка, QR и виджет</span></span>
-              </div>
-              <span class="lq" style="width:96px;height:96px;margin:22px auto 0;flex:none"><i></i><i></i><i></i><i></i></span>
+              <span style="font-size:12px;font-weight:600;color:#5F636C;margin-top:4px">Записи на субботу</span>
+              <span style="display:flex;align-items:center;gap:10px;background:#EEF9F4;border:1px solid #BDE8DB;border-radius:14px;padding:10px 12px;font-size:13px;animation:pop .45s .5s both"><b style="font-weight:600;width:42px">16:30</b><span style="display:flex;flex-direction:column;line-height:1.3"><span>Окрашивание · Анна</span><span style="font-size:11px;color:#1F7A58">новая · через голос</span></span></span>
+              <span style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 12px;font-size:13px"><b style="font-weight:600;width:42px">12:00</b><span>Наращивание · Анна</span></span>
+              <span style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:14px;padding:10px 12px;font-size:13px"><b style="font-weight:600;width:42px">14:00</b><span>Стрижка · Марина</span></span>
             </div>
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}">
+        <div class="notif" aria-hidden="true"><span class="lq sm" style="width:34px;height:34px;flex:none"><i></i><i></i><i></i><i></i></span><span style="display:flex;flex-direction:column"><b style="font-weight:600">Новая запись · Сб 16:30</b><span style="font-size:12px;color:#5F636C">Окрашивание · Анна · через AURA</span></span></div>
+      </sc-if>
       </div>
     </div>
   </div>
@@ -794,54 +704,33 @@ class Component extends DCLogic {
     this.setState({ storyAuto: auto, step: 0, sp: .17 });
     if (auto) this.count();
     this.cyc = setInterval(() => { if (this.state.storyAuto || Date.now() - (this.lastScroll || 0) > 5000) { const n = ((this.state.step || 0) + 1) % 3; if (this.state.storyAuto) this.setState({ step: n, sp: n / 3 + .17 }); } }, 3200);
-    const Q1 = 'Здравствуйте! Хочу узнать про наращивание волос — сколько стоит и сколько по времени?';
-    const A1 = 'Здравствуйте! Наращивание у нас от 4 500 ₽, занимает 2–3 часа. Работаем с натуральными волосами.';
-    const Q2 = 'А кто из мастеров лучше всего это делает?';
-    const A2 = 'Рекомендую Анну — она 8 лет делает наращивание, в том числе сложные техники.';
-    const Q4 = 'А можно посмотреть её работы?';
-    const A4 = 'Конечно! Вот последние работы Анны:';
-    const A3 = 'В субботу у Анны свободно 12:00 и 16:30. Записать вас?';
-    const Q3 = 'Давайте на 16:30';
-    const Q5 = 'А как ухаживать за волосами? У меня секутся кончики.';
-    const A5 = 'Главное — мягкое очищение, тёплый воздух вместо горячего и регулярная стрижка кончиков. Собрала для вас короткий гайд от Анны:';
+    const VS = [
+      ['u', 'Хочу на окрашивание в субботу. Кто свободен?'],
+      ['a', 'В субботу у Анны свободно 12:00 и 16:30. Она 8 лет работает с цветом, рейтинг 4,9.'],
+      ['u', 'Давайте на 16:30.'],
+      ['a', 'Записала вас к Анне на субботу, 16:30. Напомню за день.']
+    ];
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { this.setState({ ph: 'chat', msgs: [{ t: 'u', x: Q1 }, { t: 'a', x: A1 }, { t: 'svc' }, { t: 'u', x: Q2 }, { t: 'a', x: A2 }, { t: 'm' }, { t: 'u', x: Q4 }, { t: 'a', x: A4 }, { t: 'w' }, { t: 'a', x: A3 }, { t: 's' }] }); return; }
+    if (reduce) { this.setState({ vl: VS.slice(-2).map(([w, x]) => ({ w, x })), vMode: '', vBooked: true }); return; }
     const sleep = (ms) => new Promise((r) => { this.t = setTimeout(r, ms); });
-    const push = (m) => this.setState({ msgs: (this.state.msgs || []).concat([m]) });
-    const say = async (q) => { this.setState({ listen: true, heard: '' }); for (let i = 1; i <= q.length && this.alive; i++) { this.setState({ heard: q.slice(0, i) }); await sleep(34); } await sleep(450); this.setState({ listen: false, heard: '' }); };
-    const reply = async (txt, think) => {
-      this.setState({ typing: true }); await sleep(think || 1100);
-      push({ t: 'a', x: '', live: true });
-      for (let i = 1; i <= txt.length && this.alive; i += 2) {
-        const ms = this.state.msgs.slice(); ms[ms.length - 1] = { t: 'a', x: txt.slice(0, i), live: true }; this.setState({ msgs: ms }); await sleep(22);
-      }
-      const ms = this.state.msgs.slice(); ms[ms.length - 1] = { t: 'a', x: txt }; this.setState({ msgs: ms, typing: false });
-    };
     const run = async () => {
       while (this.alive) {
-        this.setState({ ph: 'home', msgs: [], heard: '', tap: '', listen: false, typing: false, pick: false });
-        await sleep(1700);
-        this.setState({ tap: 'big' }); await sleep(550); this.setState({ tap: '' });
-        await say(Q1);
-        this.setState({ ph: 'chat' }); push({ t: 'u', x: Q1 });
-        await sleep(400); await reply(A1, 1300); await sleep(300); push({ t: 'svc' });
-        await sleep(2400);
-        this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
-        await say(Q2); push({ t: 'u', x: Q2 });
-        await sleep(400); await reply(A2, 1400); await sleep(300); push({ t: 'm' });
-        await sleep(2000);
-        this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
-        await say(Q4); push({ t: 'u', x: Q4 });
-        await sleep(400); await reply(A4, 900); await sleep(250); push({ t: 'w' });
-        await sleep(2600); await reply(A3, 900); await sleep(300); push({ t: 's' });
-        await sleep(1600); this.setState({ pick: true }); await sleep(600);
-        push({ t: 'u', x: Q3 }); await sleep(500);
-        this.setState({ typing: true }); await sleep(900); this.setState({ typing: false }); push({ t: 'done' });
-        await sleep(2600);
-        this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
-        await say(Q5); push({ t: 'u', x: Q5 });
-        await sleep(400); await reply(A5, 1200); await sleep(250); push({ t: 'art' });
-        await sleep(5000);
+        this.setState({ vl: [], vMode: '', vBooked: false });
+        await sleep(1400);
+        for (let k = 0; k < VS.length && this.alive; k++) {
+          const [w, x] = VS[k];
+          if (w === 'a') { this.setState({ vMode: 'think' }); await sleep(900); }
+          this.setState({ vMode: w === 'u' ? 'listen' : 'talk', vl: (this.state.vl || []).concat([{ w, x: '', live: true }]).slice(-2) });
+          const words = x.split(' ');
+          for (let i = 1; i <= words.length && this.alive; i++) {
+            const vl = this.state.vl.slice(); vl[vl.length - 1] = { w, x: words.slice(0, i).join(' '), live: i < words.length }; this.setState({ vl });
+            await sleep(w === 'u' ? 230 : 170);
+          }
+          this.setState({ vMode: '' });
+          if (k === VS.length - 1) this.setState({ vBooked: true });
+          await sleep(w === 'u' ? 500 : 1300);
+        }
+        await sleep(4200);
       }
     };
     run();
@@ -883,7 +772,20 @@ class Component extends DCLogic {
     const wLive = wm.length && wm[wm.length - 1].live;
     const mqPal = [['#63D49F','#AAB3F3','#E4F6EF','#BDE8DB'],['#A98BF0','#F2A9D0','#F3EEFC','#DCD0F6'],['#FFAE85','#F59AB0','#FFF1E8','#FAD3C2'],['#4CC0E6','#7E9CF5','#E6F6FB','#BFE3F2'],['#E7BE5C','#F2A066','#FBF4E2','#F1DCAE'],['#F084AE','#C49AF2','#FCEAF1','#F2C6D8'],['#7E889C','#C3C8D4','#F2F3F6','#D4D8E0']];
     const dbl = (a) => a.concat(a).map((t, i) => { const q = mqPal[i % 7]; return { t, orb: 'width:28px;height:28px;flex:none;--c1:' + q[0] + ';--c2:' + q[1] + ';--c3:' + q[2] + ';--c4:' + q[3] + ';--c5:' + q[1] }; });
-    return { isHome: ph === 'home', isChat: ph === 'chat', msgs,
+    const vMode = S.vMode || '';
+    const vOn = vMode === 'listen' || vMode === 'talk';
+    const vBars = [.5, .8, 1, .7, .9, .6, 1, .75, .45].map((h, i) => 'display:block;width:3px;height:' + Math.round(22 * h) + 'px;border-radius:2px;transform-origin:50% 50%;background:' + (vMode === 'listen' ? '#8B7BE0' : '#6BCBA5') + ';opacity:' + (vOn ? 1 : .25) + ';' + (vOn ? 'animation:wave ' + (0.7 + (i % 4) * 0.15).toFixed(2) + 's ease-in-out ' + (i * 0.07).toFixed(2) + 's infinite' : 'transform:scaleY(.25)'));
+    const vl = S.vl || [];
+    const vLines = vl.map((l, i) => { const last = i === vl.length - 1; const u = l.w === 'u';
+      return { w: u ? 'Вы' : 'AURA', x: l.x + (l.live ? ' ▍' : ''),
+        wrap: 'display:flex;flex-direction:column;gap:3px;transition:opacity .3s ease;' + (u ? 'align-items:flex-end;text-align:right;' : 'align-items:flex-start;') + (last ? '' : 'opacity:.42'),
+        who: 'font-size:11px;font-weight:600;letter-spacing:.04em;color:' + (u ? '#5B47C9' : '#1F7A58'),
+        txt: last ? 'font-family:Onest,Inter,sans-serif;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:#1E2024' : 'font-size:13px;line-height:1.35;color:#5F636C' }; });
+    return { vRw: 'rw vbig' + (vMode === 'listen' ? ' on' : vMode === 'talk' ? ' talk' : ''), vBars, vLines, vBooked: !!S.vBooked,
+      vStatus: vMode === 'listen' ? 'слушает…' : vMode === 'think' ? 'думает…' : vMode === 'talk' ? 'говорит…' : 'на связи', vStatusColor: vMode === 'listen' ? '#5B47C9' : '#1F7A58',
+      vBarRow: 'display:flex;align-items:center;justify-content:space-between;padding:0 18px;' + (S.vBooked ? '' : 'margin-top:auto'),
+      vMic: 'width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + (vMode === 'listen' ? '#5B47C9' : 'linear-gradient(135deg,#6BCBA5,#93A3EE 55%,#B796EC)') + ';box-shadow:0 12px 24px -12px rgba(91,71,201,.6);' + (vMode === 'listen' ? 'animation:pulse .9s ease-in-out infinite' : ''),
+      isHome: ph === 'home', isChat: ph === 'chat', msgs,
       status: listen ? 'слушает…' : typing ? 'AURA печатает…' : 'онлайн', statusColor: listen || typing ? '#5B47C9' : '#1F7A58',
       orbLabel: listen ? 'Слушаю…' : typing ? 'AURA печатает…' : '',
       tapBig: S.tap === 'big', tapMic: S.tap === 'mic',
@@ -912,7 +814,7 @@ class Component extends DCLogic {
       wMicStyle: 'width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;' + (wListen ? 'background:#5B47C9;color:#FFFFFF;border:0;animation:pulse .9s ease-in-out infinite' : 'background:#F4F1EB;color:#1E2024;border:0'),
       marq1: dbl(['Extendess · салоны красоты', 'Барбершоп «Иван»', 'Fit Studio', 'Кофейня «Точка»', 'Dent Smile', 'Авто Про', 'English Hub', 'Студия ногтей «Лак»']),
       marq2: dbl(['Массаж «Тело»', 'Йога на Пресне', 'Груминг «Хвост»', 'Тату «Линия»', 'Клиника «Кожа»', 'Фотостудия «Свет»', 'Ветклиника «Лапа»', 'Школа танцев «Ритм»']),
-      steps: [['01', 'Вставьте ссылку', 'AURA сама соберёт услуги, цены, мастеров и отзывы с сайта, соцсетей или Яндекс Карт.'], ['02', 'Пройдите интервью', '10 минут голосом — как с новым администратором в первый день.'], ['03', 'Получите AURA', 'Страница aurais.me, QR‑код для ресепшена и виджет для сайта — сразу.']].map(([n, t, d], i) => { const on = i === (S.step || 0); return { n, t, d,
+      steps: [['01', 'Вставьте ссылку', 'AURA сама соберёт услуги, цены, мастеров и отзывы с сайта, соцсетей или Яндекс Карт.'], ['02', 'Пройдите интервью', '10 минут голосом — как с новым администратором в первый день.'], ['03', 'Получите AURA', 'Страница, QR‑код и виджет — а записи от клиентов сразу приходят вам в кабинет.']].map(([n, t, d], i) => { const on = i === (S.step || 0); return { n, t, d,
         wrap: 'display:flex;flex-direction:column;gap:8px;transition:opacity .5s ease,transform .5s ease;' + (on ? 'opacity:1;transform:none' : 'opacity:.3;transform:translateX(-6px)'),
         num: 'font-size:18px;font-weight:600;color:' + (on ? '#1F7A58' : '#8A8E96'),
         title: 'font-size:' + (on ? '46px' : '32px') + ';font-weight:600;letter-spacing:-0.03em;line-height:1.05;transition:font-size .5s ease',
@@ -920,7 +822,7 @@ class Component extends DCLogic {
       st1: (S.step || 0) === 0, st2: S.step === 1, st3: S.step === 2,
       storyH: S.storyAuto ? 'position:relative' : 'position:relative;height:2200px',
       storyIn: (S.storyAuto ? 'position:relative;height:720px;' : 'position:sticky;top:0;height:100vh;min-height:680px;') + 'max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px;align-items:center',
-      storyPh: 'width:340px;margin:40px auto 0;padding:7px;border-radius:51px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px #D3CEC6,0 40px 80px -40px rgba(91,71,201,.35);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform:perspective(1400px) rotateX(' + (S.storyAuto ? 6 : Math.round(14 - 10 * Math.min(1, (S.sp || 0) * 3))) + 'deg) translateY(' + (S.storyAuto ? 0 : Math.round(120 * (1 - Math.min(1, (S.sp || 0) * 3)))) + 'px)',
+      storyPh: 'position:relative;z-index:2;width:270px;padding:6px;border-radius:44px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px #D3CEC6,0 2px 0 #CBC6BE,0 4px 0 #BDB7AE;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform:perspective(1600px) rotateX(' + (S.storyAuto ? 46 : Math.round(54 - 12 * Math.min(1, S.sp || 0))) + 'deg) rotateZ(' + (S.storyAuto ? -26 : Math.round(-32 + 8 * Math.min(1, S.sp || 0))) + 'deg)',
       storyBar: 'position:absolute;left:0;top:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#1E9E72,#5B73DE,#8A5BD6);transition:height .4s ease;height:' + Math.round(Math.min(1, S.sp == null ? .17 : S.sp) * 100) + '%',
       setStory: (el) => { this.story = el; }, setWhy: (el) => { this.why = el; },
       cTime: String(Math.round(23 * (S.cnt || 0))).padStart(2, '0') + ':' + String(Math.round(40 * (S.cnt || 0))).padStart(2, '0'), cMin: Math.round(10 * (S.cnt || 0)),
