@@ -691,7 +691,6 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
       <div style="position:relative;height:100%;min-height:600px;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,#EAF7F1 0%,#EEF0FD 50%,#F7EEFB 100%)">
         <span aria-hidden="true" style="position:absolute;left:-80px;top:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(126,216,178,.55),rgba(126,216,178,0));filter:blur(10px)"></span>
         <span aria-hidden="true" style="position:absolute;right:-90px;top:60px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,179,243,.6),rgba(170,179,243,0));filter:blur(10px)"></span>
-        <span class="lq" aria-hidden="true" style="position:absolute;left:50%;top:42%;width:240px;height:240px;margin:-120px 0 0 -120px;--bl:22px;animation:sunrise 9s ease-in-out infinite"><i></i><i></i><i></i><i></i></span>
         <div style="position:absolute;left:30px;right:30px;bottom:28px;display:flex;flex-direction:column;gap:12px">
           <span style="display:flex;align-items:center;gap:14px"><span class="lq" style="width:64px;height:64px;border:3px solid #FFFFFF;box-sizing:border-box"><i></i><i></i><i></i><i></i></span><span style="display:flex;flex-direction:column;gap:2px"><b class="h" style="font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1">Aura</b><span style="font-size:15px;color:#5F636C">AI‑администратор для бизнеса услуг</span></span></span>
           <span style="display:flex;gap:8px;flex-wrap:wrap"><span style="font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);color:#1E2024">{{ exCount }} AURA создано</span><span style="font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);color:#1E2024">Ответ за 2 сек</span><span style="font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);color:#1E2024">Голос и текст · 24/7</span></span>
@@ -874,7 +873,7 @@ class Component extends DCLogic {
         if (this.why && !this.counted) { const b = this.why.getBoundingClientRect(); if (b.top < window.innerHeight * .8) this.count(); }
       });
     };
-    this.fqCyc = setInterval(() => { if (this.fqUser || !this.fqEl) return; const r = this.fqEl.getBoundingClientRect(); if (r.top > window.innerHeight || r.bottom < 0) return; const next = FQA.find(([q]) => !(this.state.fqAsked || [FQA[0][0]]).includes(q)); if (next) this.fqAsk(next[0]); else this.fqUser = true; }, 9000);
+    this.fqCyc = setInterval(() => { if (this.fqUser || !this.fqEl) return; const r = this.fqEl.getBoundingClientRect(); if (r.top > window.innerHeight || r.bottom < 0) return; const next = FQA.find(([q]) => !(this.state.fqAsked || [FQA[0][0]]).includes(q)); if (next) this.fqAsk(next[0]); else { this.setState({ fqAsked: [] }); } }, 9000);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll, { passive: true });
     setTimeout(this.onScroll, 300);
@@ -1035,7 +1034,7 @@ class Component extends DCLogic {
       setFqScroll: (el) => { this.fqSc = el; },
       fqTyping: !!S.fqTyping, fqStatus: S.fqTyping ? 'печатает…' : (S.fq && S.fq.length && S.fq[S.fq.length - 1].live ? 'отвечает…' : 'спросите что угодно'), fqStColor: S.fqTyping ? '#5B47C9' : '#1F7A58',
       fqRw: 'rw' + (S.fqTyping ? ' talk' : ''),
-      fqChips: FQA.filter(([q]) => !(S.fqAsked || [FQA[0][0]]).includes(q)).slice(0, 5).map(([q]) => ({ q, go: () => { this.fqUser = true; this.setState({ fqOpen: true }); this.fqAsk(q); } })),
+      fqChips: (() => { const asked = S.fqAsked || [FQA[0][0]]; const left = FQA.filter(([q]) => !asked.includes(q)); return left.length ? left : FQA.filter(([q]) => q !== asked[asked.length - 1]); })().slice(0, 5).map(([q]) => ({ q, go: () => { this.fqUser = true; this.setState({ fqOpen: true }); this.fqAsk(q); } })),
       fqSubmit: (e) => { e.preventDefault(); const v = this.fqIn ? this.fqIn.value.trim() : ''; if (!v) return; this.fqUser = true; this.fqIn.value = ''; this.setState({ fqOpen: true }); this.fqAsk(v); },
       setFqIn: (el) => { this.fqIn = el; }, setFq: (el) => { this.fqEl = el; },
       exCount: Math.round(128 * Math.min(1, (S.exc == null ? 1 : S.exc))).toLocaleString('ru-RU'),
