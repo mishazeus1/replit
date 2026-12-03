@@ -179,69 +179,96 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
               <sc-if value="{{ m.user }}" hint-placeholder-val="{{ true }}"><p style="margin:0;flex-shrink:0;align-self:flex-end;background:#1E2024;color:#FFFFFF;padding:9px 12px;border-radius:16px 16px 4px 16px;font-size:13px;line-height:1.4;max-width:82%;animation:rise .3s ease-out">{{ m.text }}</p></sc-if>
               <sc-if value="{{ m.aura }}" hint-placeholder-val="{{ false }}"><p style="margin:0;flex-shrink:0;align-self:flex-start;background:#FFFFFF;border:1px solid #ECE8E1;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px;line-height:1.45;max-width:88%">{{ m.text }}<span style="{{ m.caret }}"></span></p></sc-if>
               <sc-if value="{{ m.service }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="height:72px;background-image:url(/_blob/028d4651f32e9538f9dddbb59622b577);background-size:cover;background-position:center"></div>
-                  <div style="padding:10px 12px;display:flex;flex-direction:column;gap:4px">
-                    <span style="font-size:14px;font-weight:600">Наращивание волос</span>
-                    <span style="display:flex;gap:10px;font-size:12px;color:#5F636C"><span>⏱ 2–3 часа</span><span>✨ натуральные волосы</span></span>
-                    <span style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><b style="font-size:15px;font-weight:600">от 4 500 ₽</b><span style="font-size:12px;padding:6px 10px;border-radius:999px;background:#F4F1EB">Подробнее</span></span>
+                <div style="flex-shrink:0;align-self:flex-start;width:94%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
+                  <div style="position:relative;height:64px;background-image:url(/_blob/028d4651f32e9538f9dddbb59622b577);background-size:cover;background-position:center"><span style="position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#1F7A58">Хит салона</span></div>
+                  <div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px">
+                    <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px;font-weight:600">Наращивание волос</span><span style="font-size:11px;color:#5F636C;white-space:nowrap">★ 4,9 · 180</span></span>
+                    <span style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-size:10.5px;padding:3px 7px;border-radius:999px;background:#F4F1EB;color:#1E2024;white-space:nowrap">2–3 часа</span><span style="font-size:10.5px;padding:3px 7px;border-radius:999px;background:#F4F1EB;color:#1E2024;white-space:nowrap">Натуральные волосы</span><span style="font-size:10.5px;padding:3px 7px;border-radius:999px;background:#F4F1EB;color:#1E2024;white-space:nowrap">Капсулы / ленты</span></span>
+                    <span style="display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:10px;background:#FBFAF8">
+                      <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span>100 прядей · 40 см</span><b style="font-weight:600">4 500 ₽</b></span>
+                      <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span>150 прядей · 50 см</span><b style="font-weight:600">6 300 ₽</b></span>
+                      <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span style="color:#5F636C">Коррекция</span><span style="color:#5F636C">3 200 ₽</span></span>
+                    </span>
+                    <span style="font-size:11px;color:#1F7A58">✓ Консультация бесплатно</span>
+                    <span style="display:flex;gap:6px"><span style="flex:1;text-align:center;font-size:12px;font-weight:500;padding:8px 0;border-radius:10px;border:1px solid #ECE8E1;color:#1E2024;background:#FFFFFF">Все цены</span><span style="flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px 0;border-radius:10px;color:#FFFFFF;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%">Записаться</span></span>
                   </div>
                 </div>
               </sc-if>
               <sc-if value="{{ m.master }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="position:relative;height:96px;background-image:url(/_blob/2e2e561ddcaf4782768747ec6953ab54);background-size:cover;background-position:center 20%">
-                    <span style="position:absolute;top:8px;right:8px;font-size:11px;padding:4px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">Свободна в сб</span>
-                    <span style="position:absolute;left:12px;bottom:-22px;width:48px;height:48px;border-radius:50%;border:3px solid #FFFFFF;background-image:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb);background-size:cover;background-position:center;box-shadow:0 4px 12px rgba(30,32,36,.12)" role="img" aria-label="Фото мастера Анны"></span>
+                <div style="flex-shrink:0;align-self:flex-start;width:94%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
+                  <div style="position:relative;height:80px;background-image:url(/_blob/2e2e561ddcaf4782768747ec6953ab54);background-size:cover;background-position:center 20%">
+                    <span style="position:absolute;top:8px;right:8px;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58">Свободна в сб</span>
+                    <span style="position:absolute;left:12px;bottom:-20px;width:44px;height:44px;border-radius:50%;border:3px solid #FFFFFF;background-image:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb);background-size:cover;background-position:center;box-shadow:0 4px 12px rgba(30,32,36,.12)" role="img" aria-label="Фото мастера Анны"></span>
                   </div>
-                  <div style="padding:26px 12px 12px;display:flex;flex-direction:column;gap:5px">
-                    <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600">Анна</span><span style="font-size:12px;color:#5F636C;white-space:nowrap">★ 4,9 · 212</span></span>
-                    <span style="font-size:12px;color:#5F636C">Мастер по наращиванию</span>
-                    <span style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#F4F1EB">8 лет опыта</span><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:#F4F1EB">Сложные техники</span></span>
+                  <div style="padding:24px 12px 12px;display:flex;flex-direction:column;gap:7px">
+                    <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">Анна Соколова</span><span style="font-size:11px;color:#5F636C">Наращивание и цвет</span></span><span style="font-size:11px;color:#5F636C;white-space:nowrap">★ 4,9 · 212</span></span>
+                    <span style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center">
+                      <span style="padding:6px 0;border-radius:9px;background:#FBFAF8;display:flex;flex-direction:column"><b style="font-size:13px;font-weight:600">8 лет</b><span style="font-size:10px;color:#5F636C">опыт</span></span>
+                      <span style="padding:6px 0;border-radius:9px;background:#FBFAF8;display:flex;flex-direction:column"><b style="font-size:13px;font-weight:600">1 400+</b><span style="font-size:10px;color:#5F636C">клиенток</span></span>
+                      <span style="padding:6px 0;border-radius:9px;background:#FBFAF8;display:flex;flex-direction:column"><b style="font-size:13px;font-weight:600">94%</b><span style="font-size:10px;color:#5F636C">возвращаются</span></span>
+                    </span>
+                    <span style="font-size:11.5px;line-height:1.4;color:#5F636C;padding-left:8px;border-left:2px solid #C9BCFB">«Сделала ленты — не отличить от своих. Держатся уже 3 месяца» — Ольга</span>
+                    <span style="display:flex;gap:6px"><span style="flex:1;text-align:center;font-size:12px;font-weight:500;padding:8px 0;border-radius:10px;border:1px solid #ECE8E1;color:#1E2024;background:#FFFFFF">Работы</span><span style="flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px 0;border-radius:10px;color:#FFFFFF;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%">К Анне</span></span>
                   </div>
                 </div>
               </sc-if>
               <sc-if value="{{ m.works }}" hint-placeholder-val="{{ false }}">
                 <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:10px;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <span style="display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px"><span style="font-size:13px;font-weight:600">📸 Работы Анны</span><span style="font-size:11px;color:#5F636C">4 из 126</span></span>
+                  <span style="display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px"><span style="font-size:13px;font-weight:600">Работы Анны</span><span style="font-size:11px;color:#5F636C">4 из 126</span></span>
                   <span style="display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:84px 84px;gap:5px">
                     <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center;grid-row:span 2" role="img" aria-label="Работа: Мелирование · 60 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Мелирование · 60 см</span></span>
                     <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/8fe40fd1a916ad048d50263e7aec96aa);background-size:cover;background-position:center" role="img" aria-label="Работа: Блонд"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Блонд</span></span>
                     <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/fc4c9af36233b26387a870572e5de81b);background-size:cover;background-position:center" role="img" aria-label="Работа: Локоны"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Локоны</span></span>
                     <span style="position:relative;border-radius:10px;overflow:hidden;background-image:url(/_blob/3e9026ffe7ea1dc8a54760548cb84157);background-size:cover;background-position:center;grid-column:span 2" role="img" aria-label="Работа: Волна · 70 см"><span style="position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10px;font-weight:500;color:#FFFFFF;background:linear-gradient(180deg,rgba(20,21,23,0),rgba(20,21,23,.55))">Волна · 70 см</span></span>
                   </span>
-                  <span style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;font-size:12px"><span style="color:#5F636C">⭐ 4.9 · 212 отзывов</span><span style="font-weight:600;color:#1F7A58">Все работы →</span></span>
+                  <span style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 2px 0"><span style="font-size:10.5px;padding:3px 7px;border-radius:999px;background:#F4F1EB;color:#1E2024;white-space:nowrap">Капсулы</span><span style="font-size:10.5px;padding:3px 7px;border-radius:999px;background:#F4F1EB;color:#1E2024;white-space:nowrap">Ленты</span><span style="font-size:10.5px;padding:3px 7px;border-radius:999px;background:#F4F1EB;color:#1E2024;white-space:nowrap">Мелирование</span></span><span style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;font-size:12px"><span style="color:#5F636C">Обновлено вчера</span><span style="font-weight:600;color:#1F7A58">Все работы →</span></span>
                 </div>
               </sc-if>
               <sc-if value="{{ m.slots }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);padding:12px;display:flex;flex-direction:column;gap:8px">
-                  <span style="font-size:12px;color:#5F636C">📅 Суббота · к Анне</span>
-                  <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%">
-                    <span style="font-size:13px;text-align:center;padding:8px 0;border-radius:10px;border:1px solid #ECE8E1;color:#B4B7BD;text-decoration:line-through">10:00</span>
-                    <span style="font-size:13px;text-align:center;padding:8px 0;border-radius:10px;border:1px solid #C9BCFB">12:00</span>
+                <div style="flex-shrink:0;align-self:flex-start;width:94%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);padding:12px;display:flex;flex-direction:column;gap:9px">
+                  <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600">Запись к Анне</span><span style="font-size:11px;color:#5F636C">Наращивание · 2–3 ч</span></span>
+                  <span style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center">
+                    <span style="padding:5px 0;border-radius:9px;border:1px solid #ECE8E1;display:flex;flex-direction:column;color:#B4B7BD"><span style="font-size:10px">пт</span><b style="font-size:13px;font-weight:600">11</b></span>
+                    <span style="padding:5px 0;border-radius:9px;background:#1E2024;color:#FFFFFF;display:flex;flex-direction:column"><span style="font-size:10px;opacity:.7">сб</span><b style="font-size:13px;font-weight:600">12</b></span>
+                    <span style="padding:5px 0;border-radius:9px;border:1px solid #ECE8E1;display:flex;flex-direction:column"><span style="font-size:10px;color:#5F636C">вс</span><b style="font-size:13px;font-weight:600">13</b></span>
+                    <span style="padding:5px 0;border-radius:9px;border:1px solid #ECE8E1;display:flex;flex-direction:column"><span style="font-size:10px;color:#5F636C">пн</span><b style="font-size:13px;font-weight:600">14</b></span>
+                  </span>
+                  <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%">
+                    <span style="font-size:12.5px;text-align:center;padding:7px 0;border-radius:9px;border:1px solid #ECE8E1;color:#B4B7BD;text-decoration:line-through">10:00</span>
+                    <span style="font-size:12.5px;text-align:center;padding:7px 0;border-radius:9px;border:1px solid #ECE8E1;border-color:#C9BCFB">12:00</span>
                     <span style="{{ m.s1 }}">16:30</span>
                   </span>
+                  <span style="display:flex;justify-content:space-between;font-size:11.5px;color:#5F636C;padding-top:7px;border-top:1px dashed #ECE8E1"><span>Предоплата 30%</span><b style="font-weight:600;color:#1E2024">от 4 500 ₽</b></span>
                 </div>
               </sc-if>
               <sc-if value="{{ m.article }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
-                  <div style="position:relative;height:64px;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center 30%" role="img" aria-label="Ухоженные длинные волосы">
-                    <span style="position:absolute;top:8px;left:8px;font-size:11px;padding:3px 8px;border-radius:999px;background:#FFFFFF">📖 Гайд · 3 мин</span>
+                <div style="flex-shrink:0;align-self:flex-start;width:94%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06)">
+                  <div style="position:relative;height:60px;background-image:url(/_blob/89e99aa6838c80b266579af97c46752a);background-size:cover;background-position:center 30%" role="img" aria-label="Ухоженные длинные волосы">
+                    <span style="position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#FFFFFF">Гайд · 3 мин</span>
                   </div>
-                  <div style="padding:10px 12px 11px;display:flex;flex-direction:column;gap:6px">
-                    <span style="font-size:13px;font-weight:600;line-height:1.3">Секущиеся кончики после наращивания</span>
-                    <span style="font-size:12px;line-height:1.4">🧴 Без сульфатов, маска 1–2 раза в неделю</span>
-                    <span style="font-size:12px;line-height:1.4">💨 Тёплый, а не горячий воздух</span>
-                    <span style="font-size:12px;line-height:1.4">✂️ Кончики — раз в 6–8 недель</span>
-                    <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px"><span style="color:#5F636C;white-space:nowrap">Гайд от Анны</span><span style="font-weight:600;color:#1F7A58;white-space:nowrap">Читать →</span></span>
+                  <div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px">
+                    <span style="font-size:13px;font-weight:600;line-height:1.3">Секущиеся кончики: уход после наращивания</span>
+                    <span style="display:flex;gap:8px;font-size:11.5px;line-height:1.35"><span style="width:18px;height:18px;border-radius:50%;background:#F5F2FE;color:#5B47C9;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">1</span><span><b style="font-weight:600">Мягкое очищение.</b> Шампунь без сульфатов, маска 1–2 раза в неделю.</span></span>
+                    <span style="display:flex;gap:8px;font-size:11.5px;line-height:1.35"><span style="width:18px;height:18px;border-radius:50%;background:#F5F2FE;color:#5B47C9;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">2</span><span><b style="font-weight:600">Тёплый воздух.</b> Фен на средней температуре, термозащита.</span></span>
+                    <span style="display:flex;gap:8px;font-size:11.5px;line-height:1.35"><span style="width:18px;height:18px;border-radius:50%;background:#F5F2FE;color:#5B47C9;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">3</span><span><b style="font-weight:600">Стрижка кончиков</b> раз в 6–8 недель — запишу к Анне.</span></span>
+                    <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding-top:7px;border-top:1px dashed #ECE8E1"><span style="display:flex;align-items:center;gap:6px;color:#5F636C"><span style="width:18px;height:18px;border-radius:50%;background:url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb) center/cover"></span>Гайд от Анны</span><span style="font-weight:600;color:#1F7A58;white-space:nowrap">Читать →</span></span>
                   </div>
                 </div>
               </sc-if>
               <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}">
-                <div style="flex-shrink:0;align-self:flex-start;width:92%;box-sizing:border-box;border-radius:16px;animation:rise .35s ease-out;background:#EEF9F4;padding:10px 12px;display:flex;align-items:center;gap:10px">
-                  <span style="width:30px;height:30px;border-radius:50%;background:#1F7A58;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:13px;font-weight:600;color:#1F7A58;white-space:nowrap">Записаны · Сб 16:30</span><span style="font-size:12px;color:#1E2024;white-space:nowrap">Наращивание · Анна</span></span>
-                  <span role="img" aria-label="Добавить в календарь" style="width:30px;height:30px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A58" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg></span>
+                <div style="flex-shrink:0;align-self:flex-start;width:94%;box-sizing:border-box;background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;overflow:hidden;animation:rise .35s ease-out;box-shadow:0 6px 18px rgba(30,32,36,.06);border-color:#BDE8DB">
+                  <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#EEF9F4">
+                    <span style="width:30px;height:30px;border-radius:50%;background:#1F7A58;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+                    <span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:13px;font-weight:600;color:#1F7A58">Вы записаны</span><span style="font-size:11px;color:#5F636C">Номер записи A-2416</span></span>
+                  </div>
+                  <div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+                    <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span style="color:#5F636C">Когда</span><b style="font-weight:600">Сб, 12 дек · 16:30</b></span>
+                    <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span style="color:#5F636C">Услуга</span><span>Наращивание · Анна</span></span>
+                    <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span style="color:#5F636C">Адрес</span><span>Тверская, 12 · 2 этаж</span></span>
+                    <span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.3"><span style="color:#5F636C">Предоплата</span><span>1 350 ₽ · ссылка в SMS</span></span>
+                    <span style="font-size:11px;color:#5B47C9">🔔 Напомню за день и за 2 часа</span>
+                    <span style="display:flex;gap:6px"><span style="flex:1;text-align:center;font-size:12px;font-weight:500;padding:8px 0;border-radius:10px;border:1px solid #ECE8E1;color:#1E2024;background:#FFFFFF">Перенести</span><span style="flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px 0;border-radius:10px;color:#FFFFFF;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%">В календарь</span></span>
+                  </div>
                 </div>
               </sc-if>
             </sc-for>
@@ -826,23 +853,23 @@ class Component extends DCLogic {
         await say(Q1);
         this.setState({ ph: 'chat' }); push({ t: 'u', x: Q1 });
         await sleep(400); await reply(A1, 1300); await sleep(300); push({ t: 'svc' });
-        await sleep(2400);
+        await sleep(3800);
         this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
         await say(Q2); push({ t: 'u', x: Q2 });
         await sleep(400); await reply(A2, 1400); await sleep(300); push({ t: 'm' });
-        await sleep(2000);
+        await sleep(3400);
         this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
         await say(Q4); push({ t: 'u', x: Q4 });
         await sleep(400); await reply(A4, 900); await sleep(250); push({ t: 'w' });
-        await sleep(2600); await reply(A3, 900); await sleep(300); push({ t: 's' });
+        await sleep(3400); await reply(A3, 900); await sleep(300); push({ t: 's' });
         await sleep(1600); this.setState({ pick: true }); await sleep(600);
         push({ t: 'u', x: Q3 }); await sleep(500);
         this.setState({ typing: true }); await sleep(900); this.setState({ typing: false }); push({ t: 'done' });
-        await sleep(2600);
+        await sleep(4200);
         this.setState({ tap: 'mic' }); await sleep(550); this.setState({ tap: '' });
         await say(Q5); push({ t: 'u', x: Q5 });
         await sleep(400); await reply(A5, 1200); await sleep(250); push({ t: 'art' });
-        await sleep(5000);
+        await sleep(6500);
       }
     };
     run();
@@ -857,7 +884,7 @@ class Component extends DCLogic {
     const sph = 'background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 14%),radial-gradient(circle at 78% 30%,#AAB3F3 0%,transparent 48%),radial-gradient(circle at 25% 55%,#63D49F 0%,transparent 58%),radial-gradient(circle at 55% 90%,#E4F6EF 0%,#BDE8DB 70%);';
     const msgs = (S.msgs || []).slice(-4).map((m) => ({ user: m.t === 'u', aura: m.t === 'a', service: m.t === 'svc', master: m.t === 'm', works: m.t === 'w', article: m.t === 'art', slots: m.t === 's', done: m.t === 'done', text: m.x || '',
       caret: m.live ? 'display:inline-block;width:2px;height:13px;margin-left:2px;vertical-align:-2px;background:#1F7A58;animation:dot .8s infinite' : 'display:none',
-      s1: 'font-size:13px;text-align:center;padding:8px 0;border-radius:10px;' + (S.pick ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024' : 'border:1px solid #C9BCFB') }));
+      s1: 'font-size:12.5px;text-align:center;padding:7px 0;border-radius:9px;' + (S.pick ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024' : 'border:1px solid #C9BCFB') }));
 
     const wq = (txt) => {
       const t = (txt || '').trim(); if (!t || this.state.wTyping) return;
