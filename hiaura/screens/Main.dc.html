@@ -49,6 +49,10 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 @keyframes scan{0%{top:-20%}100%{top:110%}}
 @keyframes sunrise{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.02)}}
 .exp>div:first-child{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.exp:hover>div:first-child{transform:translateY(-6px)}
+.exopen{position:absolute;inset:5px;border-radius:37px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.exopen>span{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;color:#FFFFFF;font-size:15px;font-weight:600;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 14px 30px -12px rgba(91,71,201,.6),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(8px) scale(.96);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.exp:hover .exopen,.exp:focus-visible .exopen{opacity:1}.exp:hover .exopen>span,.exp:focus-visible .exopen>span{transform:none}
+@media(hover:none){.exopen{opacity:1;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;align-items:flex-end;padding-bottom:64px}.exopen>span{transform:none;padding:9px 16px;font-size:14px}}
 .exs::-webkit-scrollbar{display:none}
 .mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .lead-m{display:none}
@@ -583,12 +587,18 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
         <h2 style="margin:0 0 10px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.025em;font-weight:600">Созданные AURA</h2>
         <p style="margin:0;font-size:17px;color:#5F636C">Салоны, клиники, кофейни, школы — AURA подстраивается под любой бизнес услуг.</p>
       </div>
-      <p style="margin:0;display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#1F7A58;background:#EEF9F4;padding:8px 14px;border-radius:999px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#1F7A58;display:inline-block;animation:dot 1.6s infinite"></span>Первые бизнесы уже с AURA</p>
+      <div style="display:flex;align-items:center;gap:16px;padding:14px 20px 14px 16px;border-radius:20px;background:#FFFFFF;border:1px solid #ECE8E1;box-shadow:0 18px 40px -28px rgba(46,36,110,.35)">
+        <span class="lq sm" aria-hidden="true" style="width:44px;height:44px"><i></i><i></i><i></i><i></i></span>
+        <span style="display:flex;flex-direction:column;gap:2px">
+          <span style="display:flex;align-items:baseline;gap:8px"><b class="h" style="font-size:34px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums">{{ exCount }}</b><span style="font-size:15px;color:#5F636C">AURA создано</span></span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:#1F7A58"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#1F7A58;animation:dot 1.6s infinite"></span>+12 за эту неделю</span>
+        </span>
+      </div>
     </div>
     <div ref="{{ setScroller }}" class="exs" style="display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 28px;margin:0 -4px;scrollbar-width:none;cursor:grab">
       <sc-for list="{{ exPhones }}" as="e" hint-placeholder-count="4">
       <a href="{{ e.href }}" class="exp" style="flex:0 0 252px;scroll-snap-align:start;display:flex;flex-direction:column;gap:26px;color:#1E2024">
-        <div style="width:252px;padding:5px;box-sizing:border-box;border-radius:42px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px #D3CEC6,0 28px 50px -30px rgba(30,32,36,.35)">
+        <div style="position:relative;width:252px;padding:5px;box-sizing:border-box;border-radius:42px;background:linear-gradient(145deg,#F7F5F1 0%,#DAD6CF 28%,#F1EFEB 52%,#CBC6BE 78%,#E9E6E1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px #D3CEC6,0 28px 50px -30px rgba(30,32,36,.35)">
           <div style="position:relative;height:500px;border-radius:37px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column">
             <span aria-hidden="true" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:66px;height:19px;border-radius:999px;background:#141517;z-index:5"></span>
             <div style="position:relative;height:150px;flex:none;background-image:{{ e.img }};background-size:cover;background-position:center">
@@ -615,6 +625,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
               <span style="width:32px;height:32px;border-radius:50%;background:#1E2024;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
             </div>
           </div>
+          <span class="exopen" aria-hidden="true"><span>Открыть<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
         </div>
         <div style="display:flex;flex-direction:column;gap:2px;padding:0 6px">
           <span style="font-size:16px;font-weight:600">{{ e.title }}</span>
@@ -891,7 +902,7 @@ class Component extends DCLogic {
       field: S.heard ? S.heard : (listen ? 'Говорите…' : 'Спросить AURA'), fieldColor: S.heard ? '#1E2024' : '#8A8E96',
       fieldWrap: 'flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;padding:10px 12px;border-radius:999px;background:#FFFFFF;border:1px solid ' + (listen ? '#8B7BE0' : '#ECE8E1') + ';box-shadow:0 6px 18px rgba(30,32,36,.06)',
       micStyle: 'position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;' + (listen ? 'background:#1E2024;color:#FFFFFF;border:1px solid #1E2024;animation:pulse .9s ease-in-out infinite' : 'background:#FFFFFF;color:#1E2024;border:1px solid #ECE8E1'),
-      wOpen: !!(this.state && this.state.w), openW: () => this.setState({ w: true }), closeW: () => this.setState({ w: false }), noSubmit: (e) => e.preventDefault(), setScroller: (el) => { this.scroller = el; if (el && !el._drag) { el._drag = 1; let x0 = 0, l0 = 0, down = false, moved = false; el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; l0 = el.scrollLeft; el.style.scrollSnapType = 'none'; el.style.cursor = 'grabbing'; }); window.addEventListener('pointermove', (e) => { if (!down) return; const d = e.clientX - x0; if (Math.abs(d) > 4) moved = true; el.scrollLeft = l0 - d; }); window.addEventListener('pointerup', () => { if (!down) return; down = false; el.style.scrollSnapType = 'x mandatory'; el.style.cursor = 'grab'; }); el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); el.addEventListener('dragstart', (e) => e.preventDefault()); } }, prev: () => { if (this.scroller) this.scroller.scrollBy({ left: -280, behavior: 'smooth' }); }, next: () => { if (this.scroller) this.scroller.scrollBy({ left: 280, behavior: 'smooth' }); }, prev: go(-1), next: go(1),
+      wOpen: !!(this.state && this.state.w), openW: () => this.setState({ w: true }), closeW: () => this.setState({ w: false }), noSubmit: (e) => e.preventDefault(), setScroller: (el) => { this.scroller = el; if (el && !el._drag) { el._drag = 1; if ('IntersectionObserver' in window) { this.setState({ exc: 0 }); const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); let k = 0; const t = setInterval(() => { k++; this.setState({ exc: Math.min(1, k / 40) }); if (k >= 40) clearInterval(t); }, 28); } }, { threshold: .3 }); io.observe(el); } let x0 = 0, l0 = 0, down = false, moved = false; el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; l0 = el.scrollLeft; el.style.scrollSnapType = 'none'; el.style.cursor = 'grabbing'; }); window.addEventListener('pointermove', (e) => { if (!down) return; const d = e.clientX - x0; if (Math.abs(d) > 4) moved = true; el.scrollLeft = l0 - d; }); window.addEventListener('pointerup', () => { if (!down) return; down = false; el.style.scrollSnapType = 'x mandatory'; el.style.cursor = 'grab'; }); el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); el.addEventListener('dragstart', (e) => e.preventDefault()); } }, prev: () => { if (this.scroller) this.scroller.scrollBy({ left: -280, behavior: 'smooth' }); }, next: () => { if (this.scroller) this.scroller.scrollBy({ left: 280, behavior: 'smooth' }); }, prev: go(-1), next: go(1),
       menuOpen: !!S.menu, toggleMenu: () => this.setState({ menu: !S.menu }), closeMenu: () => this.setState({ menu: false }),
       ivMsgs: (S.iv || []).map((v) => ({ aura: v.w === 'a', voice: v.w === 'v', me: v.w === 'm', text: v.x || '', caret: v.live ? 'display:inline-block;width:2px;height:14px;margin-left:2px;vertical-align:-2px;background:#7ED8B2;animation:dot .8s infinite' : 'display:none' })),
       ivStatus: S.ivVoice ? 'слушаю вас…' : S.ivTyping ? 'AURA спрашивает…' : 'вопрос ' + Math.min(12, (S.ivStep || 0) + 1) + ' из 12',
@@ -908,6 +919,7 @@ class Component extends DCLogic {
       wMicStyle: 'width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;' + (wListen ? 'background:#5B47C9;color:#FFFFFF;border:0;animation:pulse .9s ease-in-out infinite' : 'background:#F4F1EB;color:#1E2024;border:0'),
       marq1: dbl(['Extendess · салоны красоты', 'Барбершоп «Кость»', 'Fit Studio', 'Кофейня «Точка»', 'Dent Smile', 'Авто Про', 'English Hub', 'Студия ногтей «Лак»']),
       marq2: dbl(['Массаж «Тело»', 'Йога на Пресне', 'Груминг «Хвост»', 'Тату «Линия»', 'Клиника «Кожа»', 'Фотостудия «Свет»', 'Ветклиника «Лапа»', 'Школа танцев «Ритм»']),
+      exCount: Math.round(128 * Math.min(1, (S.exc == null ? 1 : S.exc))).toLocaleString('ru-RU'),
       exPhones: [
         ['Extendess.dc.html', '028d4651f32e9538f9dddbb59622b577', 'E', 'Extendess', 'Консьерж сети салонов', 'Extendess · салоны красоты', 'aurais.me/extendess', 'Пилот', ['Записаться', 'Мастера', 'Цены', 'Адреса'], 'Есть окно в субботу?', ['#F084AE','#C49AF2','#FCEAF1','#F2C6D8']],
         ['Create.dc.html', '506364874de99aef38fd15a2fc3b2032', 'К', 'Барбершоп «Кость»', 'Администратор барбершопа', 'Барбершоп', 'aurais.me/barber-kost', 'Демо', ['Записаться', 'Свободно сегодня', 'Цены'], 'Кто свободен после 19?', ['#7E889C','#C3C8D4','#F2F3F6','#D4D8E0']],
