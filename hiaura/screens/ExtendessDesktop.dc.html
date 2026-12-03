@@ -37,6 +37,9 @@ button{font:inherit;cursor:pointer}
 @keyframes btnflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .chip{flex:none;padding:10px 16px;border-radius:999px;border:1px solid #C9BCFB;background:#FFFFFF;font-size:14px;color:#1E2024}
 .chip:hover{background:#F5F2FE}
+.chip{cursor:pointer;font:inherit}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .card{background:#FFFFFF;border:1px solid #ECE8E1;border-radius:20px}
 .nav a{font-size:15px;color:#5F636C}.nav a:hover{color:#1E2024}
 .wk{border-radius:16px;background-size:cover;background-position:center;transition:transform .4s ease}.wk:hover{transform:scale(1.02)}
@@ -54,8 +57,8 @@ h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0}
   </div>
 </header>
 
-<section style="max-width:1280px;margin:0 auto;padding:28px 40px 56px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:stretch">
-  <div style="position:relative;border-radius:28px;overflow:hidden;min-height:620px;background:url(/_blob/028d4651f32e9538f9dddbb59622b577) center/cover">
+<section style="{{ heroS }}">
+  <div style="{{ photoS }};position:relative;border-radius:28px;overflow:hidden;min-height:620px;background:url(/_blob/028d4651f32e9538f9dddbb59622b577) center/cover">
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,23,0) 40%,rgba(20,21,23,.65) 100%)"></div>
     <div style="position:absolute;left:32px;right:32px;bottom:30px;color:#FFFFFF;display:flex;flex-direction:column;gap:12px">
       <span style="display:flex;align-items:center;gap:14px"><span style="width:72px;height:72px;border-radius:50%;background:#1E2024;border:3px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600">E</span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1">Extendess</b><span style="font-size:16px;opacity:.85">Сеть салонов красоты · наращивание, окрашивание, маникюр</span></span></span>
@@ -67,27 +70,62 @@ h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0}
     </div>
   </div>
 
-  <div style="border-radius:28px;border:1px solid #E5DEFB;background:linear-gradient(180deg,#FFFFFF 0%,#FBFAFE 60%,#F4FBF8 100%);box-shadow:0 30px 60px -36px rgba(91,71,201,.35);display:flex;flex-direction:column;padding:26px 26px 22px">
+  <div style="{{ panelS }}">
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;flex:1">
     <div style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:18px;font-weight:600">AURA Extendess</b><span style="font-size:13px;color:#5F636C">Консьерж салона · отвечает голосом и текстом</span></span><span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#EEF9F4;color:#1F7A58">онлайн 24/7</span></div>
     <div style="position:relative;width:220px;height:220px;margin:18px auto 4px;display:flex;align-items:center;justify-content:center">
       <span aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(126,216,178,.18) 0%,rgba(126,216,178,0) 70%);animation:breathe 3.2s ease-in-out infinite"></span>
       <span aria-hidden="true" style="position:absolute;inset:22px;border-radius:50%;border:1px solid rgba(201,188,251,.3);background:radial-gradient(circle,rgba(255,255,255,0) 62%,rgba(201,188,251,.14) 100%);animation:breathe 4s ease-in-out infinite"></span>
-      <button type="button" aria-label="Нажмите и говорите" class="rw" style="width:124px;height:124px;border:0;padding:0;background:transparent;border-radius:50%"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button>
+      <button type="button" aria-label="Нажмите и говорите" onClick="{{ talk }}" class="rw" style="width:124px;height:124px;border:0;padding:0;background:transparent;border-radius:50%"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></button>
     </div>
     <p style="margin:0 0 16px;text-align:center;font-size:14px;color:#5F636C">Нажмите на сферу и говорите — или напишите</p>
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
       <p style="margin:0;align-self:flex-end;max-width:80%;background:#1E2024;color:#FFFFFF;padding:10px 14px;border-radius:18px 18px 4px 18px;font-size:14px">Есть окно на наращивание в субботу?</p>
       <p style="margin:0;align-self:flex-start;max-width:86%;background:#F4F1EB;padding:10px 14px;border-radius:18px 18px 18px 4px;font-size:14px;line-height:1.45">Да! У Анны свободно в 12:00 и 16:30 на Тверской. Записать вас?</p>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button type="button" class="chip">Записаться</button><button type="button" class="chip">Цены</button><button type="button" class="chip">Подобрать мастера</button><button type="button" class="chip">Ближайший салон</button></div>
-    <div style="margin-top:14px;display:flex;align-items:center;gap:8px;height:54px;border-radius:16px;border:1px solid #ECE8E1;background:#FFFFFF;padding:0 6px 0 16px">
-      <input type="text" placeholder="Спросите Extendess о чём угодно…" aria-label="Вопрос для AURA" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;background:transparent">
-      <button type="button" aria-label="Говорить голосом" style="width:42px;height:42px;border-radius:12px;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-      <button type="button" aria-label="Отправить" style="width:42px;height:42px;border-radius:12px;border:0;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button type="button" class="chip" onClick="{{ q_book }}">Записаться</button><button type="button" class="chip" onClick="{{ q_price }}">Цены</button><button type="button" class="chip" onClick="{{ q_team }}">Подобрать мастера</button><button type="button" class="chip" onClick="{{ q_addr }}">Ближайший салон</button></div>
+    <form onSubmit="{{ submit }}" style="margin-top:14px;display:flex;align-items:center;gap:8px;height:54px;border-radius:16px;border:1px solid #ECE8E1;background:#FFFFFF;padding:0 6px 0 16px">
+      <input ref="{{ setIn1 }}" type="text" placeholder="Спросите Extendess о чём угодно…" aria-label="Вопрос для AURA" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;background:transparent">
+      <button type="button" aria-label="Говорить голосом" onClick="{{ talk }}" style="width:42px;height:42px;border-radius:12px;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="submit" aria-label="Отправить" style="width:42px;height:42px;border-radius:12px;border:0;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+
+  </div></sc-if>
+    <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #F1EEE8">
+        <span class="{{ rwCls }}" style="width:44px;height:44px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq sm" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
+        <span style="display:flex;flex-direction:column;line-height:1.3;flex:1"><b style="font-size:17px;font-weight:600">AURA Extendess</b><span style="font-size:13px;color:{{ stColor }}">{{ status }}</span></span>
+        <button type="button" onClick="{{ reset }}" style="height:40px;padding:0 14px;border-radius:12px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:14px;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>На главную</button>
+      </div>
+      <div ref="{{ setScroll }}" style="flex:1;min-height:0;overflow-y:auto;padding:22px 4px 10px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin">
+        <div style="width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2">
+          <sc-if value="{{ m.u }}" hint-placeholder-val="{{ true }}"><p style="margin:0;align-self:flex-end;max-width:70%;background:#1E2024;color:#FFFFFF;padding:11px 16px;border-radius:20px 20px 4px 20px;font-size:15px;line-height:1.45;animation:rise .25s ease-out">{{ m.x }}</p></sc-if>
+          <sc-if value="{{ m.a }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;max-width:78%;display:flex;gap:10px;align-items:flex-end;animation:rise .25s ease-out"><span class="lq sm" style="width:28px;height:28px;flex:none"><i></i><i></i><i></i><i></i></span><p style="margin:0;background:#F4F1EB;padding:12px 16px;border-radius:20px 20px 20px 4px;font-size:15px;line-height:1.5">{{ m.x }}<span style="{{ m.caret }}"></span></p></div></sc-if>
+          <sc-if value="{{ m.svc }}" hint-placeholder-val="{{ false }}"><div style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><sc-for list="{{ svcList }}" as="v" hint-placeholder-count="6"><button type="button" onClick="{{ v.go }}" class="card" style="text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font:inherit;color:#1E2024"><span style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="font-size:15px;font-weight:600">{{ v.n }}</b><span style="{{ v.tagS }}">{{ v.t }}</span></span><span style="font-size:13px;color:#5F636C">{{ v.d }}</span><span style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><b style="font-size:15px;font-weight:600">{{ v.p }}</b><span style="font-size:13px;font-weight:600;color:#5B47C9">Выбрать →</span></span></button></sc-for></div></sc-if>
+          <sc-if value="{{ m.price }}" hint-placeholder-val="{{ false }}"><div class="card" style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;max-width:620px;overflow:hidden"><div style="padding:12px 18px;background:#FBFAF8;border-bottom:1px solid #F1EEE8;display:flex;justify-content:space-between;font-size:13px;color:#5F636C"><span>Прайс Extendess · 2026</span><span>24 услуги</span></div><sc-for list="{{ svcList }}" as="v" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #F1EEE8;font-size:15px"><span style="flex:1">{{ v.n }}<span style="color:#8A8E96;font-size:13px"> · {{ v.d }}</span></span><b style="font-weight:600">{{ v.p }}</b></div></sc-for><div style="padding:12px 18px;font-size:13px;color:#1F7A58">✓ Консультация бесплатно · предоплата 30% только на наращивание</div></div></sc-if>
+          <sc-if value="{{ m.team }}" hint-placeholder-val="{{ false }}"><div style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><sc-for list="{{ teamList }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" class="card" style="padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;font:inherit;color:#1E2024"><span style="{{ t.av }}">{{ t.l }}</span><b style="font-size:15px;font-weight:600">{{ t.n }}</b><span style="font-size:12px;color:#5F636C">{{ t.r }}</span><span style="font-size:12px;color:#E7A93C">★ {{ t.st }}</span><span style="{{ t.freeS }}">{{ t.free }}</span></button></sc-for></div></sc-if>
+          <sc-if value="{{ m.works }}" hint-placeholder-val="{{ false }}"><div style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;grid-template-rows:140px 140px;gap:8px"><sc-for list="{{ worksList }}" as="w" hint-placeholder-count="7"><span role="img" aria-label="Работа салона" style="{{ w }}"></span></sc-for></div></sc-if>
+          <sc-if value="{{ m.slots }}" hint-placeholder-val="{{ false }}"><div class="card" style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;max-width:620px;padding:16px 18px;display:flex;flex-direction:column;gap:12px"><span style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">{{ m.title }}</b><span style="color:#5F636C">{{ m.day }}</span></span><span style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><sc-for list="{{ slotList }}" as="sl" hint-placeholder-count="5"><button type="button" onClick="{{ sl.go }}" style="{{ sl.s }}">{{ sl.t }}</button></sc-for></span><span style="font-size:13px;color:#5F636C">Тверская, 12 · предоплата 30% по ссылке в SMS</span></div></sc-if>
+          <sc-if value="{{ m.addr }}" hint-placeholder-val="{{ false }}"><div class="card" style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;max-width:620px;overflow:hidden"><sc-for list="{{ addrList }}" as="ad" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #F1EEE8;font-size:15px"><span style="{{ ad.dot }}"></span><span style="flex:1;display:flex;flex-direction:column"><b style="font-weight:600">{{ ad.a }}</b><span style="font-size:13px;color:#5F636C">{{ ad.d }}</span></span><span style="font-size:13px;color:#1F7A58">{{ ad.h }}</span></div></sc-for><div style="padding:12px 18px;font-size:13px;color:#5F636C">Ещё 3 салона — спросите, и я подскажу</div></div></sc-if>
+          <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><div class="card" style="align-self:stretch;margin-left:38px;animation:rise .35s ease-out;max-width:520px;overflow:hidden;border-color:#BDE8DB"><div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#EEF9F4"><span style="width:34px;height:34px;border-radius:50%;background:#1F7A58;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="display:flex;flex-direction:column"><b style="font-size:16px;font-weight:600;color:#1F7A58">Вы записаны</b><span style="font-size:12px;color:#5F636C">Номер записи A-2416</span></span></div><div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px;font-size:14px"><span style="display:flex;justify-content:space-between"><span style="color:#5F636C">Когда</span><b style="font-weight:600">{{ m.when }}</b></span><span style="display:flex;justify-content:space-between"><span style="color:#5F636C">Услуга</span><span>{{ m.what }}</span></span><span style="display:flex;justify-content:space-between"><span style="color:#5F636C">Адрес</span><span>Тверская, 12 · 2 этаж</span></span><span style="font-size:13px;color:#5B47C9">🔔 Напомню за день и за 2 часа</span></div></div></sc-if>
+        </sc-for>
+        <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;display:flex;gap:10px;align-items:center"><span class="lq sm" style="width:28px;height:28px"><i></i><i></i><i></i><i></i></span><span style="display:flex;gap:4px;background:#F4F1EB;padding:13px 16px;border-radius:18px"><span style="width:6px;height:6px;border-radius:50%;background:#8A8E96;animation:dot 1s infinite"></span><span style="width:6px;height:6px;border-radius:50%;background:#8A8E96;animation:dot 1s .2s infinite"></span><span style="width:6px;height:6px;border-radius:50%;background:#8A8E96;animation:dot 1s .4s infinite"></span></span></div></sc-if>
+        </div>
+      </div>
+      <div style="width:100%;max-width:860px;margin:0 auto">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 0"><button type="button" class="chip" onClick="{{ q_book }}">Записаться</button><button type="button" class="chip" onClick="{{ q_price }}">Цены</button><button type="button" class="chip" onClick="{{ q_team }}">Мастера</button><button type="button" class="chip" onClick="{{ q_works }}">Фото работ</button><button type="button" class="chip" onClick="{{ q_addr }}">Адреса</button></div>
+        <form onSubmit="{{ submit2 }}" style="display:flex;align-items:center;gap:8px;height:58px;border-radius:18px;border:1px solid #ECE8E1;background:#FFFFFF;padding:0 7px 0 18px;box-shadow:0 10px 30px -20px rgba(30,32,36,.3)">
+          <input ref="{{ setIn2 }}" type="text" placeholder="Напишите сообщение…" aria-label="Сообщение для AURA" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;background:transparent">
+          <button type="button" aria-label="Говорить голосом" style="width:44px;height:44px;border-radius:12px;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="submit" aria-label="Отправить" style="width:44px;height:44px;border-radius:12px;border:0;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 10px 24px -12px rgba(139,123,224,.6),inset 0 1px 0 rgba(255,255,255,.6);color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </sc-if>
   </div>
 </section>
 
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section id="svc" style="max-width:1280px;margin:0 auto;padding:24px 40px 56px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px">
   <div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px"><h2>Услуги и цены</h2><a href="#" style="font-size:15px;color:#1F7A58">Все 24 →</a></div>
@@ -129,12 +167,73 @@ h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0}
   </div>
 </section>
 
+</sc-if>
 <footer style="max-width:1280px;margin:0 auto;padding:20px 40px 48px;display:flex;justify-content:space-between;font-size:13px;color:#8A8E96"><span>© 2026 Extendess</span><span>aurais.me/extendess</span></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2720}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(p) { super(p); this.state = { mode: 'home', msgs: [], typing: false }; }
+  scrollDown() { setTimeout(() => { if (this.sc) this.sc.scrollTop = 1e6; }, 30); }
+  say(text, widgets, delay) {
+    this.setState({ typing: true }); this.scrollDown();
+    clearTimeout(this.t);
+    this.t = setTimeout(() => {
+      const base = this.state.msgs.concat([{ t: 'a', x: '', live: true }]);
+      let i = 0;
+      const step = () => {
+        i += 3; const ms = base.slice(); ms[ms.length - 1] = { t: 'a', x: text.slice(0, i), live: i < text.length };
+        if (i >= text.length) { this.setState({ msgs: ms.concat(widgets || []), typing: false }); this.scrollDown(); return; }
+        this.setState({ msgs: ms, typing: false }); this.scrollDown(); this.t = setTimeout(step, 16);
+      };
+      step();
+    }, delay || 700);
+  }
+  ask(q, intent) {
+    if (this.state.typing) return;
+    const msgs = (this.state.mode === 'home' ? [] : this.state.msgs).concat(q ? [{ t: 'u', x: q }] : []);
+    this.setState({ mode: 'chat', msgs });
+    const l = (q || '').toLowerCase();
+    const k = intent || (/запис|окно|свобод/.test(l) ? 'book' : /цен|стоит|прайс|сколько/.test(l) ? 'price' : /мастер|кто/.test(l) ? 'team' : /фото|работ|пример|портфол/.test(l) ? 'works' : /адрес|где|салон|ближ|метро/.test(l) ? 'addr' : q ? 'other' : 'hello');
+    if (k === 'book') this.say('С радостью запишу! Выберите услугу — дальше подберу мастера и время.', [{ t: 'svc' }]);
+    else if (k === 'price') this.say('Вот основной прайс. Цена зависит от длины и объёма — точную мастер скажет на бесплатной консультации.', [{ t: 'price' }]);
+    else if (k === 'team') this.say('У нас 6 мастеров. Вот те, кто свободен на этой неделе — нажмите, чтобы записаться.', [{ t: 'team' }]);
+    else if (k === 'works') this.say('Вот последние работы наших мастеров — всего 48 фото.', [{ t: 'works' }]);
+    else if (k === 'addr') this.say('Ближайший к вам салон — на Тверской, 12, это 7 минут пешком. Ещё два рядом:', [{ t: 'addr' }]);
+    else if (k === 'hello') this.say('Здравствуйте! Я AURA салонов Extendess. Подскажу цены, подберу мастера и запишу на удобное время. С чего начнём?');
+    else this.say('Хороший вопрос! Уточню у администратора и вернусь с ответом. А пока могу показать цены, мастеров или свободное время — что интереснее?');
+  }
+  pickSvc(n) { this.svc = n; this.setState({ msgs: this.state.msgs.concat([{ t: 'u', x: n }]) }); this.say('Отличный выбор. К кому из мастеров записать?', [{ t: 'team' }]); }
+  pickMaster(n) { this.master = n; const tue = n === 'Дарья'; this.day = tue ? ['Вт, 15 дек', 'Вторник, 15 декабря'] : ['Сб, 12 дек', 'Суббота, 12 декабря']; this.setState({ msgs: this.state.msgs.concat([{ t: 'u', x: 'К мастеру ' + n }]) }); this.say(n + (tue ? ' в субботу занята, ближайшее — во вторник.' : ' свободна в субботу.') + ' Выберите время:', [{ t: 'slots', title: (this.svc || 'Наращивание волос') + ' · ' + n, day: this.day[1] }]); }
+  pickSlot(t) { this.setState({ msgs: this.state.msgs.concat([{ t: 'u', x: 'Давайте на ' + t }]), picked: t }); this.say('Готово! Записала вас. Ссылку на предоплату и напоминание пришлю в SMS.', [{ t: 'done', when: (this.day ? this.day[0] : 'Сб, 12 дек') + ' · ' + t, what: (this.svc || 'Наращивание волос') + ' · ' + (this.master || 'Анна') }]); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const S = this.state, chat = S.mode === 'chat';
+    const SVC = [['Наращивание волос', '2–3 ч · натуральные волосы', 'от 4 500 ₽', 'Хит'], ['Окрашивание AirTouch', '3–4 ч', 'от 6 900 ₽', ''], ['Маникюр с покрытием', '1,5 ч', '2 200 ₽', ''], ['Уход и укладка', '1 ч', 'от 1 800 ₽', ''], ['Коррекция наращивания', '2 ч', '3 200 ₽', ''], ['Стрижка и укладка', '1 ч', 'от 2 400 ₽', '']];
+    const TEAM = [['Анна', 'Наращивание · 8 лет', '4,9', 'url(/_blob/541ab8cacdc76bbb48b3181cd94f6adb) center/cover', '', true], ['Марина', 'Окрашивание · 6 лет', '4,9', '#EEF9F4;color:#1F7A58', 'М', true], ['Ольга', 'Маникюр · 5 лет', '4,8', '#F5F2FE;color:#5B47C9', 'О', true], ['Дарья', 'Стрижки · 4 года', '4,8', '#FFF1E8;color:#C26A3A', 'Д', false]];
+    const W = ['89e99aa6838c80b266579af97c46752a', '8fe40fd1a916ad048d50263e7aec96aa', 'fc4c9af36233b26387a870572e5de81b', '3e9026ffe7ea1dc8a54760548cb84157', '98671dc6123416d43844ce7b0352b8f3', '028d4651f32e9538f9dddbb59622b577', 'f541c3b5c1c9a80c33597b456fc70b6a'];
+    const SL = [['10:00', true], ['12:00'], ['14:30'], ['16:30'], ['18:00']];
+    const go = (k) => () => this.ask('', k);
+    const qs = { book: 'Хочу записаться', price: 'Сколько стоят услуги?', team: 'Какие у вас мастера?', works: 'Покажите фото работ', addr: 'Где ближайший салон?' };
+    const q = (k) => () => this.ask(qs[k], k);
+    const sub = (refName) => (e) => { e.preventDefault(); const el = this[refName]; const v = el ? el.value.trim() : ''; if (!v) return; el.value = ''; this.ask(v); };
+    return {
+      isHome: !chat, isChat: chat,
+      heroS: 'max-width:1280px;margin:0 auto;padding:28px 40px 56px;display:grid;gap:' + (chat ? '0' : '28px') + ';align-items:stretch;transition:grid-template-columns .7s cubic-bezier(.2,.7,.2,1),gap .7s ease;grid-template-columns:' + (chat ? '0fr 1fr' : 'minmax(0,1.25fr) minmax(0,1fr)'),
+      photoS: 'transition:opacity .5s ease,transform .7s ease;' + (chat ? 'opacity:0;transform:scale(.96);min-width:0;pointer-events:none' : 'opacity:1;min-width:0'),
+      panelS: 'border-radius:28px;border:1px solid #E5DEFB;background:linear-gradient(180deg,#FFFFFF 0%,#FBFAFE 60%,#F4FBF8 100%);box-shadow:0 30px 60px -36px rgba(91,71,201,.35);display:flex;flex-direction:column;padding:26px 26px 22px;min-width:0;' + (chat ? 'height:780px;box-sizing:border-box' : ''),
+      talk: go('hello'), reset: () => { clearTimeout(this.t); this.setState({ mode: 'home', msgs: [], typing: false }); },
+      q_book: q('book'), q_price: q('price'), q_team: q('team'), q_works: q('works'), q_addr: q('addr'),
+      submit: sub('in1'), submit2: sub('in2'), setIn1: (el) => { this.in1 = el; }, setIn2: (el) => { this.in2 = el; }, setScroll: (el) => { this.sc = el; },
+      typing: !!S.typing, status: S.typing ? 'печатает…' : 'онлайн · отвечает голосом и текстом', stColor: S.typing ? '#5B47C9' : '#1F7A58', rwCls: 'rw' + (S.typing ? ' talk' : ''),
+      msgs: S.msgs.map((m) => ({ u: m.t === 'u', a: m.t === 'a', svc: m.t === 'svc', price: m.t === 'price', team: m.t === 'team', works: m.t === 'works', slots: m.t === 'slots', addr: m.t === 'addr', done: m.t === 'done', x: m.x || '', title: m.title || '', when: m.when || '', day: m.day || 'Суббота, 12 декабря', what: m.what || '', caret: m.live ? 'display:inline-block;width:2px;height:15px;margin-left:2px;vertical-align:-2px;background:#1F7A58;animation:dot .8s infinite' : 'display:none' })),
+      svcList: SVC.map(([n, d, p, t]) => ({ n, d, p, t, tagS: t ? 'font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#EEF9F4;color:#1F7A58;white-space:nowrap' : 'display:none', go: () => this.pickSvc(n) })),
+      teamList: TEAM.map(([n, r, st, bg, l, free]) => ({ n, r, st, l, free: free ? '● свободна в сб' : '● ближайшее — вт', freeS: 'font-size:12px;color:' + (free ? '#1F7A58' : '#8A8E96'), av: 'width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;background:' + bg, go: () => this.pickMaster(n) })),
+      worksList: W.map((w, i) => 'border-radius:12px;background:url(/_blob/' + w + ') center/cover;' + (i === 0 ? 'grid-row:span 2' : '')),
+      slotList: SL.map(([t, busy]) => ({ t, go: () => { if (!busy) this.pickSlot(t); }, s: 'height:44px;border-radius:12px;font:inherit;font-size:15px;cursor:' + (busy ? 'default' : 'pointer') + ';' + (busy ? 'border:1px solid #ECE8E1;background:#FBFAF8;color:#B4B7BD;text-decoration:line-through' : (S.picked === t ? 'border:1px solid #1E2024;background:#1E2024;color:#FFFFFF' : 'border:1px solid #C9BCFB;background:#FFFFFF;color:#1E2024')) })),
+      addrList: [['Тверская, 12', '7 мин пешком · м. Пушкинская', 'до 21:00', '#5B47C9'], ['Арбат, 24', '15 мин · м. Арбатская', 'до 21:00', '#1E2024'], ['Мясницкая, 8', '12 мин на метро · м. Лубянка', 'до 21:00', '#1E2024']].map(([a, d, h, c]) => ({ a, d, h, dot: 'width:10px;height:10px;border-radius:50%;flex:none;background:' + c }))
+    };
+  }
 }
 </script>
 </body>
