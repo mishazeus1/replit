@@ -37,7 +37,7 @@ a{color:#1E2024;text-decoration:none}a:hover{color:#1F7A58}
 .hchip b{font-weight:600}.hchip small{display:block;font-size:12px;color:#5F636C}
 @media(max-width:1240px) and (min-width:861px){.hchip.c1{right:-80px!important}.hchip.c2{left:-90px!important}.hchip.c3{left:-70px!important}}
 @keyframes chipf{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x,4px),var(--y,-10px))}}
-.story-crop{position:relative;width:360px;height:660px;overflow:hidden;align-self:end;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+.story-crop{position:relative;width:360px;height:700px;overflow:hidden;align-self:end;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent);mask-image:linear-gradient(180deg,#000 90%,transparent)}
 @keyframes phfloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:-.8deg}}
 .glare{position:absolute;top:-20%;left:-60%;width:45%;height:140%;z-index:5;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);transform:rotate(12deg);animation:glare 7s ease-in-out infinite}
 @keyframes glare{0%,62%{left:-60%}82%,100%{left:130%}}
@@ -357,7 +357,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
             </div>
           </sc-if>
           <sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;inset:0;padding:56px 14px 16px;display:flex;flex-direction:column;gap:8px;animation:rise .5s ease-out">
+            <div style="position:absolute;inset:0;padding:56px 14px 140px;display:flex;flex-direction:column;gap:8px;animation:rise .5s ease-out">
               <div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #F1EEE8">
                 <span class="rw talk" style="width:34px;height:34px"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="lq sm" style="width:100%;height:100%"><i></i><i></i><i></i><i></i></span></span>
                 <span style="display:flex;flex-direction:column;line-height:1.25;flex:1"><b style="font-size:14px;font-weight:600">Интервью с AURA</b><span style="font-size:11px;color:#5F636C">тема 4 из 8 · отмена и предоплата</span></span>
@@ -372,10 +372,16 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
                 <b style="font-size:12.5px;font-weight:600;color:#1F7A58">Запомнила ✓</b>
                 <span style="font-size:12px;line-height:1.35">24 цены из прайса · 12 фото работ · акции из VK · отмена за 24 ч, предоплата 30%</span>
               </div>
+              <p style="margin:0;align-self:flex-start;max-width:86%;background:#F4F1EB;padding:9px 12px;border-radius:14px 14px 14px 4px;font-size:13px;line-height:1.4;animation:pop .4s 2.5s both">А если клиент опаздывает больше чем на 15 минут?</p>
+              <div style="margin-top:auto;display:flex;align-items:center;gap:8px;animation:pop .4s 2.9s both">
+                <span style="flex:1;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:1px solid #ECE8E1;background:#FFFFFF;font-size:12.5px;color:#5B47C9"><span style="display:flex;align-items:center;gap:2px"><span style="width:2px;height:8px;border-radius:1px;background:#8B7BE0;animation:wave .7s ease-in-out infinite"></span><span style="width:2px;height:14px;border-radius:1px;background:#8B7BE0;animation:wave .9s ease-in-out .1s infinite"></span><span style="width:2px;height:10px;border-radius:1px;background:#8B7BE0;animation:wave .8s ease-in-out .2s infinite"></span><span style="width:2px;height:16px;border-radius:1px;background:#8B7BE0;animation:wave 1s ease-in-out .3s infinite"></span></span>Слушаю вас…</span>
+                <span style="width:40px;height:40px;border-radius:50%;border:1px solid #ECE8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2024" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"/></svg></span>
+                <span style="width:40px;height:40px;border-radius:50%;background:#5B47C9;display:flex;align-items:center;justify-content:center;flex:none;animation:pulse .9s ease-in-out infinite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              </div>
             </div>
           </sc-if>
           <sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;inset:0;padding:56px 14px 16px;display:flex;flex-direction:column;gap:9px;animation:rise .5s ease-out;background:#FBFAF8">
+            <div style="position:absolute;inset:0;padding:56px 14px 140px;display:flex;flex-direction:column;gap:9px;animation:rise .5s ease-out;background:#FBFAF8">
               <div style="display:flex;align-items:center;gap:10px">
                 <span class="lq sm" style="width:40px;height:40px"><i></i><i></i><i></i><i></i></span>
                 <span style="display:flex;flex-direction:column;line-height:1.25;flex:1"><b class="h" style="font-size:18px;font-weight:600">AURA готова 🎉</b><span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#1F7A58"><span style="width:6px;height:6px;border-radius:50%;background:#1F7A58;animation:dot 1.4s infinite"></span>на связи 24/7</span></span>
@@ -394,6 +400,12 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
                 <span style="font-size:10.5px;font-family:ui-monospace,Menlo,monospace;background:#F4F1EB;padding:7px 9px;border-radius:8px;overflow-wrap:anywhere">&lt;script src="aurais.me/w/extendess.js"&gt;</span>
                 <span style="display:flex;gap:5px"><span style="font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid #ECE8E1">Tilda</span><span style="font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid #ECE8E1">WordPress</span><span style="font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid #ECE8E1">Свой сайт</span></span>
               </div>
+              <div style="background:#FFFFFF;border:1px solid #ECE8E1;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;animation:pop .4s 1.4s both">
+                <span style="width:30px;height:30px;border-radius:9px;background:#2AABEE;display:flex;align-items:center;justify-content:center;flex:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M21.5 4.5L2.8 11.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.4 4.9 3.6c.7.5 1.7.1 1.9-.7l3.2-15.3c.2-1-.7-1.8-1.6-1.4zM9.6 14.6l8-7.1-9.9 6.2"/></svg></span>
+                <span style="display:flex;flex-direction:column;line-height:1.3;flex:1;min-width:0"><b style="font-size:13px;font-weight:600">Уведомления в Telegram</b><span style="font-size:11px;color:#5F636C">записи и вопросы без ответа</span></span>
+                <span style="width:34px;height:20px;border-radius:999px;background:#1F7A58;position:relative;flex:none"><span style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF"></span></span>
+              </div>
+              <a href="Extendess.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:14px;color:#FFFFFF;font-size:14px;font-weight:600;background:linear-gradient(120deg,#6BCBA5 0%,#93A3EE 35%,#B796EC 65%,#6BCBA5 100%);background-size:220% 100%;animation:btnflow 8s ease-in-out infinite;box-shadow:0 12px 26px -14px rgba(91,71,201,.6),inset 0 1px 0 rgba(255,255,255,.6)">Открыть мою AURA<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
             </div>
           </sc-if>
         </div>
