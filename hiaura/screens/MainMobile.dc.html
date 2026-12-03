@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>aurais.me — мобильная версия</title>
+<title>aurais.me — мобильная, часть 1</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -114,6 +114,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 .rw.talk .rg{border-color:rgba(99,212,159,.6);animation:rg 2.6s ease-out infinite}.rw.talk .rg:nth-child(2){animation-delay:.85s}.rw.talk .rg:nth-child(3){animation-delay:1.7s}
 @keyframes rg{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.9);opacity:0}}
 @keyframes btnflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#interview,#why,#prices,#examples,#faq,.fin,footer,.launcher{display:none!important}
 </style>
 </helmet>
 <div style="font-family:Inter,system-ui,sans-serif;color:#1E2024;background:#FFFFFF;font-variant-numeric:tabular-nums;position:relative;isolation:isolate;overflow-x:clip">
@@ -828,7 +829,7 @@ h1,h2,.h{font-family:Onest,Inter,system-ui,sans-serif}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":12060}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4190}}'>
 const FQA = [["Что если AURA ответит неправильно?", "AURA отвечает только по вашей базе знаний. Если ответа нет, она не придумывает, а передаёт вопрос вам — он появится в разделе «Без ответа», и после вашего ответа AURA его запомнит."], ["Когда AURA зовёт человека?", "Когда клиент недоволен, просит администратора или вопрос выходит за рамки правил из интервью. Вы получаете уведомление в Telegram с перепиской."], ["Где хранятся данные клиентов?", "Точные условия хранения и обработки данных клиентов по 152‑ФЗ мы сейчас оформляем. Оставьте контакт — пришлю документы, как только они будут готовы."], ["Нужно ли что-то программировать?", "Нет. Страница работает сразу по ссылке. Для виджета — одна строка кода или готовая инструкция для Tilda и WordPress."], ["Сколько времени занимает запуск?", "Около 15 минут. Пара минут — AURA сама собирает данные по ссылке, ещё около 10 — интервью. Сразу после него вы получаете ссылку, QR‑код и код виджета."], ["Что считается диалогом?", "Один разговор с клиентом в течение суток, сколько бы сообщений в нём ни было. Остаток диалогов виден в кабинете; если закончились — можно докупить пакет."], ["С какими системами работает AURA?", "Записи — в YCLIENTS и DIKIDI, уведомления и передача диалога — в Telegram, отзывы и рейтинг — с Яндекс Карт и 2ГИС. Без CRM AURA ведёт записи в собственном календаре."], ["Можно ли поправить ответы AURA?", "Да. В кабинете есть база знаний и раздел «AURA не знает ответа»: ответьте один раз, и AURA запомнит. Можно в любой момент пройти интервью заново по одной теме."], ["Можно ли отменить подписку?", "Да, в любой момент в кабинете. AURA перейдёт на бесплатный тариф, страница и база знаний сохранятся."]];
 const FQ0 = [{ t: 'u', x: FQA[0][0] }, { t: 'a', x: FQA[0][1] }];
 class Component extends DCLogic {
